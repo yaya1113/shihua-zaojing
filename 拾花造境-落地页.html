@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>拾花造境 · 自己搭的花店 | 选花定色 AI 先出图 45 分钟送达</title>
+<meta name="description" content="拾花造境 —— 一家可以自己搭配的花店。选花、定色、控预算，AI 先按你的搭配单生成成品效果图给你看，满意了花艺师再照图动手，同城 45 分钟送达。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Long+Cang&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================
+   拾花造境 · 奶油书店风
+   奶油纸感底 / 墨黑衬线 / 陶土与雾粉点缀 / 手写批注
+   ========================================================== */
+:root{
+  --bg:#f8f3ea;
+  --bg-2:#f1e9da;
+  --card:#fdfbf5;
+  --ink:#322d26;
+  --ink-soft:#6b6054;
+  --muted:#9d9180;
+  --line:#e6dac7;
+  --line-soft:#eee4d3;
+  --clay:#c05f3c;
+  --clay-deep:#a04b2c;
+  --blush:#eccdbe;
+  --sage:#9aa889;
+  --dark:#2c2620;
+  --display:"Noto Serif SC","Source Han Serif SC","Songti SC",serif;
+  --serif-en:"Cormorant Garamond","Noto Serif SC",serif;
+  --hand:"Long Cang","Noto Serif SC",cursive;
+  --sans:"Noto Sans SC",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --nav-h:74px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;
+  line-height:1.8;font-weight:400;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;z-index:1000;pointer-events:none;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E")}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+::selection{background:var(--clay);color:#fff}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:#d8c9b2;border-radius:6px;border:2px solid var(--bg)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.mono{font-family:var(--mono);letter-spacing:.18em;text-transform:uppercase;font-size:10.5px;color:var(--muted)}
+.hand{font-family:var(--hand);color:var(--clay);font-size:19px;letter-spacing:.04em}
+.en-it{font-family:var(--serif-en);font-style:italic}
+
+/* ---------- 按钮 ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:15px 32px;border:none;border-radius:999px;background:var(--dark);color:#f6f0e4;
+  font-size:13.5px;letter-spacing:.14em;transition:.35s cubic-bezier(.2,.7,.2,1);
+  box-shadow:0 12px 24px -12px rgba(44,38,32,.5)}
+.btn:hover{transform:translateY(-2px);background:#3a322a;box-shadow:0 18px 32px -14px rgba(44,38,32,.55)}
+.btn-clay{background:linear-gradient(135deg,#cd6c46,#a04b2c)}
+.btn-clay:hover{background:linear-gradient(135deg,#d87a52,#ac5330)}
+.btn-line{background:transparent;color:var(--ink);border:1.5px solid var(--ink);box-shadow:none}
+.btn-line:hover{background:var(--ink);color:#f6f0e4;border-color:var(--ink);transform:translateY(-2px)}
+.tlink{display:inline-flex;align-items:center;gap:9px;font-size:13.5px;letter-spacing:.1em;
+  color:var(--ink-soft);border-bottom:1px solid var(--line);padding-bottom:5px;transition:.3s}
+.tlink:hover{color:var(--clay);border-color:var(--clay)}
+
+/* ---------- 顶部条 ---------- */
+.topbar{background:var(--dark);color:#cdc2ae;font-size:12px}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:38px;gap:16px}
+.topbar .loc{display:flex;align-items:center;gap:9px;cursor:pointer}
+.topbar .loc b{color:#f2ebdc;font-weight:500}
+.topbar .rc{display:flex;align-items:center;gap:14px}
+.topbar .rc b{color:#f2ebdc;font-weight:500}
+.switch{background:none;border:1px solid rgba(242,235,220,.35);color:#f2ebdc;font-size:11px;
+  padding:3px 12px;border-radius:999px;letter-spacing:.1em;transition:.3s}
+.switch:hover{border-color:var(--blush);color:var(--blush)}
+.dotx{width:6px;height:6px;background:#a8bd8f;border-radius:50%;display:inline-block;
+  box-shadow:0 0 8px rgba(168,189,143,.9)}
+
+/* ---------- 导航 ---------- */
+.site-nav{position:sticky;top:0;z-index:60;background:rgba(248,243,234,.85);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line-soft)}
+.site-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:var(--nav-h)}
+.brand{display:flex;align-items:baseline;gap:12px}
+.brand .cn{font-family:var(--display);font-size:22px;font-weight:900;letter-spacing:.14em;color:var(--ink)}
+.brand .en{font-family:var(--serif-en);font-style:italic;font-size:13px;color:var(--muted)}
+.menu{display:flex;gap:32px;font-size:13.5px;letter-spacing:.06em;color:var(--ink-soft)}
+.menu a{position:relative;padding:4px 0;transition:.3s}
+.menu a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1.5px;
+  background:var(--clay);border-radius:2px;transition:right .35s}
+.menu a:hover{color:var(--clay)}
+.menu a:hover::after{right:0}
+.nav-r{display:flex;align-items:center;gap:16px}
+.nav-r .btn{padding:11px 22px;font-size:12.5px}
+.burger{display:none;background:none;border:none;font-size:20px;color:var(--ink)}
+.cart-btn{position:relative;width:40px;height:40px;display:grid;place-items:center;
+  background:none;border:1px solid var(--line);color:var(--ink);border-radius:12px;transition:.3s}
+.cart-btn:hover{border-color:var(--ink)}
+.cart-btn .badge[hidden]{display:none}
+.cart-btn .badge{position:absolute;top:-6px;right:-6px;min-width:17px;height:17px;padding:0 4px;
+  background:var(--clay);color:#fff;font-family:var(--mono);font-size:9px;
+  display:grid;place-items:center;border-radius:9px;line-height:1}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line-soft)}
+.hero::before{content:"";position:absolute;width:560px;height:560px;border-radius:50%;
+  background:radial-gradient(circle,rgba(236,205,190,.55),transparent 62%);
+  top:-200px;right:-120px;pointer-events:none}
+.hero::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(154,168,137,.28),transparent 62%);
+  bottom:-200px;left:-100px;pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:70px;align-items:center;
+  padding:clamp(56px,7vw,96px) 0;position:relative;z-index:1}
+.kicker{display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:10.5px;
+  letter-spacing:.26em;text-transform:uppercase;color:var(--clay)}
+.kicker::before{content:"";width:38px;height:1px;background:var(--clay)}
+.hero h1{font-family:var(--display);font-weight:900;font-size:clamp(40px,5vw,68px);
+  line-height:1.18;letter-spacing:.02em;margin:26px 0 0}
+.hero h1 .u{position:relative;white-space:nowrap}
+.hero h1 .u::after{content:"";position:absolute;left:-2%;right:-2%;bottom:.08em;height:.32em;
+  background:var(--blush);z-index:-1;border-radius:3px;transform:rotate(-.6deg)}
+.hero .hand{display:inline-block;margin-top:20px;transform:rotate(-1.5deg)}
+.hero .lede{margin:22px 0 36px;font-size:15.5px;line-height:2.05;color:var(--ink-soft);max-width:430px}
+.hero-cta{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.hero-meta{display:flex;gap:14px;margin-top:50px;flex-wrap:wrap}
+.hero-note{margin-top:22px;max-width:560px;font-size:11.5px;line-height:2;color:var(--muted);
+  border-left:2px solid var(--line);padding-left:14px}
+.hero-note b{color:var(--clay-deep);font-weight:500}
+.hero-note code,.demo-note code{font-family:var(--mono);font-size:10.5px;background:var(--bg-2);
+  padding:1px 6px;border-radius:5px;color:var(--ink-soft)}
+.hero-meta div{padding:15px 22px 12px;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;transition:.35s}
+.hero-meta div:hover{transform:translateY(-3px);box-shadow:0 16px 30px -20px rgba(80,60,40,.35)}
+.hero-meta .n{font-family:var(--display);font-size:24px;font-weight:700;line-height:1.2;color:var(--clay-deep)}
+.hero-meta .n i{font-family:var(--mono);font-size:11px;font-style:normal;margin-left:2px;color:var(--muted)}
+.hero-meta .l{font-size:11px;color:var(--muted);letter-spacing:.06em;margin-top:3px}
+.hero-fig{position:relative;justify-self:end;transform:rotate(1.5deg)}
+.hero-fig .frame{background:#fff;padding:14px 14px 52px;border:1px solid var(--line);
+  border-radius:6px;box-shadow:0 30px 60px -28px rgba(80,60,40,.4);max-width:470px}
+.hero-fig img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px}
+.hero-fig figcaption{position:absolute;bottom:14px;left:0;right:0;text-align:center;
+  font-family:var(--hand);font-size:18px;color:var(--ink-soft)}
+.hero-fig .tape{position:absolute;width:96px;height:26px;background:rgba(236,205,190,.85);
+  top:-12px;left:50%;transform:translateX(-50%) rotate(-2deg);border-radius:2px;
+  box-shadow:0 2px 6px rgba(80,60,40,.15)}
+.hero-fig .sticker{position:absolute;right:-26px;top:36px;width:104px;height:104px;border-radius:50%;
+  background:var(--dark);color:#f6f0e4;display:grid;place-items:center;text-align:center;
+  font-family:var(--hand);font-size:15px;line-height:1.35;transform:rotate(8deg);
+  box-shadow:0 14px 28px -12px rgba(44,38,32,.5)}
+.hero-fig .sticker i{display:block;font-style:normal;font-size:11px;color:var(--blush);margin-top:2px}
+
+/* ---------- 跑马灯 ---------- */
+.marquee{background:var(--dark);color:#e9dfca;overflow:hidden;padding:13px 0;white-space:nowrap}
+.marquee .track{display:inline-flex;gap:0;animation:mq 26s linear infinite}
+.marquee span{font-family:var(--display);font-size:13.5px;letter-spacing:.22em;padding:0 26px}
+.marquee b{color:var(--blush);font-weight:400;padding:0 4px}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ---------- 区块通用 ---------- */
+.block{padding:clamp(72px,9vw,118px) 0;border-bottom:1px solid var(--line-soft)}
+.block-tint{background:var(--bg-2)}
+.head{margin-bottom:52px}
+.head .idx{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;color:var(--clay);
+  margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.head .idx::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--clay)}
+.head h2{font-family:var(--display);font-size:clamp(26px,3.1vw,38px);font-weight:900;line-height:1.4}
+.head .hand{margin-top:12px;display:inline-block;transform:rotate(-1deg)}
+.head p{margin-top:14px;color:var(--muted);font-size:14.5px;max-width:540px;line-height:1.95}
+.head-2col{display:grid;grid-template-columns:1fr 320px;gap:60px;align-items:end}
+
+/* ---------- DIY 工坊 ---------- */
+.diy-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:36px;align-items:start}
+.diy-panel{background:var(--card);border:1px solid var(--line);border-radius:24px;
+  padding:32px 30px;box-shadow:0 24px 50px -34px rgba(80,60,40,.35)}
+.fld{margin-bottom:28px}
+.fld:last-child{margin-bottom:0}
+.fld > label{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
+.fld > label .fn{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:var(--clay)}
+.fld > label .ft{font-family:var(--display);font-size:16px;font-weight:700}
+.fld > label .fh{font-size:11.5px;color:var(--muted);margin-left:auto}
+.sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.size{border:1.5px solid var(--line);border-radius:16px;padding:14px 8px 12px;text-align:center;
+  background:var(--card);cursor:pointer;transition:.3s}
+.size .sn{font-family:var(--display);font-size:14.5px;font-weight:700}
+.size .sd{font-size:10.5px;color:var(--muted);margin-top:4px;line-height:1.5}
+.size .sp2{font-family:var(--mono);font-size:11px;color:var(--clay-deep);margin-top:6px}
+.size:hover{transform:translateY(-2px);border-color:var(--clay)}
+.size.on{background:var(--dark);border-color:var(--dark);color:#f6f0e4}
+.size.on .sd{color:#b7ab95}
+.size.on .sp2{color:var(--blush)}
+.flw-pick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.fp{display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 6px 11px;
+  border:1.5px solid var(--line);border-radius:16px;background:var(--card);cursor:pointer;
+  transition:.3s;position:relative}
+.fp img{width:52px;height:52px;object-fit:cover;border-radius:50%;border:2px solid #fff;
+  box-shadow:0 4px 10px rgba(80,60,40,.2)}
+.fp .fn2{font-size:12.5px;font-weight:500}
+.fp .fp2{font-family:var(--mono);font-size:10px;color:var(--muted)}
+.fp:hover{transform:translateY(-2px);border-color:var(--clay)}
+.fp.on{border-color:var(--clay);background:#fbf2ea}
+.fp.on::after{content:"✓";position:absolute;top:6px;right:9px;width:17px;height:17px;
+  background:var(--clay);color:#fff;font-size:10px;display:grid;place-items:center;border-radius:50%}
+.vibes{display:flex;flex-wrap:wrap;gap:9px}
+.chip{font-size:12.5px;padding:8px 17px;border:1.5px solid var(--line);border-radius:999px;
+  color:var(--ink-soft);background:var(--card);transition:.25s;cursor:pointer}
+.chip:hover{border-color:var(--clay);color:var(--clay)}
+.chip.on{background:var(--dark);border-color:var(--dark);color:#f6f0e4}
+textarea#prompt{width:100%;min-height:76px;resize:vertical;border:1.5px solid var(--line);
+  background:#fff;padding:12px 14px;font-family:var(--sans);font-size:13.5px;line-height:1.85;
+  color:var(--ink);border-radius:14px;outline:none;transition:.25s}
+textarea#prompt:focus{border-color:var(--clay);box-shadow:0 0 0 4px rgba(192,95,60,.12)}
+textarea#prompt::placeholder{color:#bcae9a}
+/* 右侧：清单 + 出图 */
+.diy-side{position:sticky;top:calc(var(--nav-h) + 20px)}
+.diy-sum{background:var(--dark);color:#e9dfca;border-radius:24px;padding:28px 28px 26px;
+  box-shadow:0 28px 56px -30px rgba(44,38,32,.55)}
+.diy-sum h3{font-family:var(--display);font-size:18px;font-weight:700;display:flex;align-items:center;gap:10px}
+.diy-sum h3::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blush)}
+.sum-list{margin:16px 0 6px;min-height:44px;font-size:12.5px;line-height:2;color:#b7ab95}
+.sum-list .tag{display:inline-block;background:rgba(246,240,228,.1);border:1px solid rgba(246,240,228,.16);
+  border-radius:999px;padding:3px 12px;margin:0 6px 7px 0;font-size:11.5px;color:#e9dfca}
+.sum-row{display:flex;align-items:baseline;justify-content:space-between;
+  border-top:1px dashed rgba(246,240,228,.2);padding-top:14px;margin-top:10px}
+.sum-row .sl1{font-size:12px;color:#b7ab95;letter-spacing:.06em}
+.sum-row .sp{font-family:var(--display);font-size:30px;font-weight:700;color:#fff}
+.sum-row .sp i{font-size:14px;font-style:normal;margin-right:2px}
+.sum-tip{font-size:11px;color:#8f846d;margin-top:8px}
+.diy-sum .btn{width:100%;margin-top:18px}
+.diy-out{margin-top:22px}
+.pane-note{text-align:center;color:var(--muted);font-size:12.5px;line-height:2;padding:26px 10px}
+.pane-note .hand{font-size:20px;display:block;margin-bottom:4px}
+.skel{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.skel div{aspect-ratio:1/1;border-radius:16px;
+  background:linear-gradient(100deg,#efe6d5 30%,#f7efe1 50%,#efe6d5 70%);
+  background-size:200% 100%;animation:sh 1.3s infinite linear}
+@keyframes sh{0%{background-position:100% 0}100%{background-position:-100% 0}}
+.loading,.results{display:none}
+.loading.show{display:block}
+.results.show{display:block}
+.loadtip{text-align:center;margin-top:14px;font-family:var(--mono);font-size:10px;
+  letter-spacing:.18em;color:var(--muted)}
+.cands{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cand{border:1px solid var(--line);background:var(--card);border-radius:18px;overflow:hidden;
+  display:flex;flex-direction:column;transition:.35s;animation:spIn .5s cubic-bezier(.2,.7,.2,1) both}
+.cand:nth-child(2){animation-delay:.08s}
+.cand:nth-child(3){animation-delay:.16s}
+.cand:nth-child(4){animation-delay:.24s}
+.cand:hover{transform:translateY(-3px);box-shadow:0 22px 42px -26px rgba(80,60,40,.4)}
+.cand .pic{aspect-ratio:1/1;overflow:hidden;background:var(--bg-2)}
+.cand .pic img{width:100%;height:100%;object-fit:cover}
+.cand .body{padding:13px 15px 15px}
+.cand .r1{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.cand .st{font-family:var(--display);font-size:14.5px;font-weight:700}
+.cand .pr{font-family:var(--mono);font-size:12.5px;color:var(--clay-deep)}
+.cand .fl{font-size:11.5px;color:var(--muted);margin-top:5px}
+.bom{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.bom.open{max-height:320px}
+.bom table{width:100%;border-collapse:collapse;margin-top:10px;font-size:11.5px}
+.bom td{padding:6px 0;border-bottom:1px dashed var(--line-soft);vertical-align:top;color:var(--ink-soft)}
+.bom td:first-child{color:var(--muted);width:64px;white-space:nowrap}
+.acts{display:flex;gap:8px;margin-top:12px}
+.acts .btn{flex:1;padding:10px 6px;font-size:11px;letter-spacing:.08em;box-shadow:none}
+
+/* ---------- 工坊：诚实披露 / 配额 / 配图角标 ---------- */
+.demo-note{display:flex;gap:14px;align-items:flex-start;margin:-6px 0 30px;padding:16px 20px;
+  border:1px dashed var(--line);border-radius:16px;background:var(--card)}
+.demo-note .dn-k{font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:#fff;
+  background:var(--clay);padding:5px 10px;border-radius:999px;white-space:nowrap;flex:none;margin-top:3px}
+.demo-note p{font-size:12px;line-height:2;color:var(--ink-soft)}
+.demo-note b{color:var(--clay-deep);font-weight:600}
+.quota-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;
+  font-size:10.5px;color:#9c917d;letter-spacing:.04em}
+.quota-row .out{color:#e0a37e}
+.quota-row a{color:#c9a58a;border-bottom:1px solid rgba(201,165,138,.4);cursor:pointer}
+.quota-row a:hover{color:var(--blush);border-color:var(--blush)}
+.quota-row a.hot{color:#ffd9c2;border:1px solid rgba(255,217,194,.45);border-radius:999px;
+  padding:4px 12px;background:rgba(255,217,194,.1)}
+.cand .pic{position:relative}
+.pic-tag{position:absolute;left:10px;bottom:10px;background:rgba(253,251,245,.92);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--ink-soft);
+  font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;padding:5px 9px;border-radius:999px}
+.pic-tag.ai{background:rgba(154,168,137,.95);color:#fff}
+.pic-gen{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:11px;
+  background:rgba(248,243,234,.93);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--ink-soft);text-align:center;padding:0 12px}
+.pic-gen.show{display:flex}
+.gen-ring{width:26px;height:26px;border-radius:50%;border:2px solid rgba(192,95,60,.22);border-top-color:var(--clay);
+  animation:genSpin 1s linear infinite}
+@keyframes genSpin{to{transform:rotate(360deg)}}
+.ai-status{margin-top:16px;padding:12px 15px;border:1px dashed var(--line);border-radius:14px;
+  font-size:11.5px;line-height:2;color:var(--muted);display:none}
+.ai-status.show{display:block}
+.ai-status.warn{border-color:#e0a37e;background:#fdf6f2;color:#b0703f}
+.ai-status b{color:var(--clay-deep);font-weight:600}
+.ai-status code{font-family:var(--mono);font-size:10.5px;background:var(--bg-2);padding:1px 6px;border-radius:5px;color:var(--ink-soft)}
+.svc-line{display:flex;align-items:center;gap:8px;margin-top:11px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--muted)}
+.svc-line .dot{width:7px;height:7px;border-radius:50%;background:#c6bcaa;flex:none}
+.svc-line.on .dot{background:#8fa27e;box-shadow:0 0 0 3px rgba(143,162,126,.18)}
+.svc-line.on{color:#7c8f6c}
+.svc-line.off .dot{background:#d9915f;box-shadow:0 0 0 3px rgba(217,145,95,.16)}
+.svc-line.off{color:#b0703f}
+.svc-line.busy .dot{background:var(--clay);animation:genSpin 1s linear infinite}
+.scheme-tag{display:inline-block;font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;
+  color:var(--clay-deep);border:1px solid var(--line);padding:3px 9px;border-radius:999px;margin-bottom:8px}
+.bom.open{max-height:460px}
+.bom td:first-child{width:88px}
+.bom tr.tot td{border-bottom:none;padding-top:9px;color:var(--ink);font-weight:600}
+.cmp-note{margin-top:24px;text-align:center;font-size:11.5px;line-height:2;color:var(--muted)}
+.cmp-note b{color:var(--clay-deep);font-weight:500}
+@keyframes spIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ---------- 灵感配方（场景） ---------- */
+.scenes{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
+.scene{padding:22px 14px 20px;cursor:pointer;transition:.35s;border-radius:18px;text-align:center;
+  background:var(--card);border:1px solid var(--line)}
+.scene .n{font-family:var(--mono);font-size:9px;letter-spacing:.18em;color:var(--muted)}
+.scene .t{font-family:var(--display);font-size:16.5px;font-weight:700;margin-top:10px}
+.scene .en{font-family:var(--serif-en);font-style:italic;font-size:11px;color:var(--muted);margin-top:3px}
+.scene:hover{transform:translateY(-4px);border-color:var(--clay);box-shadow:0 18px 34px -22px rgba(80,60,40,.4)}
+.scene.on{background:var(--dark);border-color:var(--dark);
+  box-shadow:0 20px 38px -18px rgba(44,38,32,.5)}
+.scene.on .t{color:#f6f0e4}
+.scene.on .n{color:var(--blush)}
+.scene.on .en{color:#b7ab95}
+.sp{margin-top:44px;border-top:1px dashed var(--line);padding-top:24px}
+.sp-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;
+  margin-bottom:26px;flex-wrap:wrap}
+.sp-head .sp-l{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.sp-head .sp-i{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:var(--clay)}
+.sp-head .sp-n{font-family:var(--display);font-size:21px;font-weight:900}
+.sp-head .sp-d{font-size:12.5px;color:var(--muted)}
+.sp-head .sp-r{display:flex;align-items:center;gap:22px}
+.sp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.sp-grid.swap{animation:spIn .5s cubic-bezier(.2,.7,.2,1)}
+.sp-card{cursor:pointer}
+.sp-card .pic{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--bg-2);
+  border-radius:18px;border:1px solid var(--line-soft);transition:.4s;
+  box-shadow:0 14px 28px -22px rgba(80,60,40,.35)}
+.sp-card .pic img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.sp-card:hover .pic{box-shadow:0 26px 48px -24px rgba(80,60,40,.45)}
+.sp-card:hover .pic img{transform:scale(1.045)}
+.sp-card .v{position:absolute;left:12px;bottom:12px;background:rgba(253,251,245,.9);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  color:var(--clay-deep);font-family:var(--mono);font-size:9px;letter-spacing:.16em;
+  padding:7px 12px;border-radius:999px;opacity:0;transform:translateY(4px);transition:.35s}
+.sp-card:hover .v{opacity:1;transform:none}
+.sp-card .row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:12px}
+.sp-card .nm{font-family:var(--display);font-size:15px;font-weight:700}
+.sp-card .pr{font-family:var(--mono);font-size:12.5px;color:var(--clay-deep);white-space:nowrap}
+.sp-card .meta{margin-top:2px;font-size:11.5px;color:var(--muted)}
+.pcard.flash .pic{outline:2px solid var(--clay);outline-offset:5px}
+
+/* ---------- 商城 ---------- */
+.tabs{display:flex;flex-wrap:wrap;gap:28px;border-bottom:1px solid var(--line);margin-bottom:42px}
+.tab{padding:0 0 13px;background:none;border:none;font-size:13.5px;letter-spacing:.06em;
+  color:var(--muted);position:relative;transition:.3s}
+.tab:hover{color:var(--ink)}
+.tab.on{color:var(--ink);font-weight:500}
+.tab.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;
+  border-radius:2px;background:var(--clay)}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:42px 24px}
+.pgrid .pcard{animation:spIn .55s cubic-bezier(.2,.7,.2,1) both}
+.pgrid .pcard:nth-child(2){animation-delay:.05s}.pgrid .pcard:nth-child(3){animation-delay:.1s}
+.pgrid .pcard:nth-child(4){animation-delay:.15s}.pgrid .pcard:nth-child(5){animation-delay:.2s}
+.pgrid .pcard:nth-child(6){animation-delay:.25s}.pgrid .pcard:nth-child(7){animation-delay:.3s}
+.pgrid .pcard:nth-child(8){animation-delay:.35s}.pgrid .pcard:nth-child(n+9){animation-delay:.4s}
+.pcard{cursor:pointer}
+.pcard .pic{position:relative;aspect-ratio:1/1;overflow:hidden;background:var(--bg-2);
+  border-radius:18px;border:1px solid var(--line-soft);transition:.4s;
+  box-shadow:0 14px 28px -22px rgba(80,60,40,.35)}
+.pcard .pic img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.pcard:hover .pic{box-shadow:0 26px 48px -24px rgba(80,60,40,.45)}
+.pcard:hover .pic img{transform:scale(1.05)}
+.pcard .flag{position:absolute;top:12px;left:12px;background:rgba(44,38,32,.82);color:var(--blush);
+  font-family:var(--mono);font-size:9px;letter-spacing:.14em;padding:6px 12px;border-radius:999px}
+.pcard .nm{font-family:var(--display);font-size:15.5px;font-weight:700;margin-top:13px}
+.pcard .sub{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:5px}
+.pcard .cat{font-size:11.5px;color:var(--muted)}
+.pcard .pr{font-family:var(--mono);font-size:13px;color:var(--clay-deep)}
+.pcard .add{margin-top:11px;width:100%;background:none;border:1.5px solid var(--line);
+  padding:9px 0;font-size:11.5px;letter-spacing:.14em;color:var(--ink-soft);
+  transition:.3s;border-radius:999px}
+.pcard .add:hover{background:var(--dark);border-color:var(--dark);color:#f6f0e4}
+
+/* ---------- 验收 ---------- */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.cmp figure{background:var(--card);position:relative;border-radius:22px;overflow:hidden;
+  border:1px solid var(--line);box-shadow:0 22px 46px -32px rgba(80,60,40,.4);transition:.4s}
+.cmp figure:hover{transform:translateY(-4px)}
+.cmp .img{aspect-ratio:4/3;overflow:hidden}
+.cmp img{width:100%;height:100%;object-fit:cover}
+.cmp .lab{position:absolute;top:14px;left:14px;background:rgba(253,251,245,.9);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--clay-deep);
+  border:1px solid var(--line);font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;
+  padding:7px 14px;z-index:2;border-radius:999px}
+.cmp figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:14px;
+  padding:15px 22px;font-size:12.5px;color:var(--muted)}
+.cmp .big{font-family:var(--display);font-size:20px;font-weight:900;color:var(--clay-deep)}
+.vs-row{display:flex;align-items:center;gap:24px;margin-top:32px}
+.vs-row .line{height:1px;background:var(--line);flex:1}
+.vs-row .hand{font-size:18px}
+
+/* ---------- 数据带 ---------- */
+.band{position:relative;overflow:hidden;padding:clamp(64px,8vw,100px) 0;
+  border-bottom:1px solid var(--line-soft);background:var(--dark);color:#e9dfca}
+.band::before{content:"";position:absolute;width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(192,95,60,.25),transparent 62%);
+  top:-260px;right:-160px;pointer-events:none}
+.band .wrap{position:relative}
+.band .head .idx{color:var(--blush)}
+.band .head .idx::before{background:var(--blush)}
+.band h2{color:#fff8ec;font-family:var(--display);font-size:clamp(24px,2.8vw,34px);font-weight:900}
+.band .head p{color:#a89b83}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(233,223,202,.18);margin-top:44px}
+.nums div{padding:32px 26px 0 0}
+.nums div+div{border-left:1px solid rgba(233,223,202,.18);padding-left:26px}
+.nums .n{font-family:var(--display);font-size:clamp(34px,3.4vw,46px);line-height:1;font-weight:700;color:#fff8ec}
+.nums .n i{font-size:.48em;font-style:normal;margin-left:3px;color:var(--blush)}
+.nums .l{font-size:12px;color:#a2927b;margin-top:10px;letter-spacing:.05em}
+
+/* ---------- 花材图鉴 ---------- */
+.guide{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.flw{padding:14px 14px 18px;border-radius:20px;background:var(--card);
+  border:1px solid var(--line);transition:.35s;cursor:pointer}
+.flw:hover{transform:translateY(-4px);border-color:var(--clay);
+  box-shadow:0 20px 38px -24px rgba(80,60,40,.4)}
+.flw .pic{aspect-ratio:1/1;overflow:hidden;background:var(--bg-2);border-radius:14px;position:relative}
+.flw img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.flw:hover img{transform:scale(1.05)}
+.flw .addtip{position:absolute;inset:auto 10px 10px auto;background:rgba(253,251,245,.92);
+  color:var(--clay-deep);font-size:10px;letter-spacing:.08em;padding:6px 12px;border-radius:999px;
+  opacity:0;transform:translateY(4px);transition:.3s}
+.flw:hover .addtip{opacity:1;transform:none}
+.flw .nm{font-family:var(--display);font-size:15.5px;font-weight:700;margin-top:12px}
+.flw .en{font-family:var(--serif-en);font-style:italic;font-size:12px;color:var(--muted);margin-top:2px}
+.flw .mean{font-size:11.5px;color:var(--muted);margin-top:6px;display:flex;justify-content:space-between}
+.flw .mean b{font-family:var(--mono);font-weight:400;color:var(--clay-deep)}
+
+/* ---------- 关于 ---------- */
+.about{display:grid;grid-template-columns:1.05fr 1fr;gap:60px;align-items:start}
+.about .big{position:relative;transform:rotate(-1deg)}
+.about .big .frame{background:#fff;padding:13px 13px 46px;border:1px solid var(--line);
+  border-radius:6px;box-shadow:0 26px 52px -28px rgba(80,60,40,.4)}
+.about .big img{width:100%;aspect-ratio:4/3;object-fit:cover;filter:saturate(.95)}
+.about .big figcaption{position:absolute;bottom:12px;left:0;right:0;text-align:center;
+  font-family:var(--hand);font-size:17px;color:var(--ink-soft)}
+.about h3{font-family:var(--display);font-size:clamp(22px,2.5vw,30px);font-weight:900;
+  line-height:1.6;margin-bottom:20px}
+.about p{color:var(--ink-soft);font-size:14px;line-height:2.05;margin-bottom:16px}
+.store2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+.store2 figure .img{aspect-ratio:4/3;overflow:hidden;background:var(--bg-2);border-radius:16px;
+  border:1px solid var(--line-soft)}
+.store2 img{width:100%;height:100%;object-fit:cover}
+.store2 figcaption{margin-top:8px;font-size:11px;color:var(--muted)}
+
+/* ---------- CTA ---------- */
+.cta{position:relative;overflow:hidden;padding:clamp(76px,10vw,124px) 0;text-align:center;
+  background:radial-gradient(700px 380px at 50% 0%,rgba(236,205,190,.6),transparent 65%),var(--bg-2)}
+.cta .hand{font-size:22px}
+.cta h2{font-family:var(--display);font-size:clamp(28px,3.6vw,44px);font-weight:900;
+  line-height:1.5;margin-top:12px}
+.cta p{color:var(--muted);margin:16px 0 36px;font-size:14.5px}
+.cta .btn{padding:17px 44px;font-size:14px}
+
+/* ---------- 页脚 ---------- */
+footer{background:var(--dark);color:#a89b83;padding:60px 0 28px;font-size:13px}
+footer .cols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;
+  border-bottom:1px solid rgba(233,223,202,.14);padding-bottom:42px}
+footer .brand .cn{color:#f6f0e4;font-size:19px}
+footer .brand .en{color:#7d7261}
+footer .desc{margin-top:16px;line-height:2;max-width:290px}
+footer h5{font-family:var(--mono);font-size:9.5px;letter-spacing:.24em;color:#7d7261;
+  margin-bottom:18px;text-transform:uppercase;font-weight:400}
+footer a{display:block;margin-bottom:10px;transition:.25s}
+footer a:hover{color:var(--blush)}
+footer .copy{margin-top:24px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:#665c4d}
+
+/* ---------- 移动菜单 ---------- */
+.mmenu{display:none;background:var(--card);border-top:1px solid var(--line)}
+.mmenu.open{display:block}
+.mmenu a{display:block;padding:14px 20px;border-bottom:1px solid var(--line-soft);
+  font-size:14px;letter-spacing:.06em;color:var(--ink-soft)}
+.mmenu a:last-child{border-bottom:none}
+
+/* ---------- 购物车（搭配清单） ---------- */
+.cart-mask{position:fixed;inset:0;z-index:180;background:rgba(44,38,32,.45);
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  opacity:0;pointer-events:none;transition:opacity .35s}
+.cart-mask.on{opacity:1;pointer-events:auto}
+.cart{position:fixed;top:0;right:0;z-index:190;height:100%;width:min(408px,100%);
+  background:var(--card);display:flex;flex-direction:column;border-left:1px solid var(--line);
+  box-shadow:-30px 0 70px -30px rgba(44,38,32,.4);
+  transform:translateX(102%);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.cart.on{transform:none}
+.cart-top{display:flex;align-items:flex-start;justify-content:space-between;
+  padding:24px 26px 18px;border-bottom:1px solid var(--line)}
+.cart-top .ct{font-family:var(--display);font-size:19px;font-weight:900;letter-spacing:.06em}
+.cart-top .cn{margin-left:12px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--muted)}
+.cart-x{background:none;border:none;font-size:22px;line-height:1;color:var(--muted);padding:0 4px;transition:.3s}
+.cart-x:hover{color:var(--ink)}
+.cart-list{flex:1;overflow-y:auto;padding:6px 26px}
+.ci{display:grid;grid-template-columns:64px 1fr;gap:14px;padding:18px 0;border-bottom:1px dashed var(--line-soft)}
+.ci .pic{width:64px;height:64px;overflow:hidden;background:var(--bg-2);border-radius:12px}
+.ci .pic img{width:100%;height:100%;object-fit:cover}
+.ci .nm{font-family:var(--display);font-size:14.5px;font-weight:700;line-height:1.4}
+.ci .note{font-size:11px;color:var(--muted);margin-top:3px}
+.ci .r{display:flex;align-items:center;justify-content:space-between;margin-top:9px;gap:10px}
+.ci .qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.ci .qty button{width:24px;height:24px;background:none;border:none;color:var(--ink-soft);font-size:13px;line-height:1}
+.ci .qty button:hover{background:var(--dark);color:#f6f0e4}
+.ci .qty span{min-width:26px;text-align:center;font-family:var(--mono);font-size:11.5px}
+.ci .pr{font-family:var(--mono);font-size:12.5px;color:var(--clay-deep)}
+.ci .del{background:none;border:none;font-size:11px;color:var(--muted);padding:0}
+.ci .del:hover{color:var(--clay)}
+.cart-empty{padding:64px 26px;text-align:center;color:var(--muted);font-size:13px;line-height:2.1}
+.cart-empty .ce-ic{width:52px;height:52px;border:1px solid var(--line);border-radius:50%;
+  display:grid;place-items:center;margin:0 auto 18px;font-family:var(--hand);font-size:22px;color:var(--clay)}
+.cart-empty a{color:var(--clay);border-bottom:1px solid var(--blush)}
+.cart-foot{padding:20px 26px 26px;border-top:1px solid var(--line);background:var(--bg-2)}
+.cart-foot .sum{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:16px}
+.cart-foot .sum span{font-size:12.5px;color:var(--muted);letter-spacing:.06em}
+.cart-foot .sum b{font-family:var(--display);font-size:24px;font-weight:900}
+.cart-foot .btn{width:100%}
+.cart-foot .ctip{margin-top:12px;font-size:11px;color:var(--muted);text-align:center}
+.toast{position:fixed;left:50%;bottom:36px;z-index:1200;display:flex;align-items:center;gap:14px;
+  max-width:calc(100vw - 40px);background:var(--dark);color:#f2ebdc;
+  padding:14px 24px;border-radius:16px;font-size:13px;letter-spacing:.04em;
+  box-shadow:0 24px 50px rgba(44,38,32,.4);
+  opacity:0;transform:translate(-50%,18px);pointer-events:none;
+  transition:opacity .4s cubic-bezier(.2,.7,.2,1),transform .4s cubic-bezier(.2,.7,.2,1)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast .tk{font-family:var(--hand);font-size:17px;color:var(--blush);
+  border-right:1px solid rgba(242,235,220,.2);padding-right:14px;white-space:nowrap;letter-spacing:.06em}
+@media(max-width:560px){.toast{left:20px;right:20px;bottom:22px;transform:translateY(18px)}.toast.on{transform:none}}
+.btn.pulse{animation:btnPulse 1.2s ease-in-out 2}
+@keyframes btnPulse{0%,100%{box-shadow:0 0 0 0 rgba(192,95,60,0)}50%{box-shadow:0 0 0 10px rgba(192,95,60,.16)}}
+
+/* ---------- 滚动显现 ---------- */
+.rv{opacity:0;transform:translateY(26px);
+  transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- 响应式 ---------- */
+@media(max-width:1080px){
+  .wrap{padding:0 26px}
+  .pgrid{grid-template-columns:repeat(3,1fr)}
+  .scenes{grid-template-columns:repeat(4,1fr)}
+  .diy-grid{grid-template-columns:1fr}
+  .diy-side{position:static}
+  .guide{grid-template-columns:repeat(3,1fr)}
+  .about{gap:40px}
+}
+@media(max-width:860px){
+  :root{--nav-h:64px}
+  .menu{display:none}
+  .burger{display:block}
+  .hero-grid{grid-template-columns:1fr;gap:44px;padding:48px 0 56px}
+  .hero-fig{justify-self:center;transform:rotate(1deg)}
+  .hero-fig .sticker{right:-14px}
+  .head-2col{grid-template-columns:1fr;gap:20px}
+  .head-2col .tlink{justify-self:start!important;margin-top:4px}
+  .sp-grid{grid-template-columns:1fr 1fr;gap:22px}
+  .cands{grid-template-columns:1fr 1fr}
+  .cmp{grid-template-columns:1fr}
+  .nums{grid-template-columns:1fr 1fr}
+  .nums div{padding:26px 20px 20px 0;border-bottom:1px solid rgba(233,223,202,.18)}
+  .nums div+div{padding-left:20px;border-left:none}
+  .guide{grid-template-columns:1fr 1fr}
+  .about{grid-template-columns:1fr}
+  footer .cols{grid-template-columns:1fr 1fr}
+  .sizes{grid-template-columns:1fr 1fr}
+  .flw-pick{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:560px){
+  .wrap{padding:0 20px}
+  .brand .en{display:none}
+  .brand .cn{font-size:18px;letter-spacing:.1em}
+  .nav-r .btn{display:none}
+  .hero h1{font-size:36px}
+  .btn{padding:14px 24px;font-size:12.5px}
+  .scenes{grid-template-columns:1fr 1fr}
+  .scene:last-child{grid-column:1 / -1}
+  .pgrid{grid-template-columns:1fr 1fr;gap:26px 14px}
+  .pcard .nm{font-size:14px}
+  .sp-grid{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;
+    padding-bottom:6px;scrollbar-width:none}
+  .sp-grid::-webkit-scrollbar{display:none}
+  .sp-card{flex:0 0 62%;scroll-snap-align:start}
+  .cands{grid-template-columns:1fr}
+  .topbar .rc span.hide{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .marquee .track{animation:none}
+  .sp-grid.swap,.pgrid .pcard,.cand{animation:none}
+  .btn.pulse{animation:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ======= 顶部条 ======= -->
+<div class="topbar">
+  <div class="wrap">
+    <div class="loc" id="locBtn">
+      <span class="dotx"></span>
+      <span>配送至 <b id="city">上海 · 全城</b></span>
+      <button class="switch" id="switchAddr">切换</button>
+    </div>
+    <div class="rc">
+      <span class="hide">今日营业至 22:00</span>
+      <span>预计 <b id="mtime">45</b> 分钟送达</span>
+    </div>
+  </div>
+</div>
+
+<!-- ======= 导航 ======= -->
+<header class="site-nav">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <span class="cn">拾花造境</span>
+      <span class="en">Bloom Atelier</span>
+    </a>
+    <nav class="menu">
+      <a href="#diy">搭花工坊</a>
+      <a href="#scenes">灵感配方</a>
+      <a href="#shop">成品花礼</a>
+      <a href="#promise">按图验收</a>
+      <a href="#guide">花材图鉴</a>
+      <a href="#about">关于</a>
+    </nav>
+    <div class="nav-r">
+      <button class="cart-btn" id="cartBtn" aria-label="搭配清单">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 7h12l1.5 13.5a1 1 0 0 1-1 1.1H5.5a1 1 0 0 1-1-1.1L6 7z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
+        <span class="badge" id="cartCount" hidden>0</span>
+      </button>
+      <a class="btn btn-clay" href="#diy">开始搭花</a>
+      <button class="burger" id="burger">☰</button>
+    </div>
+  </div>
+  <div class="mmenu" id="mmenu">
+    <a href="#diy">搭花工坊</a>
+    <a href="#scenes">灵感配方</a>
+    <a href="#shop">成品花礼</a>
+    <a href="#promise">按图验收</a>
+    <a href="#guide">花材图鉴</a>
+    <a href="#about">关于</a>
+  </div>
+</header>
+
+<!-- ======= Hero ======= -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="kicker">一家可以自己搭配的花店</div>
+      <h1>这束花，<br><span class="u">你说了算</span>。</h1>
+      <span class="hand">—— 选花、定色、控预算，都由你来</span>
+      <p class="lede">不想收千篇一律的花束？在拾花造境，你自己挑花材、定感觉，AI 先按你的搭配单生成成品效果图给你挑；满意了，花艺师再照图动手，45 分钟送到手上。</p>
+      <div class="hero-cta">
+        <a class="btn btn-clay" href="#diy">去搭一束花 →</a>
+        <a class="tlink" href="#scenes">先看看别人搭的</a>
+      </div>
+      <p class="hero-note">页面状态：<b>V0.1 产品概念演示</b>。工坊里的搭配引擎是真实的前端规则计算（花材支数、金额、4 套策略都按价目表实算），<b>并已接入真实图像模型出图</b>——选向日葵+小雏菊，模型就画一束向日葵+小雏菊给你看，图角带「AI生成」标识。生图经本地代理 <code>127.0.0.1:8787</code> 调用，代理未启动时自动回落到素材库示意图并明确告知。</p>
+      <div class="hero-meta">
+        <div><div class="n">200<i>+</i></div><div class="l">当季可选花材</div></div>
+        <div><div class="n">45<i>min</i></div><div class="l">同城极速送达</div></div>
+        <div><div class="n">≥90<i>%</i></div><div class="l">按图验收还原度承诺</div></div>
+      </div>
+    </div>
+    <figure class="hero-fig">
+      <span class="tape"></span>
+      <div class="frame">
+        <img src="assets/hero-champagne.jpg" alt="顾客自己搭配的香槟玫瑰花束">
+        <figcaption>本周客搭 · 香槟玫瑰 × 尤加利</figcaption>
+      </div>
+      <span class="sticker">自己搭<br>才特别<i>DIY YOURS</i></span>
+    </figure>
+  </div>
+</section>
+
+<!-- ======= 跑马灯 ======= -->
+<div class="marquee" aria-hidden="true">
+  <div class="track" id="mqTrack">
+    <span>自由搭配</span><b>✦</b><span>明码标价</span><b>✦</b><span>AI 先出图</span><b>✦</b><span>满意再下单</span><b>✦</b><span>按图验收</span><b>✦</b><span>45 分钟送达</span><b>✦</b><span>花材当日现采</span><b>✦</b>
+  </div>
+</div>
+
+<!-- ======= 01 搭花工坊 ======= -->
+<section class="block block-tint" id="diy">
+  <div class="wrap">
+    <div class="head">
+      <div class="idx">01 · DIY WORKSHOP</div>
+      <h2>搭花工坊 · 三步拥有一束「你的花」</h2>
+      <span class="hand">不会搭也没关系，AI 按花材与预算帮你算好还画给你看 ↓</span>
+    </div>
+    <div class="demo-note">
+      <span class="dn-k">LIVE</span>
+      <p><b>这一块会真的调用 AI 生图模型出图。</b>你选的大小、花材与感觉，先被 4 条策略（单主花 / 双主花并重 / 当季跳色 / 预算满配）算出 4 套<b>彼此不同</b>的搭配方案——支数、单价、小计、合计全部按下方价目表实算；再把每套方案的花材与支数翻译成生图提示词，交给本地代理（<code>127.0.0.1:8787</code>）转交<b>真实图像模型</b>画出 4 张<b>全新</b>的成品图。图角带「AI生成」标识，是《人工智能生成合成内容标识办法》要求的强制标识，也正好说明它不是实拍照片。生成图会缓存在本地 <code>assets/generated/</code>。代理没启动时自动回落到素材库示意图并明确告诉你。</p>
+    </div>
+    <div class="diy-grid">
+      <!-- 左：选择区 -->
+      <div class="diy-panel">
+        <div class="fld">
+          <label><span class="fn">STEP 1</span><span class="ft">定个大小</span><span class="fh">基础价已含包装与配送</span></label>
+          <div class="sizes" id="sizeRow"></div>
+        </div>
+        <div class="fld">
+          <label><span class="fn">STEP 2</span><span class="ft">挑你喜欢的花材</span><span class="fh">点一点加入，多选</span></label>
+          <div class="flw-pick" id="flwPick"></div>
+        </div>
+        <div class="fld">
+          <label><span class="fn">STEP 3</span><span class="ft">想要哪种感觉？</span><span class="fh">可多选</span></label>
+          <div class="vibes" id="vibeRow">
+            <button class="chip" data-v="奶油感">奶油感</button>
+            <button class="chip" data-v="森系">森系</button>
+            <button class="chip" data-v="复古油画">复古油画</button>
+            <button class="chip" data-v="简约高级">简约高级</button>
+            <button class="chip" data-v="元气明亮">元气明亮</button>
+            <button class="chip" data-v="冷感小众">冷感小众</button>
+          </div>
+        </div>
+        <div class="fld">
+          <label><span class="fn">+</span><span class="ft">再补充一句也行</span><span class="fh">选填</span></label>
+          <textarea id="prompt" placeholder="比如：送给刚入职的闺蜜，想要温柔一点但别太甜……"></textarea>
+        </div>
+      </div>
+      <!-- 右：清单 + 出图 -->
+      <div class="diy-side">
+        <div class="diy-sum">
+          <h3>你的搭配单</h3>
+          <div class="sum-list" id="sumList">还没选花材，从左边点几种喜欢的吧</div>
+          <div class="sum-row">
+            <span class="sl1">预估价格（含包装配送）</span>
+            <span class="sp"><i>¥</i><b id="sumPrice">99</b></span>
+          </div>
+          <div class="sum-tip">最终价格以花艺师确认为准，绝无隐藏费用</div>
+          <button class="btn btn-clay" id="genBtn">AI 生成 4 套搭配图</button>
+          <div class="svc-line" id="svcLine"><i class="dot"></i><span>AI 生图服务：检测中…</span></div>
+          <div class="quota-row">
+            <span id="quotaText">未登录 · 今日剩余 3 / 3 次</span>
+            <a id="quotaReset" href="#diy">重置演示额度</a>
+          </div>
+        </div>
+        <div class="diy-out">
+          <div class="pane-note" id="paneNote">
+            <span class="hand">方案和成品图会出现在这里</span>
+            点「AI 生成 4 套搭配图」，先算方案，再让模型画出 4 张新图
+          </div>
+          <div class="loading" id="candLoading">
+            <div class="skel"><div></div><div></div><div></div><div></div></div>
+            <p class="loadtip">正在算花材支数与价格，接着交给图像模型出图…</p>
+          </div>
+          <div class="results" id="candResults">
+            <div class="cands" id="candGrid"></div>
+            <div class="ai-status" id="aiStatus"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= 02 灵感配方 ======= -->
+<section class="block" id="scenes">
+  <div class="wrap">
+    <div class="head">
+      <div class="idx">02 · RECIPES</div>
+      <h2>抄作业专区 · 每个场合都有参考答案</h2>
+      <span class="hand">点一个场合，直接抄，也可以拿去工坊改</span>
+    </div>
+    <div class="scenes" id="sceneRow"></div>
+    <div class="sp">
+      <div class="sp-head">
+        <div class="sp-l">
+          <span class="sp-i" id="spIndex">01 / 07</span>
+          <span class="sp-n" id="spTitle">生日</span>
+          <span class="sp-d" id="spSub">把「生日快乐」开成一束花</span>
+        </div>
+        <div class="sp-r">
+          <a class="tlink" href="#diy" id="spDiy">按这个思路自己搭 →</a>
+        </div>
+      </div>
+      <div class="sp-grid" id="spGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= 03 成品花礼 ======= -->
+<section class="block block-tint" id="shop">
+  <div class="wrap">
+    <div class="head head-2col">
+      <div>
+        <div class="idx">03 · READY-MADE</div>
+        <h2>不想动脑？<br>成品花礼直接拿</h2>
+        <span class="hand">每一束也都可以照着改哦</span>
+      </div>
+      <a class="tlink" href="#diy" style="justify-self:end">还是想去自己搭 →</a>
+    </div>
+    <div class="tabs" id="tabs">
+      <button class="tab on" data-tab="all">全部</button>
+      <button class="tab" data-tab="hot">本周热卖</button>
+      <button class="tab" data-tab="love">表白恋爱</button>
+      <button class="tab" data-tab="friend">送朋友</button>
+      <button class="tab" data-tab="grad">毕业启程</button>
+      <button class="tab" data-tab="daily">取悦自己</button>
+    </div>
+    <div class="pgrid" id="pgrid"></div>
+  </div>
+</section>
+
+<!-- ======= 04 按图验收 ======= -->
+<section class="block" id="promise">
+  <div class="wrap">
+    <div class="head">
+      <div class="idx">04 · PROMISE</div>
+      <h2>图是图，花是花。不像，就重做。</h2>
+      <p>每一束交付前拍照发你，与下单时的效果图放在一起核对。还原度不到 90%，现场重做，不用你开口。</p>
+    </div>
+    <div class="cmp">
+      <figure>
+        <span class="lab">AI 效果图</span>
+        <div class="img"><img src="assets/generated/hy-image-3.5-wb-7ca14739e6a8.png" alt="AI 依据搭配单生成的花束效果图，带 AI 生成标识"></div>
+        <figcaption><span>依搭配单生成 · 白玫瑰×5 粉玫瑰×7 绣球×3 洋桔梗×5 尤加利</span><span class="mono">RENDER</span></figcaption>
+      </figure>
+      <figure>
+        <span class="lab">花艺师交付实拍</span>
+        <div class="img"><img src="assets/lovecombo.jpg" alt="花艺师交付的实物花束实拍照片"></div>
+        <figcaption><span>实收花束 · 交付前核验照</span><span class="big">≥90%</span></figcaption>
+      </figure>
+    </div>
+    <p class="cmp-note">对照说明：左图是<b>真实的 AI 生图输出</b>（由工坊按上面那份搭配单调用图像模型生成，角标带「AI生成」标识），右图是<b>真实拍摄</b>的交付样例。两者<b>不是同一束花的实拍与效果图</b>，而是按同一份搭配单分别产出的两个样本，用来说明「先出图 → 照图做 → 按图验收」这条链路。「≥90%」是本店的验收承诺，正式上线后按每一单实测得出。</p>
+    <div class="vs-row">
+      <div class="line"></div>
+      <span class="hand">不像就重做，写进订单里的那种</span>
+      <div class="line"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= 数据带 ======= -->
+<section class="band">
+  <div class="wrap">
+    <div class="head" style="margin-bottom:0">
+      <div class="idx">05 · WHY US</div>
+      <h2>被 3 万个年轻人选择，靠的不是运气</h2>
+      <p>明码标价、AI 先出图、按图验收、超时赔付——写进规则里的安心。</p>
+    </div>
+    <div class="nums">
+      <div><div class="n">45<i>min</i></div><div class="l">平均送达时长，超时赔</div></div>
+      <div><div class="n">200<i>+</i></div><div class="l">当季花材每周更新</div></div>
+      <div><div class="n">≥90<i>%</i></div><div class="l">按图验收还原度承诺</div></div>
+      <div><div class="n">4.9<i>/5</i></div><div class="l">3.2 万条真实评价均分</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= 06 花材图鉴 ======= -->
+<section class="block" id="guide">
+  <div class="wrap">
+    <div class="head head-2col">
+      <div>
+        <div class="idx">06 · THIS WEEK</div>
+        <h2>本周花市 · 像逛书店一样挑花</h2>
+        <span class="hand">看中哪支？点一下直接加进搭配单</span>
+      </div>
+      <a class="tlink" href="#diy" style="justify-self:end">去搭花工坊 →</a>
+    </div>
+    <div class="guide" id="flwGrid"></div>
+  </div>
+</section>
+
+<!-- ======= 07 关于 ======= -->
+<section class="block block-tint" id="about">
+  <div class="wrap">
+    <div class="head">
+      <div class="idx">07 · ABOUT</div>
+      <h2>像书店一样，<br>花也可以慢慢挑。</h2>
+    </div>
+    <div class="about">
+      <figure class="big">
+        <div class="frame">
+          <img src="assets/about1.jpg" alt="拾花造境工作室，像书店一样的花店空间">
+        </div>
+        <figcaption>上海 · 乌鲁木齐中路店</figcaption>
+      </figure>
+      <div>
+        <h3>我们相信，送花这件事，<br>应该多一点「自己」。</h3>
+        <p>传统花店替你决定一切：替你说爱、替你道歉、替你庆祝。但收到花的人，想看见的是「你」——你挑的花材，你定的颜色，你想说的话。</p>
+        <p>所以我们把花店改成了一间「花的书店」：花材明码标价摆在那里，随便翻、随便搭；拿不准效果，AI 先按你挑的花材算出方案、画出成品图给你看；满意了花艺师再照图动手，做完拍照跟你确认。</p>
+        <p>三年前从乌鲁木齐中路一间 20 平米的小店开始，现在上海 6 家门店，全部坚持同一件事：花是你的，主意也是你的。</p>
+        <div class="store2">
+          <figure>
+            <div class="img"><img src="assets/store.jpg" alt="门店内景，花材像书一样陈列"></div>
+            <figcaption>花材墙 · 明码标价随便挑</figcaption>
+          </figure>
+          <figure>
+            <div class="img"><img src="assets/festival1.jpg" alt="节日花艺陈列"></div>
+            <figcaption>节日季 · 每周更换陈列</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= CTA ======= -->
+<section class="cta">
+  <div class="wrap">
+    <span class="hand">别再把选择交给别人</span>
+    <h2>第一束亲手搭的花，<br>今天就可以有。</h2>
+    <p>现在搭，最快 45 分钟后送到 TA 手上</p>
+    <a class="btn btn-clay" href="#diy">去搭一束花 →</a>
+  </div>
+</section>
+
+<!-- ======= 页脚 ======= -->
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="#top"><span class="cn">拾花造境</span><span class="en" style="margin-left:10px">Bloom Atelier</span></a>
+        <p class="desc">一家可以自己搭配的花店。选花、定色、控预算都由你来，AI 先出图，满意再下单，45 分钟送达。</p>
+      </div>
+      <div>
+        <h5>逛一逛</h5>
+        <a href="#diy">搭花工坊</a>
+        <a href="#scenes">灵感配方</a>
+        <a href="#shop">成品花礼</a>
+        <a href="#guide">花材图鉴</a>
+      </div>
+      <div>
+        <h5>安心保障</h5>
+        <a href="#promise">按图验收</a>
+        <a href="#promise">不像重做</a>
+        <a href="#promise">超时赔付</a>
+        <a href="#promise">坏花包赔</a>
+      </div>
+      <div>
+        <h5>找到我们</h5>
+        <a href="#about">门店位置</a>
+        <a href="#top">商务合作</a>
+        <a href="#top">加入我们</a>
+      </div>
+    </div>
+    <div class="copy">© 2026 拾花造境 BLOOM ATELIER · 沪ICP备XXXXXXXX号 · V0.1 产品概念演示：工坊的搭配引擎为真实规则计算，图像由真实模型生成（角标带「AI生成」标识）；生图走本地代理 127.0.0.1:8787，代理未启动时回落到素材库实拍示意图。品牌、门店与评价数据为概念设定。</div>
+  </div>
+</footer>
+
+<!-- ======= 购物车（搭配清单） ======= -->
+<div class="cart-mask" id="cartMask"></div>
+<aside class="cart" id="cart" aria-hidden="true">
+  <div class="cart-top">
+    <div><span class="ct">搭配清单</span><span class="cn" id="cartN">0 ITEMS</span></div>
+    <button class="cart-x" id="cartClose" aria-label="关闭">×</button>
+  </div>
+  <div class="cart-list" id="cartList"></div>
+  <div class="cart-foot" id="cartFoot" hidden>
+    <div class="sum"><span>合计（含包装配送）</span><b id="cartTotal">¥0</b></div>
+    <button class="btn btn-clay" id="checkoutBtn">去下单 · 45 分钟送达</button>
+    <div class="ctip">下单后花艺师 5 分钟内与你确认细节</div>
+  </div>
+</aside>
+
+<div class="toast" id="toast"><span class="tk">拾花造境</span><span id="toastMsg"></span></div>
+
+<script>
+/* ================= 数据 ================= */
+const SIZES=[
+  {id:'s', name:'小巧一束', desc:'3-5 种花材 · 伴手小惊喜', base:59},
+  {id:'m', name:'标准花束', desc:'5-7 种花材 · 日常送礼刚好', base:99},
+  {id:'l', name:'丰盛一捧', desc:'7-9 种花材 · 重要日子', base:169},
+  {id:'xl',name:'排面担当', desc:'9+ 种花材 · 出场即焦点', base:259},
+];
+const FLOWERS=[
+  {id:'rose',  name:'粉玫瑰', en:'Pink Rose',   price:12, mean:'温柔的偏爱', img:'assets/fenmeigui.jpg',  role:'main', stems:5, season:[4,5,6,10,11,12]},
+  {id:'carna', name:'康乃馨', en:'Carnation',   price:8,  mean:'温暖的谢意', img:'assets/carnation.jpg',  role:'fill', stems:6, season:[5,6,10,11,12]},
+  {id:'hydra', name:'绣球',   en:'Hydrangea',   price:18, mean:'圆满与团聚', img:'assets/hydrangea.jpg', role:'main', stems:3, season:[5,6,7,8]},
+  {id:'lily',  name:'百合',   en:'Lily',        price:15, mean:'干净的心意', img:'assets/lily.jpg',      role:'main', stems:4, season:[5,6,7,8,9]},
+  {id:'daisy', name:'小雏菊', en:'Daisy',       price:6,  mean:'天真与快乐', img:'assets/xiaochuju.jpg', role:'fill', stems:8, season:[3,4,5,6,9,10,11]},
+  {id:'sun',   name:'向日葵', en:'Sunflower',   price:9,  mean:'朝着亮处生长', img:'assets/sunflower.jpg', role:'main', stems:3, season:[6,7,8,9,10]},
+  {id:'wrose', name:'白玫瑰', en:'White Rose',  price:13, mean:'干净而笃定', img:'assets/whiterose.jpg', role:'main', stems:5, season:[3,4,5,6,11,12]},
+];
+const PRODUCTS=[
+  {id:'p1', name:'粉雾恋人',   cat:'love',   price:269, img:'assets/mixlove.jpg',          flag:'本周热卖'},
+  {id:'p2', name:'心上人',     cat:'love',   price:329, img:'assets/lovecombo.jpg',        flag:'店长推荐'},
+  {id:'p3', name:'渐变玫瑰园', cat:'love',   price:389, img:'assets/rosagrad.jpg'},
+  {id:'p4', name:'烟火气',     cat:'friend', price:299, img:'assets/mixbirthday.jpg',      flag:'回头客多'},
+  {id:'p5', name:'向日而生',   cat:'friend', price:219, img:'assets/sungrad.jpg'},
+  {id:'p6', name:'百合心事',   cat:'friend', price:269, img:'assets/lilybirthday.jpg'},
+  {id:'p7', name:'生日进行曲', cat:'friend', price:289, img:'assets/festivalbirthday.jpg'},
+  {id:'p8', name:'云端漫步',   cat:'grad',   price:239, img:'assets/mixgrad.jpg'},
+  {id:'p9', name:'蓝调时刻',   cat:'grad',   price:249, img:'assets/bluegrad.jpg'},
+  {id:'p10',name:'春风得意',   cat:'grad',   price:199, img:'assets/bouquet1.jpg'},
+  {id:'p11',name:'山间野信',   cat:'daily',  price:189, img:'assets/bouquet2.jpg'},
+  {id:'p12',name:'白噪音',     cat:'daily',  price:229, img:'assets/bouquet3.jpg'},
+];
+const HOT=['p1','p2','p4','p7'];
+const CAT_NAME={love:'表白恋爱',friend:'送朋友',grad:'毕业启程',daily:'取悦自己'};
+const SCENES=[
+  {id:'birthday',t:'生日',  en:'Birthday',  desc:'把「生日快乐」开成一束花', picks:['p7','p4','p5']},
+  {id:'confess', t:'告白',  en:'Confession',desc:'替你把那句话开成花',     picks:['p1','p2','p3']},
+  {id:'anniv',   t:'纪念日',en:'Anniversary',desc:'每一年都值得一种玫瑰',   picks:['p3','p2','p1']},
+  {id:'sorry',   t:'道歉',  en:'Apology',   desc:'先让花把台阶铺好',       picks:['p11','p12','p6']},
+  {id:'care',    t:'探望',  en:'Get Well',  desc:'带一点阳光去看望',       picks:['p5','p6','p12']},
+  {id:'grad',    t:'毕业',  en:'Graduation',desc:'前程似锦，花开满路',     picks:['p8','p9','p10']},
+  {id:'daily',   t:'日常',  en:'Everyday',  desc:'不需要理由，想送就送',   picks:['p11','p12','p4']},
+];
+/* 配图池：全部为素材库里的真实实拍花束照片（按主花匹配，用于成品观感示意） */
+const FLOWER_PHOTOS={
+  rose :['assets/rosagrad.jpg','assets/rosebirthday.jpg','assets/mixlove.jpg','assets/festival2.jpg'],
+  carna:['assets/festivalbirthday.jpg','assets/festival2.jpg','assets/hunda.jpg'],
+  hydra:['assets/bluegrad.jpg','assets/mixgrad.jpg','assets/wedding4.jpg'],
+  lily :['assets/lilybirthday.jpg','assets/wedding4.jpg'],
+  daisy:['assets/bouquet2.jpg','assets/bouquet3.jpg'],
+  sun  :['assets/sungrad.jpg','assets/mixbirthday.jpg'],
+  wrose:['assets/wedding6.jpg','assets/wedding5.jpg','assets/bouquet1.jpg']
+};
+const REAL_POOL=['assets/rosagrad.jpg','assets/rosebirthday.jpg','assets/mixlove.jpg','assets/festival2.jpg',
+  'assets/festivalbirthday.jpg','assets/bluegrad.jpg','assets/mixgrad.jpg','assets/wedding4.jpg',
+  'assets/lilybirthday.jpg','assets/wedding5.jpg','assets/wedding6.jpg','assets/bouquet1.jpg',
+  'assets/bouquet2.jpg','assets/bouquet3.jpg','assets/sungrad.jpg','assets/mixbirthday.jpg',
+  'assets/hunda.jpg','assets/lovecombo.jpg'];
+
+/* ================= 工具 ================= */
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const fmt=n=>'¥'+n.toLocaleString('zh-CN');
+const prod=id=>PRODUCTS.find(p=>p.id===id);
+let toastTimer;
+function toast(msg){
+  $('#toastMsg').textContent=msg;
+  $('#toast').classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>$('#toast').classList.remove('on'),2400);
+}
+
+/* ================= 地址切换 ================= */
+const ADDR=[{city:'上海 · 全城',t:45},{city:'上海 · 静安',t:30},{city:'上海 · 徐汇',t:35},{city:'上海 · 浦东',t:50}];
+let ai=0;
+$('#switchAddr').addEventListener('click',e=>{
+  e.stopPropagation();
+  ai=(ai+1)%ADDR.length;
+  $('#city').textContent=ADDR[ai].city;
+  $('#mtime').textContent=ADDR[ai].t;
+  toast('已切换到 '+ADDR[ai].city+'，预计 '+ADDR[ai].t+' 分钟送达');
+});
+
+/* ================= 移动菜单 ================= */
+$('#burger').addEventListener('click',()=>$('#mmenu').classList.toggle('open'));
+$$('#mmenu a').forEach(a=>a.addEventListener('click',()=>$('#mmenu').classList.remove('open')));
+
+/* ================= 购物车 ================= */
+let cart=[];
+const cartEl=$('#cart');
+function openCart(){cartEl.classList.add('on');$('#cartMask').classList.add('on');cartEl.setAttribute('aria-hidden','false')}
+function closeCart(){cartEl.classList.remove('on');$('#cartMask').classList.remove('on');cartEl.setAttribute('aria-hidden','true')}
+$('#cartBtn').addEventListener('click',openCart);
+$('#cartClose').addEventListener('click',closeCart);
+$('#cartMask').addEventListener('click',closeCart);
+function addToCart(item){
+  const f=cart.find(c=>c.pid===item.pid);
+  if(f)f.qty++;else cart.push({...item,qty:1});
+  renderCart();
+  toast('已加入清单 · '+item.name);
+}
+function renderCart(){
+  const n=cart.reduce((s,c)=>s+c.qty,0);
+  const badge=$('#cartCount');
+  badge.hidden=n===0;badge.textContent=n;
+  $('#cartN').textContent=n+' ITEMS';
+  const list=$('#cartList');
+  if(!cart.length){
+    list.innerHTML='<div class="cart-empty"><div class="ce-ic">花</div>清单还是空的<br><a href="#diy" id="ceGo">去搭一束花 →</a></div>';
+    const go=$('#ceGo');if(go)go.addEventListener('click',closeCart);
+    $('#cartFoot').hidden=true;return;
+  }
+  $('#cartFoot').hidden=false;
+  list.innerHTML=cart.map(c=>
+    '<div class="ci" data-pid="'+c.pid+'">'+
+      '<div class="pic"><img src="'+c.img+'" alt=""></div>'+
+      '<div><div class="nm">'+c.name+'</div>'+
+      (c.note?'<div class="note">'+c.note+'</div>':'')+
+      '<div class="r"><span class="qty"><button data-a="-">−</button><span>'+c.qty+'</span><button data-a="+">+</button></span>'+
+      '<span class="pr">'+fmt(c.price*c.qty)+'</span>'+
+      '<button class="del">移除</button></div></div></div>').join('');
+  $('#cartTotal').textContent=fmt(cart.reduce((s,c)=>s+c.price*c.qty,0));
+}
+renderCart();
+$('#cartList').addEventListener('click',e=>{
+  const row=e.target.closest('.ci');if(!row)return;
+  const pid=row.dataset.pid;const it=cart.find(c=>c.pid===pid);if(!it)return;
+  if(e.target.closest('.del')){cart=cart.filter(c=>c.pid!==pid);renderCart();return;}
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.a==='+')it.qty++;
+  if(b.dataset.a==='-'){it.qty--;if(it.qty<=0)cart=cart.filter(c=>c.pid!==pid);}
+  renderCart();
+});
+$('#checkoutBtn').addEventListener('click',()=>{
+  if(!cart.length)return;
+  const n=cart.reduce((s,c)=>s+c.qty,0);
+  cart=[];renderCart();closeCart();
+  toast('订单已提交 · '+n+' 件花礼，花艺师 5 分钟内联系你确认');
+});
+
+/* ================= DIY 工坊 ================= */
+const diy={size:'m',flowers:new Set(['rose','wrose']),vibes:new Set(['奶油感']),lastVibe:'奶油感',adopted:null};
+/* 支数随规格缩放；每种花材的标准支数见 FLOWERS.stems */
+const SIZE_MULT={s:0.6,m:1,l:1.4,xl:1.8};
+const STEM_MIN=2;
+const stemsFor=f=>Math.max(STEM_MIN,Math.round(f.stems*(SIZE_MULT[diy.size]||1)));
+/* 大小 */
+$('#sizeRow').innerHTML=SIZES.map(s=>
+  '<div class="size'+(s.id===diy.size?' on':'')+'" data-id="'+s.id+'">'+
+  '<div class="sn">'+s.name+'</div><div class="sd">'+s.desc+'</div>'+
+  '<div class="sp2">基础 '+fmt(s.base)+'</div></div>').join('');
+$('#sizeRow').addEventListener('click',e=>{
+  const el=e.target.closest('.size');if(!el)return;
+  diy.size=el.dataset.id;
+  $$('#sizeRow .size').forEach(x=>x.classList.toggle('on',x===el));
+  diy.adopted=null;
+  renderSum();
+});
+/* 花材 */
+function renderPick(){
+  $('#flwPick').innerHTML=FLOWERS.map(f=>
+    '<div class="fp'+(diy.flowers.has(f.id)?' on':'')+'" data-id="'+f.id+'">'+
+    '<img src="'+f.img+'" alt="'+f.name+'"><span class="fn2">'+f.name+'</span>'+
+    '<span class="fp2">'+fmt(f.price)+'/支</span></div>').join('');
+}
+renderPick();
+$('#flwPick').addEventListener('click',e=>{
+  const el=e.target.closest('.fp');if(!el)return;
+  const id=el.dataset.id;
+  if(diy.flowers.has(id))diy.flowers.delete(id);else diy.flowers.add(id);
+  el.classList.toggle('on');diy.adopted=null;renderSum();
+});
+/* 感觉 */
+$('#vibeRow').addEventListener('click',e=>{
+  const el=e.target.closest('.chip');if(!el)return;
+  const v=el.dataset.v;
+  if(diy.vibes.has(v)){
+    diy.vibes.delete(v);
+    if(diy.lastVibe===v)diy.lastVibe=[...diy.vibes][0]||'';
+  }else{
+    diy.vibes.add(v);diy.lastVibe=v;
+  }
+  el.classList.toggle('on');
+});
+$$('#vibeRow .chip').forEach(c=>{if(diy.vibes.has(c.dataset.v))c.classList.add('on')});
+/* ---------- 搭配引擎：4 条真实策略，支数与金额全部实算 ---------- */
+const MONTH=new Date().getMonth()+1;
+function baseItems(){
+  return [...diy.flowers].map(id=>{
+    const f=FLOWERS.find(x=>x.id===id);
+    return {f:f,n:stemsFor(f)};
+  });
+}
+function mkScheme(tag,items,name,desc,mainId,leads){
+  const size=SIZES.find(s=>s.id===diy.size);
+  const rows=items.map(x=>({id:x.f.id,name:x.f.name,n:x.n,price:x.f.price,sub:x.n*x.f.price}));
+  const flowerCost=rows.reduce((s,r)=>s+r.sub,0);
+  return {tag:tag,name:name,desc:desc,mainId:mainId,rows:rows,leads:leads||[],
+    pack:size.base,flowerCost:flowerCost,total:size.base+flowerCost};
+}
+function buildSchemes(){
+  const picks=[...diy.flowers].map(id=>FLOWERS.find(f=>f.id===id));
+  if(!picks.length)return [];
+  const vibe=diy.lastVibe||([...diy.vibes][0])||'自然系';
+  const out=[];
+  /* 策略 1 · 单主花：主花支数加倍，其余依次递减 */
+  const main=picks.slice().sort((a,b)=>(b.role==='main')-(a.role==='main')||b.price-a.price)[0];
+  const s1=[{f:main,n:stemsFor(main)*2}];
+  picks.filter(f=>f!==main).forEach((f,i)=>s1.push({f:f,n:Math.max(STEM_MIN,stemsFor(f)-i)}));
+  out.push(mkScheme('单主花',s1,vibe+' · '+main.name+'主花','主花加倍支数，其余依次递减，主次一眼分明',main.id,[main.name]));
+  /* 策略 2 · 双主花并重 */
+  const mains=picks.filter(f=>f.role==='main');
+  const two=(mains.length>=2?mains:picks).slice(0,2);
+  const s2=two.map(f=>({f:f,n:stemsFor(f)+2}));
+  picks.filter(f=>two.indexOf(f)<0).forEach((f,i)=>s2.push({f:f,n:Math.max(STEM_MIN,stemsFor(f)-1-i)}));
+  out.push(mkScheme('双主花并重',s2,vibe+' · '+two.map(f=>f.name).join(' × '),'两支主花同台，份量均衡不偏科',two[0].id,two.map(f=>f.name)));
+  /* 策略 3 · 当季跳色：让当季花当主角，主花退回标准支数 */
+  const seasonal=FLOWERS.filter(f=>f.season.indexOf(MONTH)>=0&&!diy.flowers.has(f.id));
+  const accent=seasonal.length?seasonal.slice().sort((a,b)=>Math.abs(b.price-main.price)-Math.abs(a.price-main.price))[0]:null;
+  const s3=baseItems();
+  if(accent)s3.push({f:accent,n:stemsFor(main)+1});
+  out.push(mkScheme('当季跳色',s3,vibe+' · '+(accent?accent.name+'当季':main.name+'当季'),
+    accent?'当季花支数压过主花、抢眼当主角，主色退为底色':'当季暂无新花材，按标准支数配置',main.id,
+    [accent?accent.name:main.name]));
+  /* 策略 4 · 预算满配：预算内贪心加料 */
+  const size=SIZES.find(s=>s.id===diy.size);
+  const budget=Math.round(size.base*1.9);
+  const s4=baseItems();
+  let spent=s4.reduce((s,x)=>s+x.f.price*x.n,0);
+  FLOWERS.slice().sort((a,b)=>a.price-b.price).forEach(f=>{
+    if(diy.flowers.has(f.id))return;
+    const inc=f.price*STEM_MIN;
+    if(spent+inc>budget)return;
+    s4.push({f:f,n:STEM_MIN});spent+=inc;
+  });
+  for(let k=0;k<4;k++){
+    const cand=s4.slice().sort((a,b)=>a.f.price-b.f.price)[0];
+    if(!cand)break;
+    const inc=cand.f.price*2;
+    if(spent+inc>budget)break;
+    cand.n+=2;spent+=inc;
+  }
+  out.push(mkScheme('预算满配',s4,vibe+' · 满配'+s4.length+' 种',
+    '花材预算 ≤ ¥'+budget+'，在此上限内尽量多放花材与支数',s4[0].f.id,s4.slice(0,2).map(x=>x.f.name)));
+  /* 配图：按主花匹配实拍花束照片，4 张不重样 */
+  const used={};
+  out.forEach(c=>{
+    const list=FLOWER_PHOTOS[c.mainId]||[];
+    let pick=null;
+    for(const im of list){if(!used[im]){pick=im;break;}}
+    if(!pick)for(const im of REAL_POOL){if(!used[im]){pick=im;break;}}
+    if(!pick)pick=list[0]||REAL_POOL[0];
+    used[pick]=1;c.img=pick;
+    c.mainName=(FLOWERS.find(f=>f.id===c.mainId)||{name:'花束'}).name;
+  });
+  return out;
+}
+
+/* ---------- 清单与价格（与引擎同源，数字真实） ---------- */
+function renderSum(){
+  const size=SIZES.find(s=>s.id===diy.size);
+  let html='',total;
+  if(diy.adopted){
+    total=diy.adopted.total;
+    html='<span class="tag">'+size.name+' · '+fmt(size.base)+'</span>'+
+      diy.adopted.rows.map(r=>'<span class="tag">'+r.name+' ×'+r.n+' · '+fmt(r.sub)+'</span>').join('');
+  }else{
+    const fl=[...diy.flowers].map(id=>FLOWERS.find(f=>f.id===id));
+    total=size.base+fl.reduce((s,f)=>s+f.price*stemsFor(f),0);
+    html='<span class="tag">'+size.name+' · '+fmt(size.base)+'</span>'+
+      (fl.length?fl.map(f=>'<span class="tag">'+f.name+' ×'+stemsFor(f)+' · '+fmt(f.price*stemsFor(f))+'</span>').join('')
+                 :' 还没选花材，去左边挑几种');
+  }
+  $('#sumList').innerHTML=html;
+  $('#sumPrice').textContent=total.toLocaleString('zh-CN');
+}
+renderSum();
+/* ---------- 每日演示配额：本地真实计数，用尽即锁 ---------- */
+const QK='shihua_diy_quota_v1',QMAX=3;
+const todayStr=()=>{const d=new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function readQ(){try{const o=JSON.parse(localStorage.getItem(QK)||'null');
+  if(o&&o.date===todayStr())return o;}catch(e){}
+  return {date:todayStr(),used:0};}
+function writeQ(o){try{localStorage.setItem(QK,JSON.stringify(o));}catch(e){}}
+function qLeft(){return Math.max(0,QMAX-readQ().used);}
+let busy=false;
+function renderQ(){
+  const left=qLeft(),el=$('#quotaText'),btn=$('#genBtn'),reset=$('#quotaReset');
+  el.textContent=left>0?('未登录 · 今日剩余 '+left+' / '+QMAX+' 次'):('今日额度已用完 · 明日 0:00 重置');
+  el.classList.toggle('out',left<=0);
+  if(left<=0){
+    btn.disabled=true;
+    btn.title='今日额度已用完 · 明日 0:00 重置（可点下方「重置演示额度」继续演示）';
+    if(!busy)btn.textContent='今日额度已用完';
+    if(reset){reset.classList.add('hot');reset.textContent='重置演示额度 · 点此继续';}
+  }else{
+    btn.disabled=false;btn.title='';
+    if(busy)btn.textContent='AI 正在出图…';
+    else btn.textContent='AI 生成 4 套搭配图';
+    if(reset){reset.classList.remove('hot');reset.textContent='重置演示额度';}
+  }
+}
+renderQ();
+$('#quotaReset').addEventListener('click',e=>{
+  e.preventDefault();writeQ({date:todayStr(),used:0});renderQ();
+  toast('演示额度已重置 · 可再生成 '+QMAX+' 次');
+});
+
+/* ================= AI 生图：真实调用本地代理 → 图像模型 ================= */
+const AI_API='http://127.0.0.1:8787';
+const FLOWER_EN={rose:'pink roses',carna:'carnations',hydra:'hydrangeas',lily:'lilies',
+  daisy:'small white daisies',sun:'sunflowers',wrose:'white roses'};
+const VIBE_EN={
+  '奶油感':'creamy warm ivory and soft blush palette, gentle diffused light',
+  '森系':'woodland green and earthy natural palette with eucalyptus foliage',
+  '复古油画':'vintage oil painting style, muted romantic tones, painterly texture',
+  '简约高级':'minimalist high-end style, restrained near-monochrome palette, clean geometry',
+  '元气明亮':'bright cheerful saturated palette, sunny lively mood',
+  '冷感小众':'cool muted small-batch style, dusty blue and grey-green tones'
+};
+const SIZE_EN={s:'a small petite hand-tied bouquet',m:'a standard hand-tied bouquet',
+  l:'a lush abundant bouquet',xl:'a grand statement bouquet'};
+const escHtml=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const enName=n=>{const f=FLOWERS.find(x=>x.name===n);return f?(FLOWER_EN[f.id]||n):n;};
+function leadEn(c){
+  const L=c.leads.map(enName).filter(Boolean);
+  if(c.tag==='单主花')return 'The '+(L[0]||'main flower')+' is the clear focal point, its quantity visibly dominant.';
+  if(c.tag==='双主花并重')return 'The '+(L.join(' and ')||'two main flowers')+' share equal visual weight as co-leads.';
+  if(c.tag==='当季跳色')return 'The seasonal accent flowers take the visual lead while the base flowers recede into the background.';
+  if(c.tag==='预算满配')return 'A lush abundant arrangement filling every space with many different flower types.';
+  return '';
+}
+/* 把一套真实方案翻译成生图提示词 */
+function buildImagePrompt(c){
+  const vibe=diy.lastVibe||'自然系';
+  const fl=c.rows.map(r=>enName(r.name)+' ('+r.n+' stems)').join(', ');
+  const note=$('#prompt').value.trim();
+  let p='Professional florist product photograph of '+SIZE_EN[diy.size]+' containing '+fl+'. '+
+    (VIBE_EN[vibe]||'natural balanced palette')+'. '+leadEn(c)+
+    ' Wrapped in matte kraft paper with a silk ribbon. Soft natural daylight, clean minimal warm background, '+
+    'shallow depth of field, high detail, photorealistic flower texture, no text.';
+  if(note)p+=' Additional request from the customer: '+note;
+  return p;
+}
+async function aiHealth(){
+  try{
+    const r=await fetch(AI_API+'/api/health',{cache:'no-store'});
+    if(!r.ok)return {ok:false,reason:'代理返回 HTTP '+r.status};
+    const j=await r.json();
+    return {ok:!!j.ready,provider:j.provider||'',reason:j.hint||''};
+  }catch(e){
+    return {ok:false,reason:'未检测到本地 AI 生图服务（'+AI_API+'）'};
+  }
+}
+async function aiGenerate(prompt){
+  const r=await fetch(AI_API+'/api/generate',{method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({prompt:prompt,size:'1024x1024'})});
+  const j=await r.json().catch(()=>({ok:false,error:'代理返回了非 JSON 响应'}));
+  if(!r.ok||!j.ok)throw new Error(j.error||('代理返回 HTTP '+r.status));
+  return j;
+}
+/* ---------- 生成：先算方案，再让模型逐张出图 ---------- */
+function renderSvc(state,text){
+  const el=$('#svcLine');if(!el)return;
+  el.className='svc-line '+state;
+  el.querySelector('span').textContent=text;
+}
+async function refreshSvc(){
+  const h=await aiHealth();
+  if(h.ok)renderSvc('on','AI 生图服务：已连接 · '+h.provider);
+  else if(/未检测到/.test(h.reason))renderSvc('off','AI 生图服务：未启动 · 启动后即可真实出图');
+  else renderSvc('off','AI 生图服务：凭据不可用 · 需更新 ai-key.json');
+  return h;
+}
+refreshSvc();
+let candData=[];
+$('#genBtn').addEventListener('click',async()=>{
+  if(!diy.flowers.size){toast('先挑至少一种花材吧');return;}
+  if(qLeft()<=0){toast('今日额度已用完 · 明日 0:00 重置');return;}
+  busy=true;
+  const btn=$('#genBtn');btn.disabled=true;btn.textContent='计算中…';
+  $('#paneNote').style.display='none';
+  $('#candResults').classList.remove('show');
+  $('#aiStatus').className='ai-status';
+  $('#candLoading').classList.add('show');
+  await new Promise(r=>setTimeout(r,420));
+  candData=buildSchemes();
+  const o=readQ();o.used+=1;writeQ(o);
+  const health=await aiHealth();
+  $('#candLoading').classList.remove('show');
+  $('#candResults').classList.add('show');
+  renderCands(health.ok);
+  renderQ();
+  if(!health.ok){
+    const down=/未检测到/.test(health.reason);
+    $('#aiStatus').className='ai-status show warn';
+    $('#aiStatus').innerHTML='<b>AI 生图服务'+(down?'未启动':'不可用')+'</b> · '+escHtml(health.reason)+
+      '<br>本轮已回落到素材库实拍示意图（角标为「素材示意图」），不会把回落图当成生成图。'+
+      (down?'双击项目根目录的 <code>启动AI生图.bat</code> 启动代理后再点一次，就能看到真实生图。'
+          :'请更新代理目录下的 <code>ai-key.json</code> 凭据后重试。');
+    toast('AI 生图服务'+(down?'未启动':'不可用')+' · 已回落到素材示意图');
+    busy=false;renderQ();
+    return;
+  }
+  await runAIGeneration(health);
+  refreshSvc();
+  busy=false;renderQ();
+});
+async function runAIGeneration(health){
+  const st=$('#aiStatus');
+  st.className='ai-status show';
+  renderSvc('busy','AI 生图服务：正在出图…');
+  let done=0,okN=0,fbN=0;
+  const tick=()=>{done++;st.innerHTML='AI 正在出图（'+escHtml(health.provider||'模型')+'）… 已完成 '+done+' / '+candData.length+' 张';};
+  const t0=Date.now();
+  await Promise.all(candData.map((c,i)=>
+    aiGenerate(buildImagePrompt(c)).then(j=>{
+      const pic=$('#candGrid').querySelector('[data-pic="'+i+'"]');
+      const img=pic.querySelector('img');
+      const fb=img.getAttribute('src');
+      img.onerror=()=>{img.onerror=null;img.src=fb;pic.querySelector('.pic-tag').textContent='素材示意图';pic.querySelector('.pic-tag').classList.remove('ai');};
+      img.src=j.url;
+      img.alt=c.mainName+'系花束 · AI 生成图';
+      pic.querySelector('.pic-gen').classList.remove('show');
+      const tag=pic.querySelector('.pic-tag');
+      tag.textContent='AI 生成';tag.classList.add('ai');
+      c.img=j.url;c.aiModel=j.model;c.aiMs=j.ms;
+      okN++;tick();
+    }).catch(err=>{
+      const pic=$('#candGrid').querySelector('[data-pic="'+i+'"]');
+      pic.querySelector('.pic-gen').classList.remove('show');
+      pic.querySelector('.pic-tag').textContent='素材示意图';
+      fbN++;tick();
+      console.warn('[AI 生图失败]',err&&err.message);
+    })
+  ));
+  const secs=((Date.now()-t0)/1000).toFixed(1);
+  if(fbN===0){
+    st.innerHTML='<b>AI 生成完成 '+okN+' 张</b> · 模型 '+escHtml(candData[0].aiModel||'—')+' · 用时 '+secs+' 秒。'+
+      '图片已缓存到本地 <code>assets/generated/</code>，角标带「AI 生成」标识（按《人工智能生成合成内容标识办法》要求的强制标识）。';
+    toast('AI 生成了 '+okN+' 张新图 · '+secs+' 秒');
+  }else{
+    st.className='ai-status show warn';
+    st.innerHTML='<b>AI 生成 '+okN+' 张 / 回落 '+fbN+' 张</b> · 用时 '+secs+' 秒。'+
+      '失败的那几张已回落到素材库实拍示意图（角标为「素材示意图」），具体原因可在浏览器控制台查看。';
+    toast('AI 生成 '+okN+' 张 · '+fbN+' 张回落');
+  }
+}
+function renderCands(aiOn){
+  const size=SIZES.find(s=>s.id===diy.size);
+  const note=$('#prompt').value.trim().replace(/</g,'&lt;');
+  $('#candGrid').innerHTML=candData.map((c,i)=>
+    '<div class="cand"><div class="pic" data-pic="'+i+'"><img src="'+c.img+'" alt="'+c.mainName+'系花束实拍示意图">'+
+    '<span class="pic-tag">素材示意图</span>'+
+    '<div class="pic-gen'+(aiOn?' show':'')+'"><i class="gen-ring"></i><span>AI 正在生成…</span></div></div>'+
+    '<div class="body"><span class="scheme-tag">'+c.tag+'</span>'+
+    '<div class="r1"><span class="st">'+c.name+'</span><span class="pr">'+fmt(c.total)+'</span></div>'+
+    '<div class="fl">'+size.name+' · '+c.rows.length+' 种花材 · '+c.desc+'</div>'+
+    '<div class="bom"><table>'+
+    c.rows.map(r=>'<tr><td>'+r.name+' ×'+r.n+'</td><td>'+fmt(r.price)+'/支 × '+r.n+' = '+fmt(r.sub)+'</td></tr>').join('')+
+    '<tr><td>包装配送</td><td>'+fmt(c.pack)+'（基础价已含）</td></tr>'+
+    '<tr class="tot"><td>合计</td><td>'+fmt(c.total)+'</td></tr>'+
+    (note?'<tr><td>你的备注</td><td>'+note+'</td></tr>':'')+
+    '</table></div>'+
+    '<div class="acts"><button class="btn btn-line" data-bom="'+i+'">看花材清单</button>'+
+    '<button class="btn btn-clay" data-pick="'+i+'">就选它</button></div></div></div>').join('');
+}
+$('#candGrid').addEventListener('click',e=>{
+  const b1=e.target.closest('[data-bom]');
+  if(b1){
+    const bom=b1.closest('.body').querySelector('.bom');
+    bom.classList.toggle('open');
+    b1.textContent=bom.classList.contains('open')?'收起清单':'看花材清单';
+    return;
+  }
+  const b2=e.target.closest('[data-pick]');
+  if(b2){
+    const c=candData[+b2.dataset.pick];
+    diy.adopted=c;
+    renderSum();
+    const size=SIZES.find(s=>s.id===diy.size);
+    addToCart({pid:'diy-'+Date.now(),name:'自定义搭配 · '+c.name,price:c.total,img:c.img,
+      note:size.name+' · '+c.tag+' · '+c.rows.map(r=>r.name+'×'+r.n).join('、')});
+  }
+});
+
+/* ================= 灵感配方 ================= */
+let sceneIdx=0;
+function renderSceneRow(){
+  $('#sceneRow').innerHTML=SCENES.map((s,i)=>
+    '<div class="scene'+(i===sceneIdx?' on':'')+'" data-i="'+i+'">'+
+    '<div class="n">0'+(i+1)+'</div><div class="t">'+s.t+'</div><div class="en">'+s.en+'</div></div>').join('');
+}
+function renderSp(){
+  const s=SCENES[sceneIdx];
+  $('#spIndex').textContent='0'+(sceneIdx+1)+' / 0'+SCENES.length;
+  $('#spTitle').textContent=s.t;
+  $('#spSub').textContent=s.desc;
+  const grid=$('#spGrid');
+  grid.innerHTML=s.picks.map(pid=>{
+    const p=prod(pid);
+    return '<div class="sp-card" data-pid="'+p.id+'">'+
+      '<div class="pic"><img src="'+p.img+'" alt="'+p.name+'"><span class="v">加入清单</span></div>'+
+      '<div class="row"><span class="nm">'+p.name+'</span><span class="pr">'+fmt(p.price)+'</span></div>'+
+      '<div class="meta">'+CAT_NAME[p.cat]+' · 可去工坊照改</div></div>';
+  }).join('');
+  grid.classList.remove('swap');void grid.offsetWidth;grid.classList.add('swap');
+}
+renderSceneRow();renderSp();
+$('#sceneRow').addEventListener('click',e=>{
+  const el=e.target.closest('.scene');if(!el)return;
+  sceneIdx=+el.dataset.i;
+  renderSceneRow();renderSp();
+});
+$('#spGrid').addEventListener('click',e=>{
+  const card=e.target.closest('.sp-card');if(!card)return;
+  const p=prod(card.dataset.pid);
+  addToCart({pid:p.id,name:p.name,price:p.price,img:p.img,note:CAT_NAME[p.cat]});
+});
+
+/* ================= 商城 ================= */
+let curTab='all';
+function renderShop(){
+  let list=PRODUCTS;
+  if(curTab==='hot')list=PRODUCTS.filter(p=>HOT.includes(p.id));
+  else if(curTab!=='all')list=PRODUCTS.filter(p=>p.cat===curTab);
+  $('#pgrid').innerHTML=list.map(p=>
+    '<div class="pcard" data-pid="'+p.id+'">'+
+    '<div class="pic"><img src="'+p.img+'" alt="'+p.name+'">'+
+    (p.flag?'<span class="flag">'+p.flag+'</span>':'')+'</div>'+
+    '<div class="nm">'+p.name+'</div>'+
+    '<div class="sub"><span class="cat">'+CAT_NAME[p.cat]+'</span><span class="pr">'+fmt(p.price)+'</span></div>'+
+    '<button class="add" data-add="'+p.id+'">加入清单</button></div>').join('');
+}
+renderShop();
+$('#tabs').addEventListener('click',e=>{
+  const t=e.target.closest('.tab');if(!t)return;
+  curTab=t.dataset.tab;
+  $$('#tabs .tab').forEach(x=>x.classList.toggle('on',x===t));
+  renderShop();
+});
+$('#pgrid').addEventListener('click',e=>{
+  const b=e.target.closest('[data-add]');
+  if(b){
+    const p=prod(b.dataset.add);
+    addToCart({pid:p.id,name:p.name,price:p.price,img:p.img,note:CAT_NAME[p.cat]});
+  }
+});
+
+/* ================= 花材图鉴 ================= */
+$('#flwGrid').innerHTML=FLOWERS.map(f=>
+  '<div class="flw" data-id="'+f.id+'">'+
+  '<div class="pic"><img src="'+f.img+'" alt="'+f.name+'"><span class="addtip">＋ 加入搭配</span></div>'+
+  '<div class="nm">'+f.name+'</div><div class="en">'+f.en+'</div>'+
+  '<div class="mean"><span>'+f.mean+'</span><b>'+fmt(f.price)+'/支 · 标准 '+f.stems+' 支</b></div></div>').join('');
+$('#flwGrid').addEventListener('click',e=>{
+  const el=e.target.closest('.flw');if(!el)return;
+  const id=el.dataset.id;
+  const f=FLOWERS.find(x=>x.id===id);
+  if(diy.flowers.has(id)){
+    diy.flowers.delete(id);
+    toast('已从搭配单移除 '+f.name);
+  }else{
+    diy.flowers.add(id);
+    toast('已把 '+f.name+' 加进搭配单');
+  }
+  renderPick();diy.adopted=null;renderSum();
+});
+
+/* ================= 跑马灯（复制一份实现无缝） ================= */
+const mq=$('#mqTrack');mq.innerHTML+=mq.innerHTML;
+
+/* ================= 滚动显现 ================= */
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const sel=['.head','.diy-panel','.diy-sum','.scene','.sp-card','.cmp figure',
+    '.vs-row','.nums div','.flw','.about .big','.about > div','.cta h2','.cta p','.cta .btn'];
+  const els=$$(sel.join(','));
+  els.forEach(el=>el.classList.add('rv'));
+  const io=new IntersectionObserver(es=>{
+    es.forEach((e,i)=>{
+      if(e.isIntersecting){
+        setTimeout(()=>e.target.classList.add('in'),(i%4)*70);
+        io.unobserve(e.target);
+      }
+    });
+  },{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(el=>io.observe(el));
+})();
+</script>
+</body>
+</html>
