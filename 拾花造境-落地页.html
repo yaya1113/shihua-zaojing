@@ -229,10 +229,11 @@ textarea#prompt::placeholder{color:#bcae9a}
 .sum-row .sp i{font-size:14px;font-style:normal;margin-right:2px}
 .sum-tip{font-size:11px;color:#8f846d;margin-top:8px}
 .diy-sum .btn{width:100%;margin-top:18px}
-.diy-out{margin-top:22px}
-.pane-note{text-align:center;color:var(--muted);font-size:12.5px;line-height:2;padding:26px 10px}
+.diy-out{margin-top:34px;scroll-margin-top:calc(var(--nav-h) + 20px)}
+.pane-note{text-align:center;color:var(--muted);font-size:12.5px;line-height:2;padding:26px 10px;
+  border:1px dashed var(--line);border-radius:18px;background:var(--card)}
 .pane-note .hand{font-size:20px;display:block;margin-bottom:4px}
-.skel{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.skel{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .skel div{aspect-ratio:1/1;border-radius:16px;
   background:linear-gradient(100deg,#efe6d5 30%,#f7efe1 50%,#efe6d5 70%);
   background-size:200% 100%;animation:sh 1.3s infinite linear}
@@ -242,7 +243,7 @@ textarea#prompt::placeholder{color:#bcae9a}
 .results.show{display:block}
 .loadtip{text-align:center;margin-top:14px;font-family:var(--mono);font-size:10px;
   letter-spacing:.18em;color:var(--muted)}
-.cands{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cands{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .cand{border:1px solid var(--line);background:var(--card);border-radius:18px;overflow:hidden;
   display:flex;flex-direction:column;transition:.35s;animation:spIn .5s cubic-bezier(.2,.7,.2,1) both}
 .cand:nth-child(2){animation-delay:.08s}
@@ -551,6 +552,8 @@ footer .copy{margin-top:24px;font-family:var(--mono);font-size:10px;letter-spaci
   .scenes{grid-template-columns:repeat(4,1fr)}
   .diy-grid{grid-template-columns:1fr}
   .diy-side{position:static}
+  .cands{grid-template-columns:repeat(2,1fr)}
+  .skel{grid-template-columns:repeat(2,1fr)}
   .guide{grid-template-columns:repeat(3,1fr)}
   .about{gap:40px}
 }
@@ -591,6 +594,7 @@ footer .copy{margin-top:24px;font-family:var(--mono);font-size:10px;letter-spaci
   .sp-grid::-webkit-scrollbar{display:none}
   .sp-card{flex:0 0 62%;scroll-snap-align:start}
   .cands{grid-template-columns:1fr}
+  .skel{grid-template-columns:1fr 1fr}
   .topbar .rc span.hide{display:none}
 }
 @media(prefers-reduced-motion:reduce){
@@ -728,7 +732,7 @@ footer .copy{margin-top:24px;font-family:var(--mono);font-size:10px;letter-spaci
           <textarea id="prompt" placeholder="比如：送给刚入职的闺蜜，想要温柔一点但别太甜……"></textarea>
         </div>
       </div>
-      <!-- 右：清单 + 出图 -->
+      <!-- 右：清单 -->
       <div class="diy-side">
         <div class="diy-sum">
           <h3>你的搭配单</h3>
@@ -745,20 +749,21 @@ footer .copy{margin-top:24px;font-family:var(--mono);font-size:10px;letter-spaci
             <a id="quotaReset" href="#diy">重置演示额度</a>
           </div>
         </div>
-        <div class="diy-out">
-          <div class="pane-note" id="paneNote">
-            <span class="hand">方案和成品图会出现在这里</span>
-            点「AI 生成 4 套搭配图」，先算方案，再让模型画出 4 张新图
-          </div>
-          <div class="loading" id="candLoading">
-            <div class="skel"><div></div><div></div><div></div><div></div></div>
-            <p class="loadtip">正在算花材支数与价格，接着交给图像模型出图…</p>
-          </div>
-          <div class="results" id="candResults">
-            <div class="cands" id="candGrid"></div>
-            <div class="ai-status" id="aiStatus"></div>
-          </div>
-        </div>
+      </div>
+    </div>
+    <!-- 结果区：通栏，4 张方案并排 -->
+    <div class="diy-out" id="diyOut">
+      <div class="pane-note" id="paneNote">
+        <span class="hand">方案和成品图会出现在这里</span>
+        点「AI 生成 4 套搭配图」，先算方案，再让模型画出 4 张新图
+      </div>
+      <div class="loading" id="candLoading">
+        <div class="skel"><div></div><div></div><div></div><div></div></div>
+        <p class="loadtip">正在算花材支数与价格，接着交给图像模型出图…</p>
+      </div>
+      <div class="results" id="candResults">
+        <div class="cands" id="candGrid"></div>
+        <div class="ai-status" id="aiStatus"></div>
       </div>
     </div>
   </div>
@@ -1353,6 +1358,7 @@ $('#genBtn').addEventListener('click',async()=>{
   $('#candResults').classList.remove('show');
   $('#aiStatus').className='ai-status';
   $('#candLoading').classList.add('show');
+  $('#diyOut').scrollIntoView({behavior:'smooth',block:'start'});
   await new Promise(r=>setTimeout(r,420));
   candData=buildSchemes();
   const o=readQ();o.used+=1;writeQ(o);
