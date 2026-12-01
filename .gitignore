@@ -1,0 +1,15 @@
+# 凭据绝不入库（含模型密钥）
+ai-key.json
+ai-key.json.tmp
+
+# 本地工作目录（备份 / 临时脚本 / 验证产物）
+.workbuddy/
+.github-export/
+
+# 运行时生成的图片（页面素材与交付包另行管理）
+assets/generated/
+
+# 系统杂项
+Thumbs.db
+Desktop.ini
+node_modules/

@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Long+Cang&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
 <style>
+[hidden]{display:none!important}
 /* ==========================================================
    拾花造境 · 奶油书店风
    奶油纸感底 / 墨黑衬线 / 陶土与雾粉点缀 / 手写批注
@@ -213,6 +214,84 @@ textarea#prompt{width:100%;min-height:76px;resize:vertical;border:1.5px solid va
   color:var(--ink);border-radius:14px;outline:none;transition:.25s}
 textarea#prompt:focus{border-color:var(--clay);box-shadow:0 0 0 4px rgba(192,95,60,.12)}
 textarea#prompt::placeholder{color:#bcae9a}
+/* 备注 → 真实约束（解析结果可点掉） */
+.brief{margin-top:14px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--bg-2)}
+.brief-hd{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.brief-hd .fn{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:var(--clay)}
+.brief-src{margin-left:auto;font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--muted);
+  border:1px solid var(--line);border-radius:999px;padding:3px 9px;background:var(--card)}
+.brief-src.llm{color:#fff;background:var(--clay);border-color:var(--clay)}
+.brief-tags{display:flex;flex-wrap:wrap;gap:8px}
+.bchip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;line-height:1;
+  padding:7px 11px;border-radius:999px;border:1px solid var(--clay);color:var(--clay-deep);
+  background:#fbf2ea;cursor:pointer;transition:.2s;font-family:inherit}
+.bchip:hover{transform:translateY(-1px);box-shadow:0 6px 14px -8px rgba(80,60,40,.4)}
+.bchip .bk{font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;color:var(--muted)}
+.bchip.off{border-style:dashed;border-color:var(--line);background:var(--card);color:var(--muted);text-decoration:line-through}
+.bchip.sug{border-color:var(--line);background:var(--card);color:var(--ink-soft)}
+.bchip.warn{border-color:#e0a37e;background:#fdf6f2;color:#b0703f}
+.brief-tip{margin-top:9px;font-size:10.5px;color:var(--muted);line-height:1.7}
+.sum-list .tag.cap{border-color:rgba(224,163,126,.55);color:#f0c9ab}
+.sum-list .tag.no{border-color:rgba(224,163,126,.45);color:#e0a37e;text-decoration:line-through}
+.sum-tip b{color:#f0c9ab;font-weight:600}
+.fp .fp-badge{position:absolute;top:-8px;right:6px;font-family:var(--mono);font-size:8px;letter-spacing:.1em;
+  background:var(--clay);color:#fff;padding:3px 7px;border-radius:999px;z-index:2}
+.fp .fp-badge.ex{background:#b9ac97}
+.fp.auto{border-style:dashed}
+.fp.ex{opacity:.42}
+.fp.ex img{filter:grayscale(.75)}
+/* 配置驱动的分步花束向导 */
+.wizard-progress{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-bottom:24px}
+.wz-step{border:0;background:none;padding:0;text-align:left;color:var(--muted);cursor:pointer;font:inherit}
+.wz-step .bar{display:block;height:4px;border-radius:999px;background:var(--line);margin-bottom:9px;transition:.25s}
+.wz-step .num{font-family:var(--mono);font-size:9px;letter-spacing:.12em}
+.wz-step .name{display:block;font-size:11px;margin-top:3px}
+.wz-step.done .bar{background:var(--sage)}
+.wz-step.on{color:var(--clay-deep)}
+.wz-step.on .bar{background:var(--clay)}
+.wizard-stage{min-height:196px}
+.wizard-title{display:flex;align-items:baseline;gap:10px;margin-bottom:15px}
+.wizard-title .wn{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--clay)}
+.wizard-title h3{font-family:var(--display);font-size:19px;font-weight:800}
+.wizard-title p{margin-left:auto;font-size:11px;color:var(--muted)}
+.wizard-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.wz-card{position:relative;border:1.5px solid var(--line);border-radius:16px;padding:16px 12px;
+  background:var(--card);color:var(--ink);text-align:left;cursor:pointer;transition:.25s;min-height:108px;font:inherit}
+.wz-card:hover{transform:translateY(-2px);border-color:var(--clay)}
+.wz-card .wc-name{display:block;font-family:var(--display);font-size:14px;font-weight:700}
+.wz-card .wc-desc{display:block;font-size:10.5px;line-height:1.65;color:var(--muted);margin-top:6px}
+.wz-card .wc-check{position:absolute;right:9px;top:9px;width:18px;height:18px;border-radius:50%;
+  display:grid;place-items:center;background:var(--clay);color:#fff;font-size:10px;opacity:0;transform:scale(.7);transition:.2s}
+.wz-card.on{border-color:var(--clay);background:#fbf2ea;box-shadow:0 0 0 3px rgba(192,95,60,.08)}
+.wz-card.on .wc-check{opacity:1;transform:scale(1)}
+.wizard-options.needs-pick{animation:pickNudge .35s ease 2}
+@keyframes pickNudge{50%{transform:translateX(4px)}}
+.wizard-subhead{font-size:11px;color:var(--clay-deep);font-weight:600;margin:3px 0 10px}
+.wizard-sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:19px}
+.flower-groups{display:grid;gap:14px}
+.flower-group h4{font-size:11px;color:var(--muted);font-weight:500;margin:0 0 8px}
+.flower-group .flw-pick{grid-template-columns:repeat(5,minmax(0,1fr))}
+.fp.foliage{border-style:dashed}
+.fp .leaf-mark{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;
+  background:#e5ebdf;color:#6f8065;font-family:var(--display);font-size:24px}
+.auto-flower-note{font-size:10.5px;color:var(--muted);line-height:1.7;margin:-2px 0 10px}
+.wizard-note{margin-top:20px;padding-top:18px;border-top:1px dashed var(--line)}
+.wizard-note label{font-size:12px;font-weight:600;display:block;margin-bottom:9px}
+.wizard-actions{position:static;z-index:5;display:flex;align-items:center;gap:10px;
+  margin:22px -30px -32px;padding:16px 30px;background:rgba(253,251,245,.96);
+  border-top:1px solid var(--line);border-radius:0 0 24px 24px;backdrop-filter:blur(12px)}
+.wizard-actions .btn{flex:none}
+.wizard-actions #genBtn{flex:1}
+.wizard-actions .step-hint{margin-left:auto;font-size:10px;color:var(--muted)}
+.design-summary{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 8px}
+.design-summary .ds{font-size:10.5px;border:1px solid rgba(246,240,228,.16);border-radius:999px;
+  padding:4px 9px;color:#e9dfca;background:rgba(246,240,228,.07)}
+.design-summary .ds.pending{color:#8f846d;border-style:dashed;background:none}
+.prompt-preview{margin:14px 0 4px;border-top:1px dashed rgba(246,240,228,.18);padding-top:12px}
+.prompt-preview summary{cursor:pointer;font-size:11px;color:#c9a58a}
+.prompt-preview pre{white-space:pre-wrap;word-break:break-word;max-height:176px;overflow:auto;
+  margin:10px 0 0;padding:12px;border-radius:10px;background:rgba(0,0,0,.16);
+  color:#cfc4b0;font-family:var(--mono);font-size:9.5px;line-height:1.75}
 /* 右侧：清单 + 出图 */
 .diy-side{position:sticky;top:calc(var(--nav-h) + 20px)}
 .diy-sum{background:var(--dark);color:#e9dfca;border-radius:24px;padding:28px 28px 26px;
@@ -233,37 +312,37 @@ textarea#prompt::placeholder{color:#bcae9a}
 .pane-note{text-align:center;color:var(--muted);font-size:12.5px;line-height:2;padding:26px 10px;
   border:1px dashed var(--line);border-radius:18px;background:var(--card)}
 .pane-note .hand{font-size:20px;display:block;margin-bottom:4px}
-.skel{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.skel div{aspect-ratio:1/1;border-radius:16px;
+.skel{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);
+  border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card)}
+.skel div{
   background:linear-gradient(100deg,#efe6d5 30%,#f7efe1 50%,#efe6d5 70%);
   background-size:200% 100%;animation:sh 1.3s infinite linear}
+.skel .sk-pic{aspect-ratio:1/1}
+.skel .sk-info{min-height:420px;border-left:1px solid var(--line)}
 @keyframes sh{0%{background-position:100% 0}100%{background-position:-100% 0}}
 .loading,.results{display:none}
 .loading.show{display:block}
 .results.show{display:block}
 .loadtip{text-align:center;margin-top:14px;font-family:var(--mono);font-size:10px;
   letter-spacing:.18em;color:var(--muted)}
-.cands{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.cand{border:1px solid var(--line);background:var(--card);border-radius:18px;overflow:hidden;
-  display:flex;flex-direction:column;transition:.35s;animation:spIn .5s cubic-bezier(.2,.7,.2,1) both}
-.cand:nth-child(2){animation-delay:.08s}
-.cand:nth-child(3){animation-delay:.16s}
-.cand:nth-child(4){animation-delay:.24s}
-.cand:hover{transform:translateY(-3px);box-shadow:0 22px 42px -26px rgba(80,60,40,.4)}
-.cand .pic{aspect-ratio:1/1;overflow:hidden;background:var(--bg-2)}
+.cands{display:block}
+.cand{border:1px solid var(--line);background:var(--card);border-radius:20px;overflow:hidden;
+  display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);
+  animation:spIn .5s cubic-bezier(.2,.7,.2,1) both}
+.cand .pic{width:100%;height:100%;overflow:hidden;background:var(--bg-2)}
 .cand .pic img{width:100%;height:100%;object-fit:cover}
-.cand .body{padding:13px 15px 15px}
-.cand .r1{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-.cand .st{font-family:var(--display);font-size:14.5px;font-weight:700}
-.cand .pr{font-family:var(--mono);font-size:12.5px;color:var(--clay-deep)}
-.cand .fl{font-size:11.5px;color:var(--muted);margin-top:5px}
+.cand .body{padding:24px 28px 22px;display:flex;flex-direction:column}
+.cand .r1{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-top:10px}
+.cand .st{font-family:var(--display);font-size:21px;font-weight:700;line-height:1.4}
+.cand .pr{font-family:var(--mono);font-size:17px;color:var(--clay-deep);white-space:nowrap}
+.cand .fl{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.9}
 .bom{max-height:0;overflow:hidden;transition:max-height .4s ease}
-.bom.open{max-height:320px}
-.bom table{width:100%;border-collapse:collapse;margin-top:10px;font-size:11.5px}
-.bom td{padding:6px 0;border-bottom:1px dashed var(--line-soft);vertical-align:top;color:var(--ink-soft)}
-.bom td:first-child{color:var(--muted);width:64px;white-space:nowrap}
-.acts{display:flex;gap:8px;margin-top:12px}
-.acts .btn{flex:1;padding:10px 6px;font-size:11px;letter-spacing:.08em;box-shadow:none}
+.bom.open{max-height:460px}
+.bom table{width:100%;border-collapse:collapse;margin-top:12px;font-size:12px}
+.bom td{padding:7px 0;border-bottom:1px dashed var(--line-soft);vertical-align:top;color:var(--ink-soft)}
+.bom td:first-child{color:var(--muted);width:76px;white-space:nowrap}
+.acts{display:flex;gap:10px;margin-top:auto;padding-top:18px}
+.acts .btn{flex:1;padding:12px 6px;font-size:12px;letter-spacing:.08em;box-shadow:none}
 
 /* ---------- 工坊：诚实披露 / 配额 / 配图角标 ---------- */
 .demo-note{display:flex;gap:14px;align-items:flex-start;margin:-6px 0 30px;padding:16px 20px;
@@ -296,7 +375,15 @@ textarea#prompt::placeholder{color:#bcae9a}
 .ai-status.show{display:block}
 .ai-status.warn{border-color:#e0a37e;background:#fdf6f2;color:#b0703f}
 .ai-status b{color:var(--clay-deep);font-weight:600}
+.ai-status .status-note{font-size:10px;color:var(--muted);margin-top:6px}
 .ai-status code{font-family:var(--mono);font-size:10.5px;background:var(--bg-2);padding:1px 6px;border-radius:5px;color:var(--ink-soft)}
+.cand .over{margin-top:6px;font-size:10.5px;color:#b0703f;border:1px dashed #e0a37e;border-radius:8px;padding:4px 8px}
+.pdetail{margin-top:10px}
+.pdetail summary{cursor:pointer;color:var(--clay-deep);font-size:11px;letter-spacing:.04em}
+.pdetail .pd{margin-top:9px;padding:9px 11px;border:1px dashed var(--line);border-radius:10px;background:var(--card)}
+.pdetail .pd b{display:block;font-size:11px;color:var(--clay-deep);margin-bottom:5px;font-weight:600}
+.pdetail .pd code{display:block;font-family:var(--mono);font-size:10px;line-height:1.75;color:var(--ink-soft);
+  word-break:break-word;white-space:normal;background:none;padding:0}
 .svc-line{display:flex;align-items:center;gap:8px;margin-top:11px;
   font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--muted)}
 .svc-line .dot{width:7px;height:7px;border-radius:50%;background:#c6bcaa;flex:none}
@@ -304,7 +391,24 @@ textarea#prompt::placeholder{color:#bcae9a}
 .svc-line.on{color:#7c8f6c}
 .svc-line.off .dot{background:#d9915f;box-shadow:0 0 0 3px rgba(217,145,95,.16)}
 .svc-line.off{color:#b0703f}
+.svc-line a,.ai-status a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.svc-line code{font-family:var(--mono);font-size:10.5px;background:var(--bg-2);padding:1px 6px;border-radius:5px}
 .svc-line.busy .dot{background:var(--clay);animation:genSpin 1s linear infinite}
+.session-key{margin-top:14px;padding:14px;border:1px solid rgba(246,240,228,.18);border-radius:14px;background:rgba(246,240,228,.06)}
+.session-key[hidden]{display:none}
+.session-key h4{margin:0 0 8px;font-size:12px;color:#f2e8d5;font-weight:600}
+.session-key p{margin:0 0 10px;font-size:10.5px;line-height:1.7;color:#b7ab95}
+.session-key input{width:100%;padding:10px 12px;border:1px solid rgba(246,240,228,.22);border-radius:9px;
+  background:rgba(255,255,255,.08);color:#fff;font:12px/1.5 var(--mono);outline:none}
+.session-key input:focus{border-color:var(--blush)}
+.session-key input::placeholder{color:#8f846d}
+.session-key .key-actions{display:flex;gap:8px;margin-top:9px}
+.session-key .key-actions button{flex:1;padding:9px 8px;border-radius:9px;border:1px solid rgba(246,240,228,.22);
+  background:transparent;color:#e9dfca;font:11px/1.4 inherit;cursor:pointer}
+.session-key .key-actions button:first-child{background:var(--clay);border-color:var(--clay);color:#fff}
+.session-key .key-actions button:disabled{opacity:.5;cursor:wait}
+.session-key .key-msg{margin-top:9px;font-size:10.5px;line-height:1.6;color:#b7ab95}
+.session-key .key-msg.ok{color:#b9d0a9}.session-key .key-msg.bad{color:#ffc2a8}
 .scheme-tag{display:inline-block;font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;
   color:var(--clay-deep);border:1px solid var(--line);padding:3px 9px;border-radius:999px;margin-bottom:8px}
 .bom.open{max-height:460px}
@@ -552,8 +656,6 @@ footer .copy{margin-top:24px;font-family:var(--mono);font-size:10px;letter-spaci
   .scenes{grid-template-columns:repeat(4,1fr)}
   .diy-grid{grid-template-columns:1fr}
   .diy-side{position:static}
-  .cands{grid-template-columns:repeat(2,1fr)}
-  .skel{grid-template-columns:repeat(2,1fr)}
   .guide{grid-template-columns:repeat(3,1fr)}
   .about{gap:40px}
 }
@@ -567,7 +669,11 @@ footer .copy{margin-top:24px;font-family:var(--mono);font-size:10px;letter-spaci
   .head-2col{grid-template-columns:1fr;gap:20px}
   .head-2col .tlink{justify-self:start!important;margin-top:4px}
   .sp-grid{grid-template-columns:1fr 1fr;gap:22px}
-  .cands{grid-template-columns:1fr 1fr}
+  .cand{grid-template-columns:1fr}
+  .cand .pic{aspect-ratio:4/3;height:auto}
+  .skel{grid-template-columns:1fr}
+  .skel .sk-pic{aspect-ratio:4/3}
+  .skel .sk-info{min-height:200px;border-left:0;border-top:1px solid var(--line)}
   .cmp{grid-template-columns:1fr}
   .nums{grid-template-columns:1fr 1fr}
   .nums div{padding:26px 20px 20px 0;border-bottom:1px solid rgba(233,223,202,.18)}
@@ -593,9 +699,27 @@ footer .copy{margin-top:24px;font-family:var(--mono);font-size:10px;letter-spaci
     padding-bottom:6px;scrollbar-width:none}
   .sp-grid::-webkit-scrollbar{display:none}
   .sp-card{flex:0 0 62%;scroll-snap-align:start}
-  .cands{grid-template-columns:1fr}
-  .skel{grid-template-columns:1fr 1fr}
+  .cand .body{padding:18px 18px 16px}
+  .cand .st{font-size:18px}
+  .cand .pr{font-size:15px}
   .topbar .rc span.hide{display:none}
+  .diy-panel{padding:24px 18px}
+  .wizard-progress{gap:5px}
+  .wz-step .name{font-size:9.5px}
+  .wizard-title{flex-wrap:wrap;gap:6px}
+  .wizard-title h3{font-size:18px}
+  .wizard-title p{width:100%;margin-left:0}
+  .wizard-options{grid-template-columns:1fr 1fr}
+  .wz-card{min-height:104px;padding:15px 11px}
+  .wizard-sizes{gap:7px}
+  .wizard-sizes .size{padding:12px 5px}
+  .wizard-sizes .sn{font-size:12.5px}
+  .wizard-sizes .sd{font-size:9px}
+  .flower-group .flw-pick{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .wizard-actions{position:sticky;bottom:0;margin:20px -18px -24px;padding:14px 18px calc(14px + env(safe-area-inset-bottom));gap:8px}
+  .wizard-actions .step-hint{display:none}
+  .wizard-actions .btn{padding:13px 15px}
+  .diy-sum{padding:24px 20px}
 }
 @media(prefers-reduced-motion:reduce){
   .rv{opacity:1;transform:none;transition:none}
@@ -668,7 +792,7 @@ footer .copy{margin-top:24px;font-family:var(--mono);font-size:10px;letter-spaci
         <a class="btn btn-clay" href="#diy">去搭一束花 →</a>
         <a class="tlink" href="#scenes">先看看别人搭的</a>
       </div>
-      <p class="hero-note">页面状态：<b>V0.1 产品概念演示</b>。工坊里的搭配引擎是真实的前端规则计算（花材支数、金额、4 套策略都按价目表实算），<b>并已接入真实图像模型出图</b>——选向日葵+小雏菊，模型就画一束向日葵+小雏菊给你看，图角带「AI生成」标识。生图经本地代理 <code>127.0.0.1:8787</code> 调用，代理未启动时自动回落到素材库示意图并明确告知。</p>
+      <p class="hero-note">页面状态：<b>V0.1 产品概念演示</b>。工坊里的搭配引擎是真实的前端规则计算（花材支数、金额都按价目表实算），<b>并已接入真实图像模型出图</b>——选向日葵+小雏菊，模型就画一束向日葵+小雏菊给你看，图角带「AI生成」标识。生图经本地代理 <code>127.0.0.1:8787</code> 调用：交付包双击 <code>启动工具.bat</code> 后，在页面填写自己的 API Key 并测试连接；Key 只在本次运行期间有效，关闭工具即清空。代理未启动或未连接时自动回落到素材库示意图并明确告知。</p>
       <div class="hero-meta">
         <div><div class="n">200<i>+</i></div><div class="l">当季可选花材</div></div>
         <div><div class="n">45<i>min</i></div><div class="l">同城极速送达</div></div>
@@ -698,52 +822,64 @@ footer .copy{margin-top:24px;font-family:var(--mono);font-size:10px;letter-spaci
   <div class="wrap">
     <div class="head">
       <div class="idx">01 · DIY WORKSHOP</div>
-      <h2>搭花工坊 · 三步拥有一束「你的花」</h2>
+      <h2>搭花工坊 · 五步搭出「你的花」</h2>
       <span class="hand">不会搭也没关系，AI 按花材与预算帮你算好还画给你看 ↓</span>
     </div>
     <div class="demo-note">
       <span class="dn-k">LIVE</span>
-      <p><b>这一块会真的调用 AI 生图模型出图。</b>你选的大小、花材与感觉，先被 4 条策略（单主花 / 双主花并重 / 当季跳色 / 预算满配）算出 4 套<b>彼此不同</b>的搭配方案——支数、单价、小计、合计全部按下方价目表实算；再把每套方案的花材与支数翻译成生图提示词，交给本地代理（<code>127.0.0.1:8787</code>）转交<b>真实图像模型</b>画出 4 张<b>全新</b>的成品图。图角带「AI生成」标识，是《人工智能生成合成内容标识办法》要求的强制标识，也正好说明它不是实拍照片。生成图会缓存在本地 <code>assets/generated/</code>。代理没启动时自动回落到素材库示意图并明确告诉你。</p>
+      <p><b>这一块会真的调用 AI 出图，也会真的读懂你写的那句话。</b>「再补充一句」里的预算、不要哪种花、想要什么色系、送给什么场合，会被解析成<b>真实约束</b>：显示在下方「AI 听懂了」标签里（点一下就能忽略这条理解），并直接改变这束花的花材、支数与价格——写了「预算 150 以内」，引擎会逐支裁剪到 ≤150 并把减配记录写进清单，裁不进去就如实告诉你还差多少。支数、单价、小计、合计全部按下方价目表实算；方案再翻译成带花材占比、色系、排除项与专属拍法的生图提示词，交给本地代理（<code>127.0.0.1:8787</code>）转交<b>真实图像模型</b>画出 1 张<b>全新</b>成品图。每轮生成带一个提示词变体号并轮换拍法，所以重跑不会拿回同一张图。图角带「AI生成」标识，是《人工智能生成合成内容标识办法》要求的强制标识。代理里配了 <code>chat</code> 段时，大模型会补全备注理解（来源会标明），预算与价格仍由本地引擎实算；代理没启动时回落素材库示意图、<b>不扣额度</b>并明确告诉你。</p>
     </div>
     <div class="diy-grid">
       <!-- 左：选择区 -->
       <div class="diy-panel">
-        <div class="fld">
-          <label><span class="fn">STEP 1</span><span class="ft">定个大小</span><span class="fh">基础价已含包装与配送</span></label>
-          <div class="sizes" id="sizeRow"></div>
+        <div class="wizard-progress" id="wizardProgress" aria-label="花束定制进度"></div>
+        <div class="wizard-stage" id="wizardStage">
+          <div class="wizard-title"><span class="wn" id="wizardCount">STEP 1 / 5</span><h3 id="wizardTitle"></h3><p id="wizardHint"></p></div>
+          <div class="wizard-options" id="wizardOptions"></div>
+          <div class="wizard-sizes" id="sizeRow"></div>
+          <div class="flower-groups" id="flwPick"></div>
         </div>
-        <div class="fld">
-          <label><span class="fn">STEP 2</span><span class="ft">挑你喜欢的花材</span><span class="fh">点一点加入，多选</span></label>
-          <div class="flw-pick" id="flwPick"></div>
-        </div>
-        <div class="fld">
-          <label><span class="fn">STEP 3</span><span class="ft">想要哪种感觉？</span><span class="fh">可多选</span></label>
-          <div class="vibes" id="vibeRow">
-            <button class="chip" data-v="奶油感">奶油感</button>
-            <button class="chip" data-v="森系">森系</button>
-            <button class="chip" data-v="复古油画">复古油画</button>
-            <button class="chip" data-v="简约高级">简约高级</button>
-            <button class="chip" data-v="元气明亮">元气明亮</button>
-            <button class="chip" data-v="冷感小众">冷感小众</button>
+        <div class="wizard-note">
+          <label for="prompt">再补充一句 <span style="font-weight:400;color:var(--muted)">· 选填，预算、花材、色系和场合都会成为真实约束</span></label>
+          <textarea id="prompt" placeholder="比如：预算 150 以内，别放百合，想要蓝色系森系一点，送给刚入职的闺蜜……"></textarea>
+          <div class="brief" id="brief" hidden>
+            <div class="brief-hd"><span class="fn">AI 听懂了</span><span class="brief-src" id="briefSrc">本地规则解析</span></div>
+            <div class="brief-tags" id="briefTags"></div>
+            <div class="brief-tip">点任意一条可忽略这条理解，方案与价格会立刻按剩下的重新算</div>
           </div>
         </div>
-        <div class="fld">
-          <label><span class="fn">+</span><span class="ft">再补充一句也行</span><span class="fh">选填</span></label>
-          <textarea id="prompt" placeholder="比如：送给刚入职的闺蜜，想要温柔一点但别太甜……"></textarea>
+        <div class="wizard-actions">
+          <button class="btn btn-line" id="wizardBack" type="button">上一步</button>
+          <button class="btn btn-clay" id="genBtn" type="button">AI 生成花束图</button>
+          <span class="step-hint" id="wizardActionHint">先完成前 4 步</span>
         </div>
       </div>
       <!-- 右：清单 -->
       <div class="diy-side">
         <div class="diy-sum">
           <h3>你的搭配单</h3>
-          <div class="sum-list" id="sumList">还没选花材，从左边点几种喜欢的吧</div>
+          <div class="design-summary" id="designSummary"></div>
+          <details class="prompt-preview" id="promptPreview">
+            <summary>预览将提交给模型的提示词</summary>
+            <pre id="promptPreviewText">完成选择后，这里会实时显示提示词。</pre>
+          </details>
+          <div class="sum-list" id="sumList">按维度选择后，这里会实时更新花材与价格</div>
           <div class="sum-row">
             <span class="sl1">预估价格（含包装配送）</span>
             <span class="sp"><i>¥</i><b id="sumPrice">99</b></span>
           </div>
-          <div class="sum-tip">最终价格以花艺师确认为准，绝无隐藏费用</div>
-          <button class="btn btn-clay" id="genBtn">AI 生成 4 套搭配图</button>
+          <div class="sum-tip" id="sumTip">最终价格以花艺师确认为准，绝无隐藏费用</div>
           <div class="svc-line" id="svcLine"><i class="dot"></i><span>AI 生图服务：检测中…</span></div>
+          <div class="session-key" id="sessionKey" hidden>
+            <h4>本次运行 API Key</h4>
+            <p>Key 仅保存在当前本地代理内存中，不写入文件、浏览器存储或日志。测试连接会真实调用一次模型，可能消耗少量额度。</p>
+            <input id="sessionKeyInput" type="password" placeholder="粘贴 SiliconFlow API Key（sk- 开头）" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="本次运行 API Key">
+            <div class="key-actions">
+              <button id="sessionTest" type="button">测试连接</button>
+              <button id="sessionClear" type="button">清除密钥</button>
+            </div>
+            <div class="key-msg" id="sessionKeyMsg">填写自己的 Key 后测试连接；关闭工具即清空。</div>
+          </div>
           <div class="quota-row">
             <span id="quotaText">未登录 · 今日剩余 3 / 3 次</span>
             <a id="quotaReset" href="#diy">重置演示额度</a>
@@ -751,14 +887,14 @@ footer .copy{margin-top:24px;font-family:var(--mono);font-size:10px;letter-spaci
         </div>
       </div>
     </div>
-    <!-- 结果区：通栏，4 张方案并排 -->
+    <!-- 结果区：通栏，单束花左图右清单 -->
     <div class="diy-out" id="diyOut">
       <div class="pane-note" id="paneNote">
         <span class="hand">方案和成品图会出现在这里</span>
-        点「AI 生成 4 套搭配图」，先算方案，再让模型画出 4 张新图
+        点「AI 生成花束图」，先算方案，再让模型画出一张新图
       </div>
       <div class="loading" id="candLoading">
-        <div class="skel"><div></div><div></div><div></div><div></div></div>
+        <div class="skel"><div class="sk-pic"></div><div class="sk-info"></div></div>
         <p class="loadtip">正在算花材支数与价格，接着交给图像模型出图…</p>
       </div>
       <div class="results" id="candResults">
@@ -972,22 +1108,68 @@ footer .copy{margin-top:24px;font-family:var(--mono);font-size:10px;letter-spaci
 
 <div class="toast" id="toast"><span class="tk">拾花造境</span><span id="toastMsg"></span></div>
 
+<script type="application/json" id="bouquetConfig">
+{
+  "types": [
+    {"value":"hand","label":"手捧花","desc":"经典手持花束，温柔有仪式感","prompt":"一束经典的手捧花束，花头自然聚拢，手持部分修长利落","promptEn":"a classic hand-tied bouquet with a long elegant stem grip"},
+    {"value":"envelope","label":"信封花束","desc":"像信一样打开的小惊喜","prompt":"信封式包装花束，花朵从信封中层叠探出，精致小巧","promptEn":"an envelope-wrapped petite bouquet with layered blooms"},
+    {"value":"vase","label":"花瓶花束","desc":"带瓶即摆，适合日常桌面","prompt":"插在透明玻璃花瓶里的完整花束，可直接摆放观赏","promptEn":"a complete floral arrangement in a clear glass vase"},
+    {"value":"wedding","label":"结婚花束","desc":"为重要仪式设计的主花束","prompt":"新娘手持结婚花束，结构饱满庄重，仪式感强","promptEn":"an elegant bridal wedding bouquet with a refined structured shape"},
+    {"value":"box","label":"花盒","desc":"盒中绽放，送礼更方便","prompt":"开放式礼盒花艺，花朵紧密铺满盒内，像一座小花园","promptEn":"an open gift box densely filled with floral blooms"},
+    {"value":"basket","label":"花篮","desc":"丰盛提篮，适合探望开业","prompt":"带提手的花篮插花，花头丰盛立体，自然向外舒展","promptEn":"a abundant flower basket arrangement with a woven handle"},
+    {"value":"wreath","label":"花环","desc":"圆形花环，适合门墙装饰","prompt":"完整圆形花环，花材沿圆环均匀环绕，中空清晰","promptEn":"a complete circular floral wreath with a clear open center"},
+    {"value":"single","label":"单支花","desc":"一朵就足够表达心意","prompt":"经过精心包装的单支花，只突出一个清晰花头","promptEn":"one carefully wrapped single flower with one unmistakable bloom"}
+  ],
+  "styles": [
+    {"value":"korean","label":"韩式清新","desc":"轻盈柔雾，自然留白","prompt":"韩式清新自然风，配色轻盈柔雾，留白舒适","promptEn":"contemporary Korean floral style, airy soft palette and natural negative space"},
+    {"value":"french","label":"法式复古","desc":"浪漫浓郁，像旧电影","prompt":"法式复古浪漫风，花材层次丰富，色彩柔和不艳俗","promptEn":"French vintage romantic style with rich layered blooms and muted tones"},
+    {"value":"woodland","label":"森系","desc":"山野枝叶，自由生长","prompt":"自然森系田园风，枝叶舒展，像刚从山野采下","promptEn":"woodland-inspired natural style with freely spreading foliage"},
+    {"value":"minimal","label":"极简","desc":"少而精，干净有质感","prompt":"极简高级风，花材克制，轮廓干净，强调质感","promptEn":"minimalist premium style with restrained flowers and clean silhouette"},
+    {"value":"european","label":"欧式古典","desc":"对称饱满，优雅华丽","prompt":"欧式古典花艺，结构对称饱满，优雅华丽","promptEn":"classical European floristry with a symmetrical abundant elegant form"},
+    {"value":"geometric","label":"现代几何","desc":"线条清晰，当代设计感","prompt":"现代几何花艺，轮廓与线条清晰，具有当代设计感","promptEn":"modern geometric floral design with crisp lines and architectural shape"}
+  ],
+  "palettes": [
+    {"value":"white-green","label":"白绿","desc":"清透自然，安静耐看","prompt":"白色与清新绿色为主色调，清透自然","promptEn":"a clean white and fresh green colour palette","hues":["white","green"]},
+    {"value":"pink-white","label":"粉白","desc":"柔和温柔，轻盈甜美","prompt":"柔粉色与白色为主色调，温柔轻盈","promptEn":"a soft pink and ivory-white colour palette","hues":["pink","white"]},
+    {"value":"champagne","label":"香槟金","desc":"温暖细腻，低调高级","prompt":"香槟色与暖金色为主色调，温暖细腻","promptEn":"a warm champagne and soft gold colour palette","hues":["champagne"]},
+    {"value":"red-gold","label":"红金","desc":"浓郁喜庆，仪式感强","prompt":"深红色与金色为主色调，浓郁喜庆","promptEn":"a rich deep red and gold colour palette","hues":["red"]},
+    {"value":"blue-purple","label":"蓝紫","desc":"梦幻冷调，安静特别","prompt":"雾蓝色与淡紫色为主色调，梦幻安静","promptEn":"a dusty blue and muted lilac colour palette","hues":["blue","purple"]}
+  ],
+  "scenes": [
+    {"value":"wedding","label":"婚礼","desc":"见证与承诺","prompt":"适合婚礼与纪念重要承诺的庄重花礼","promptEn":"a ceremonial floral gift for a wedding"},
+    {"value":"confession","label":"告白","desc":"把心意说给 TA","prompt":"适合表达爱意的浪漫告白花礼","promptEn":"a romantic floral gift for a confession of love"},
+    {"value":"birthday","label":"生日","desc":"把快乐开成一束花","prompt":"明亮愉悦、适合庆祝生日的花礼","promptEn":"a cheerful floral gift for a birthday celebration"},
+    {"value":"daily","label":"日常","desc":"不借理由的温柔心意","prompt":"适合日常送礼、桌面摆放或取悦自己的花礼","promptEn":"a versatile floral gift for everyday joy"},
+    {"value":"opening","label":"开业","desc":"丰盛热闹，祝福新开始","prompt":"丰盛大气、适合开业祝贺的花礼","promptEn":"an abundant celebratory floral gift for a grand opening"},
+    {"value":"graduation","label":"毕业","desc":"前程似锦，花开满路","prompt":"清新有朝气、适合庆祝毕业与启程的花礼","promptEn":"a fresh hopeful floral gift for graduation"}
+  ],
+  "sizes": [
+    {"value":"s","label":"小束","desc":"小巧精致 · 3–5 种花材","base":59,"prompt":"小巧精致的尺寸，适合轻巧表达心意","promptEn":"a petite compact floral scale"},
+    {"value":"m","label":"中束","desc":"日常送礼 · 5–7 种花材","base":99,"prompt":"适中的尺寸，日常送礼刚刚好","promptEn":"a balanced medium floral scale"},
+    {"value":"l","label":"大束","desc":"丰盛隆重 · 7–9 种花材","base":169,"prompt":"丰盛大型的尺寸，具有充分视觉分量","promptEn":"a lush generous large floral scale"}
+  ],
+  "flowerGroups": [
+    {"role":"main","label":"主花"},
+    {"role":"fill","label":"配花"},
+    {"role":"foliage","label":"配叶"}
+  ]
+}
+</script>
+
 <script>
 /* ================= 数据 ================= */
-const SIZES=[
-  {id:'s', name:'小巧一束', desc:'3-5 种花材 · 伴手小惊喜', base:59},
-  {id:'m', name:'标准花束', desc:'5-7 种花材 · 日常送礼刚好', base:99},
-  {id:'l', name:'丰盛一捧', desc:'7-9 种花材 · 重要日子', base:169},
-  {id:'xl',name:'排面担当', desc:'9+ 种花材 · 出场即焦点', base:259},
-];
+const BOUQUET_CONFIG=JSON.parse(document.getElementById('bouquetConfig').textContent);
+const SIZES=BOUQUET_CONFIG.sizes;
+/* hues 逐张核对 assets 内实拍图后填写：绣球为紫蓝、白玫瑰偏香槟、小雏菊为白 */
 const FLOWERS=[
-  {id:'rose',  name:'粉玫瑰', en:'Pink Rose',   price:12, mean:'温柔的偏爱', img:'assets/fenmeigui.jpg',  role:'main', stems:5, season:[4,5,6,10,11,12]},
-  {id:'carna', name:'康乃馨', en:'Carnation',   price:8,  mean:'温暖的谢意', img:'assets/carnation.jpg',  role:'fill', stems:6, season:[5,6,10,11,12]},
-  {id:'hydra', name:'绣球',   en:'Hydrangea',   price:18, mean:'圆满与团聚', img:'assets/hydrangea.jpg', role:'main', stems:3, season:[5,6,7,8]},
-  {id:'lily',  name:'百合',   en:'Lily',        price:15, mean:'干净的心意', img:'assets/lily.jpg',      role:'main', stems:4, season:[5,6,7,8,9]},
-  {id:'daisy', name:'小雏菊', en:'Daisy',       price:6,  mean:'天真与快乐', img:'assets/xiaochuju.jpg', role:'fill', stems:8, season:[3,4,5,6,9,10,11]},
-  {id:'sun',   name:'向日葵', en:'Sunflower',   price:9,  mean:'朝着亮处生长', img:'assets/sunflower.jpg', role:'main', stems:3, season:[6,7,8,9,10]},
-  {id:'wrose', name:'白玫瑰', en:'White Rose',  price:13, mean:'干净而笃定', img:'assets/whiterose.jpg', role:'main', stems:5, season:[3,4,5,6,11,12]},
+  {id:'rose',  name:'粉玫瑰', en:'Pink Rose',   price:12, mean:'温柔的偏爱', img:'assets/fenmeigui.jpg',  role:'main', stems:5, season:[4,5,6,10,11,12], hues:['pink']},
+  {id:'carna', name:'康乃馨', en:'Carnation',   price:8,  mean:'温暖的谢意', img:'assets/carnation.jpg',  role:'fill', stems:6, season:[5,6,10,11,12], hues:['pink']},
+  {id:'hydra', name:'绣球',   en:'Hydrangea',   price:18, mean:'圆满与团聚', img:'assets/hydrangea.jpg', role:'main', stems:3, season:[5,6,7,8],        hues:['blue','purple']},
+  {id:'lily',  name:'百合',   en:'Lily',        price:15, mean:'干净的心意', img:'assets/lily.jpg',      role:'main', stems:4, season:[5,6,7,8,9],       hues:['white']},
+  {id:'daisy', name:'小雏菊', en:'Daisy',       price:6,  mean:'天真与快乐', img:'assets/xiaochuju.jpg', role:'fill', stems:8, season:[3,4,5,6,9,10,11], hues:['white']},
+  {id:'sun',   name:'向日葵', en:'Sunflower',   price:9,  mean:'朝着亮处生长', img:'assets/sunflower.jpg', role:'main', stems:3, season:[6,7,8,9,10],    hues:['yellow']},
+  {id:'wrose', name:'白玫瑰', en:'White Rose',  price:13, mean:'干净而笃定', img:'assets/whiterose.jpg', role:'main', stems:5, season:[3,4,5,6,11,12],   hues:['white','champagne']},
+  {id:'euc',   name:'尤加利', en:'Eucalyptus',price:4,  mean:'自由的呼吸',   img:'', role:'foliage', stems:5, season:[1,2,3,4,5,6,7,8,9,10,11,12], hues:['green']},
 ];
 const PRODUCTS=[
   {id:'p1', name:'粉雾恋人',   cat:'love',   price:269, img:'assets/mixlove.jpg',          flag:'本周热卖'},
@@ -1005,14 +1187,23 @@ const PRODUCTS=[
 ];
 const HOT=['p1','p2','p4','p7'];
 const CAT_NAME={love:'表白恋爱',friend:'送朋友',grad:'毕业启程',daily:'取悦自己'};
+/* recipe 是本店给每个场景配的参考配方（花材限定在下方 7 种花材库内），
+   「按这个思路自己搭」就是把这份配方载入工坊，不是随便带几个参数 */
 const SCENES=[
-  {id:'birthday',t:'生日',  en:'Birthday',  desc:'把「生日快乐」开成一束花', picks:['p7','p4','p5']},
-  {id:'confess', t:'告白',  en:'Confession',desc:'替你把那句话开成花',     picks:['p1','p2','p3']},
-  {id:'anniv',   t:'纪念日',en:'Anniversary',desc:'每一年都值得一种玫瑰',   picks:['p3','p2','p1']},
-  {id:'sorry',   t:'道歉',  en:'Apology',   desc:'先让花把台阶铺好',       picks:['p11','p12','p6']},
-  {id:'care',    t:'探望',  en:'Get Well',  desc:'带一点阳光去看望',       picks:['p5','p6','p12']},
-  {id:'grad',    t:'毕业',  en:'Graduation',desc:'前程似锦，花开满路',     picks:['p8','p9','p10']},
-  {id:'daily',   t:'日常',  en:'Everyday',  desc:'不需要理由，想送就送',   picks:['p11','p12','p4']},
+  {id:'birthday',t:'生日',  en:'Birthday',  desc:'把「生日快乐」开成一束花', picks:['p7','p4','p5'],
+   recipe:{flowers:['carna','daisy','sun'],size:'m',vibes:['元气明亮']}},
+  {id:'confess', t:'告白',  en:'Confession',desc:'替你把那句话开成花',     picks:['p1','p2','p3'],
+   recipe:{flowers:['rose','wrose'],size:'l',vibes:['奶油感']}},
+  {id:'anniv',   t:'纪念日',en:'Anniversary',desc:'每一年都值得一种玫瑰',   picks:['p3','p2','p1'],
+   recipe:{flowers:['rose','wrose','carna'],size:'l',vibes:['复古油画']}},
+  {id:'sorry',   t:'道歉',  en:'Apology',   desc:'先让花把台阶铺好',       picks:['p11','p12','p6'],
+   recipe:{flowers:['lily','daisy'],size:'m',vibes:['冷感小众']}},
+  {id:'care',    t:'探望',  en:'Get Well',  desc:'带一点阳光去看望',       picks:['p5','p6','p12'],
+   recipe:{flowers:['sun','lily','daisy'],size:'s',vibes:['森系']}},
+  {id:'grad',    t:'毕业',  en:'Graduation',desc:'前程似锦，花开满路',     picks:['p8','p9','p10'],
+   recipe:{flowers:['sun','wrose','hydra'],size:'l',vibes:['简约高级']}},
+  {id:'daily',   t:'日常',  en:'Everyday',  desc:'不需要理由，想送就送',   picks:['p11','p12','p4'],
+   recipe:{flowers:['daisy','sun'],size:'s',vibes:['森系']}},
 ];
 /* 配图池：全部为素材库里的真实实拍花束照片（按主花匹配，用于成品观感示意） */
 const FLOWER_PHOTOS={
@@ -1112,140 +1303,451 @@ $('#checkoutBtn').addEventListener('click',()=>{
 });
 
 /* ================= DIY 工坊 ================= */
-const diy={size:'m',flowers:new Set(['rose','wrose']),vibes:new Set(['奶油感']),lastVibe:'奶油感',adopted:null};
+const diy={type:'',style:'',palette:'',scene:'',size:'m',flowers:new Set(['rose','wrose']),vibes:new Set(),
+  wizardStep:0,wizardFurthest:0,adopted:null,brief:emptyBrief(),briefLLM:null,genNonce:''};
+const designOption=(group,value)=>(BOUQUET_CONFIG[group]||[]).find(o=>o.value===value);
+const designLabel=(group,value)=>designOption(group,value)?.label||'待选择';
+const designValue=group=>diy[group];
+const requiredKeys=['type','style','palette','scene'];
+let promptReady=false;
+
+/* ---------- 需求解析：把「再补充一句」变成对方案的真实约束 ---------- */
+/* 词表全部按「先长后短」排序匹配，避免「白玫瑰」被「玫瑰」抢先命中 */
+const FLOWER_ALIAS=[
+  ['粉玫瑰',['rose']],['白玫瑰',['wrose']],['香槟玫瑰',['wrose']],['香水百合',['lily']],['百合一枝',['lily']],
+  ['小雏菊',['daisy']],['向日葵',['sun']],['太阳花',['sun']],['朝阳花',['sun']],['戴安娜',['rose']],
+  ['紫阳花',['hydra']],['绣球花',['hydra']],['玛格丽特',['daisy']],['康乃馨',['carna']],['香石竹',['carna']],
+  ['妈妈花',['carna']],['雏菊',['daisy']],['绣球',['hydra']],['百合',['lily']],['尤加利',['euc']],['玫瑰',['rose','wrose']]
+].sort((a,b)=>b[0].length-a[0].length);
+/* 花材库外常见花名：不假装能配，如实说明并给库内色系最接近的替代 */
+const OFF_CATALOG=[['洋桔梗',['wrose','daisy']],['郁金香',['carna','sun']],['满天星',['daisy']],
+  ['芍药',['rose','carna']],['牡丹',['rose','carna']],['蝴蝶兰',['lily']],
+  ['栀子',['lily','daisy']],['风信子',['hydra']],['勿忘我',['hydra']],['银叶菊',['daisy']]];
+const HUE_CN={pink:'粉色',white:'白色',yellow:'黄色',blue:'蓝色',purple:'紫色',champagne:'香槟色',green:'绿色',red:'红色',orange:'橙色'};
+const HUE_WORDS=[['雾霾蓝','blue'],['香芋紫','purple'],['奶油白','champagne'],['香槟色','champagne'],
+  ['浅粉色','pink'],['粉红色','pink'],['桃粉色','pink'],['米白色','white'],['奶白色','white'],['雾蓝色','blue'],
+  ['淡紫色','purple'],['鹅黄色','yellow'],['姜黄色','yellow'],['粉色','pink'],['白色','white'],['蓝色','blue'],
+  ['紫色','purple'],['黄色','yellow'],['绿色','green'],['红色','red'],['橙色','orange']];
+const HUE_SINGLE=/(粉|白|蓝|紫|黄|绿|红|橙)色/;
+const VIBE_WORDS=[['奶油感',['奶油感','奶油调','温柔','软糯','甜美']],['森系',['森系','自然系','自然一点','山野','田园','小清新']],
+  ['复古油画',['复古','油画感','怀旧','古典']],['简约高级',['简约','极简','高级感','性冷淡','有质感']],
+  ['元气明亮',['元气','活泼','明亮','阳光','明快']],['冷感小众',['冷感','小众','清冷','冷淡','高级灰']]];
+const SCENE_WORDS=[['confess',['表白','告白','初恋','喜欢她','喜欢他','女朋友','男朋友']],
+  ['birthday',['生日','过生','周岁']],['wedding',['婚礼','结婚','新娘']],['opening',['开业','开张','新店']],
+  ['anniv',['纪念日','周年']],['sorry',['道歉','对不起','哄她','哄他','和好','吵架']],
+  ['care',['探望','看望','生病','手术','康复','住院']],['grad',['毕业','离校','前程','答辩']],
+  ['daily',['送自己','自己','日常','取悦','上班']]];
+const SIZE_WORDS=[['l',['排面','隆重','气派','压场','最有面子','超大','大花束','丰盛','大气','有分量','多放点','大一点','大束']],
+  ['s',['小巧','小一点','小束','便宜点','省一点','简单点']],['m',['标准','常规','适中']]];
+const NOTE_STYLE={'奶油感':'korean','森系':'woodland','复古油画':'french','简约高级':'minimal','元气明亮':'korean','冷感小众':'minimal'};
+const NOTE_PALETTE={pink:'pink-white',white:'white-green',green:'white-green',champagne:'champagne',red:'red-gold',blue:'blue-purple',purple:'blue-purple'};
+const NOTE_SCENE={wedding:'wedding',confess:'confession',birthday:'birthday',daily:'daily',opening:'opening',grad:'graduation'};
+const NOTE_TYPE=[['信封花束','envelope'],['花瓶花束','vase'],['结婚花束','wedding'],['婚礼花束','wedding'],['花盒','box'],['花篮','basket'],['花环','wreath'],['单支花','single'],['手捧花','hand']];
+const NEG_RE=/(不要|不喜欢|不想要|别用|别放|别加|别配|去掉|去除|排除|不想|讨厌|避免|不放|不配|不吃)/;
+const push=(a,v)=>{if(a.indexOf(v)<0)a.push(v);};
+const fname=id=>(FLOWERS.find(f=>f.id===id)||{name:id}).name;
+const sname=id=>(SIZES.find(s=>s.value===id)||{label:id}).label;
+const sceneT=id=>(SCENES.find(s=>s.id===id)||{t:id}).t;
+/* 「一百五」「350」「两百块」都认；只支持中文习惯里够用的小写法 */
+function zh2num(str){
+  if(/^\d+$/.test(str))return parseInt(str,10);
+  const D={零:0,一:1,二:2,两:2,三:3,四:4,五:5,六:6,七:7,八:8,九:9},U={十:10,百:100,千:1000};
+  let total=0,cur=0,lastUnit=1;
+  for(const ch of str){
+    if(D[ch]!==undefined)cur=cur*10+D[ch];
+    else if(U[ch]){cur=(cur||1)*U[ch];total+=cur;cur=0;lastUnit=U[ch];}
+    else return NaN;
+  }
+  if(cur&&lastUnit>=100)cur*=lastUnit/10;
+  return (total+cur)||NaN;
+}
+function parseBudget(t){
+  const N='[0-9]+|[零一二两三四五六七八九十百千]+';
+  const pats=[
+    new RegExp('(?:不超过|别超过|不要超过|最多|至多|上限|控制在)\\s*[¥￥]?\\s*('+N+')(?:\\s*(?:元|块钱|块))?'),
+    new RegExp('(?:预算|花费|价格|价位)\\s*(?:是|为|在|大约|大概|控制在)?\\s*[¥￥]?\\s*('+N+')(?:\\s*(?:元|块钱|块))?(?:\\s*(?:以内|以下|左右|封顶))?'),
+    new RegExp('('+N+')\\s*(?:元|块钱|块)\\s*(?:以内|以下|封顶|左右)')
+  ];
+  for(const p of pats){const m=p.exec(t);if(m){const n=zh2num(m[1]);if(n>=20&&n<=20000)return n;}}
+  return null;
+}
+function matchHues(clause){
+  const out=[];
+  HUE_WORDS.forEach(([w,h])=>{if(clause.indexOf(w)>=0)push(out,h);});
+  let m;const re=new RegExp(HUE_SINGLE.source,'g');
+  while((m=re.exec(clause)))push(out,{粉:'pink',白:'white',蓝:'blue',紫:'purple',黄:'yellow',绿:'green',红:'red',橙:'orange'}[m[1]]);
+  return out;
+}
+function matchFlowers(clause){
+  const ids=[];
+  FLOWER_ALIAS.forEach(([w,ws])=>{if(clause.indexOf(w)>=0)ws.forEach(id=>push(ids,id));});
+  return ids;
+}
+function emptyBrief(){
+  return {text:'',budget:null,exclude:[],include:[],hues:[],hueOff:[],vibes:[],scene:null,
+    sizeHint:null,offCatalog:[],dropped:[],sceneInferred:false};
+}
+function parseBrief(raw){
+  const t=String(raw||'').replace(/\s+/g,' ').trim(),b=emptyBrief();
+  b.text=t;if(!t)return b;
+  t.split(/[，,。;；、!！?？]+/).map(s=>s.trim()).filter(Boolean).forEach(cl=>{
+    const neg=NEG_RE.test(cl),fl=matchFlowers(cl),hu=matchHues(cl);
+    if(neg){fl.forEach(id=>push(b.exclude,id));hu.forEach(h=>push(b.hueOff,h));}
+    else{fl.forEach(id=>push(b.include,id));hu.forEach(h=>push(b.hues,h));}
+  });
+  b.hues=b.hues.filter(h=>b.hueOff.indexOf(h)<0);
+  b.budget=parseBudget(t);
+  VIBE_WORDS.forEach(([v,ws])=>ws.forEach(w=>{if(t.indexOf(w)>=0)push(b.vibes,v);}));
+  SCENE_WORDS.forEach(([s,ws])=>ws.forEach(w=>{if(!b.scene&&t.indexOf(w)>=0)b.scene=s;}));
+  SIZE_WORDS.forEach(([s,ws])=>ws.forEach(w=>{if(!b.sizeHint&&t.indexOf(w)>=0)b.sizeHint=s;}));
+  OFF_CATALOG.forEach(([nm,alt])=>{if(t.indexOf(nm)>=0){
+    const covered=alt.every(id=>b.exclude.indexOf(id)>=0);
+    if(!covered)b.offCatalog.push({name:nm,alt:alt});}});
+  /* 场合词在没给显式色系/感觉时补一层倾向，补完仍然能在 chips 上点掉 */
+  if(b.scene&&!b.hues.length&&!b.vibes.length){
+    const r=(SCENES.find(s=>s.id===b.scene)||{}).recipe||{};
+    (r.vibes||[]).forEach(v=>push(b.vibes,v));
+    (r.flowers||[]).forEach(id=>{const f=FLOWERS.find(x=>x.id===id);(f&&f.hues||[]).forEach(h=>push(b.hues,h));});
+    b.sceneInferred=true;
+  }
+  return b;
+}
+/* dropped 里的项视为用户已手动忽略；大模型只做补全，预算/花材/价格仍以本地规则为准。
+   所有消费方都走这个视图，useLLM=false 时拿到的就是纯本地规则结果，用于标注来源。 */
+function briefView(useLLM){
+  const b=diy.brief,d=b.dropped,has=k=>d.indexOf(k)<0;
+  const out={text:b.text,budget:has('budget')?b.budget:null,
+    exclude:b.exclude.filter(id=>has('ex:'+id)),include:b.include.filter(id=>has('in:'+id)),
+    hues:b.hues.filter(h=>has('hu:'+h)),vibes:b.vibes.filter(v=>has('vb:'+v)),
+    scene:has('sc')?b.scene:null,sizeHint:has('sz')?b.sizeHint:null,inferred:!!b.sceneInferred,
+    offCatalog:b.offCatalog.filter(o=>has('of:'+o.name)),src:'rule',llm:''};
+  const L=diy.briefLLM;
+  if(useLLM===false||!L||L.text!==b.text)return out;
+  out.src='llm';out.llm=L.model;
+  if(out.budget==null&&L.budget)out.budget=L.budget;
+  (L.include||[]).forEach(id=>{if(has('in:'+id))push(out.include,id);});
+  (L.exclude||[]).forEach(id=>{if(has('ex:'+id))push(out.exclude,id);});
+  if(!diy.palette||!b.sceneInferred)(L.hues||[]).forEach(h=>{if(has('hu:'+h))push(out.hues,h);});
+  if(!diy.style||!b.sceneInferred)(L.vibes||[]).forEach(x=>{if(has('vb:'+x))push(out.vibes,x);});
+  if(!out.scene&&L.scene&&has('sc'))out.scene=L.scene;
+  return out;
+}
+
 /* 支数随规格缩放；每种花材的标准支数见 FLOWERS.stems */
 const SIZE_MULT={s:0.6,m:1,l:1.4,xl:1.8};
 const STEM_MIN=2;
 const stemsFor=f=>Math.max(STEM_MIN,Math.round(f.stems*(SIZE_MULT[diy.size]||1)));
-/* 大小 */
-$('#sizeRow').innerHTML=SIZES.map(s=>
-  '<div class="size'+(s.id===diy.size?' on':'')+'" data-id="'+s.id+'">'+
-  '<div class="sn">'+s.name+'</div><div class="sd">'+s.desc+'</div>'+
-  '<div class="sp2">基础 '+fmt(s.base)+'</div></div>').join('');
+/* 配置驱动的五步向导 */
+const WIZARD_STEPS=[
+  {key:'type',group:'types',title:'先选花束类型',hint:'单选 · 决定成品形态'},
+  {key:'style',group:'styles',title:'选择花的风格',hint:'单选 · 决定设计语言'},
+  {key:'palette',group:'palettes',title:'定下整体色调',hint:'单选 · 备注色系仍会叠加'},
+  {key:'scene',group:'scenes',title:'这束花送给什么场景',hint:'单选 · 前 4 步必选'},
+  {key:'details',title:'尺寸与花材',hint:'可选 · 不选也能智能搭配'}
+];
+function renderProgress(){
+  $('#wizardProgress').innerHTML=WIZARD_STEPS.map((s,i)=>{
+    const done=i<4?!!diy[s.key]:i<=diy.wizardFurthest;
+    return '<button type="button" class="wz-step'+(i===diy.wizardStep?' on':'')+(done?' done':'')+
+      '" data-step="'+i+'"'+(i>diy.wizardFurthest?' disabled':'')+'><span class="bar"></span>'+
+      '<span class="num">0'+(i+1)+'</span><span class="name">'+s.title.replace('先选','').replace('选择','').replace('定下','').replace('这束花送给什么','').replace('尺寸与花材','尺寸 / 花材')+'</span></button>';
+  }).join('');
+}
+function renderWizard(){
+  renderProgress();
+  const step=WIZARD_STEPS[diy.wizardStep];
+  $('#wizardCount').textContent='STEP '+(diy.wizardStep+1)+' / 5';
+  $('#wizardTitle').textContent=step.title;
+  $('#wizardHint').textContent=step.hint;
+  const options=$('#wizardOptions'),last=diy.wizardStep===4;
+  options.hidden=last;
+  if(!last){
+    const selected=diy[step.key];
+    options.innerHTML=BOUQUET_CONFIG[step.group].map(o=>
+      '<button type="button" class="wz-card'+(selected===o.value?' on':'')+'" data-value="'+o.value+'" aria-pressed="'+(selected===o.value)+'">'+
+      '<span class="wc-check">✓</span><span class="wc-name">'+o.label+'</span><span class="wc-desc">'+o.desc+'</span></button>').join('');
+  }else options.innerHTML='';
+  $('#sizeRow').hidden=!last;
+  $('#sizeRow').innerHTML=SIZES.map(s=>
+    '<button type="button" class="size'+(s.value===diy.size?' on':'')+'" data-id="'+s.value+'" aria-pressed="'+(s.value===diy.size)+'">'+
+    '<div class="sn">'+s.label+'</div><div class="sd">'+s.desc+'</div>'+
+    '<div class="sp2">基础 '+fmt(s.base)+'</div></button>').join('');
+  $('#flwPick').hidden=!last;
+  renderPick();
+  $('#wizardBack').disabled=diy.wizardStep===0;
+  $('#wizardBack').textContent=diy.wizardStep===0?'上一步':'上一步';
+  $('#wizardActionHint').textContent=last?'第 5 步选填，可直接生成':'先完成当前必选项';
+  $('#genBtn').textContent=last?'AI 生成花束图':'下一步';
+}
+function advanceWizard(){
+  if(diy.wizardStep>=4)return;
+  const key=WIZARD_STEPS[diy.wizardStep].key;
+  if(!diy[key]){
+    $('#wizardOptions').classList.remove('needs-pick');void $('#wizardOptions').offsetWidth;
+    $('#wizardOptions').classList.add('needs-pick');
+    toast('请先选择'+WIZARD_STEPS[diy.wizardStep].title.replace('先选','').replace('选择','').replace('定下','').replace('这束花送给什么场景','使用场景'));
+    return;
+  }
+  diy.wizardStep++;diy.wizardFurthest=Math.max(diy.wizardFurthest,diy.wizardStep);
+  renderWizard();
+}
+function selectDesign(key,value){
+  diy[key]=value;diy.adopted=null;
+  renderWizard();renderSum();
+}
+$('#wizardOptions').addEventListener('click',e=>{
+  const card=e.target.closest('.wz-card');if(!card)return;
+  selectDesign(WIZARD_STEPS[diy.wizardStep].key,card.dataset.value);
+});
+$('#wizardBack').addEventListener('click',()=>{
+  if(!diy.wizardStep)return;
+  diy.wizardStep--;renderWizard();
+});
+$('#wizardProgress').addEventListener('click',e=>{
+  const b=e.target.closest('.wz-step');if(!b||b.disabled)return;
+  diy.wizardStep=+b.dataset.step;renderWizard();
+});
 $('#sizeRow').addEventListener('click',e=>{
   const el=e.target.closest('.size');if(!el)return;
-  diy.size=el.dataset.id;
-  $$('#sizeRow .size').forEach(x=>x.classList.toggle('on',x===el));
-  diy.adopted=null;
-  renderSum();
+  diy.size=el.dataset.id;diy.adopted=null;
+  renderWizard();renderSum();
 });
-/* 花材 */
+/* 花材：主花、配花、配叶分组，多选 */
 function renderPick(){
-  $('#flwPick').innerHTML=FLOWERS.map(f=>
-    '<div class="fp'+(diy.flowers.has(f.id)?' on':'')+'" data-id="'+f.id+'">'+
-    '<img src="'+f.img+'" alt="'+f.name+'"><span class="fn2">'+f.name+'</span>'+
-    '<span class="fp2">'+fmt(f.price)+'/支</span></div>').join('');
+  const v=briefView();
+  const html=BOUQUET_CONFIG.flowerGroups.map(g=>{
+    const items=FLOWERS.filter(f=>f.role===g.role);
+    if(!items.length)return '';
+    return '<section class="flower-group"><h4>'+g.label+' · 可多选</h4><div class="flw-pick">'+items.map(f=>{
+      const on=diy.flowers.has(f.id),auto=!on&&v.include.indexOf(f.id)>=0,ex=v.exclude.indexOf(f.id)>=0;
+      const visual=f.img?'<img src="'+f.img+'" alt="'+f.name+'">':'<span class="leaf-mark" aria-hidden="true">❧</span>';
+      return '<button type="button" class="fp'+((on||auto)?' on':'')+(auto?' auto':'')+(ex?' ex':'')+(f.role==='foliage'?' foliage':'')+'" data-id="'+f.id+'" aria-pressed="'+on+'">'+
+        (auto?'<span class="fp-badge">备注指定</span>':'')+(ex?'<span class="fp-badge ex">已排除</span>':'')+
+        visual+'<span class="fn2">'+f.name+'</span><span class="fp2">'+fmt(f.price)+'/支</span></button>';
+    }).join('')+'</div></section>';
+  }).join('');
+  $('#flwPick').innerHTML='<div class="auto-flower-note">花材为选填；全部取消后将按类型、风格和色调自动推荐，并照常实算支数与价格。</div>'+html;
 }
 renderPick();
 $('#flwPick').addEventListener('click',e=>{
   const el=e.target.closest('.fp');if(!el)return;
-  const id=el.dataset.id;
-  if(diy.flowers.has(id))diy.flowers.delete(id);else diy.flowers.add(id);
-  el.classList.toggle('on');diy.adopted=null;renderSum();
+  const id=el.dataset.id,v=briefView();
+  if(v.exclude.indexOf(id)>=0){
+    dropBrief('ex:'+id);
+    if(!diy.flowers.has(id))diy.flowers.add(id);
+    toast('已忽略备注里的「不要 '+fname(id)+'」');
+  }else if(v.include.indexOf(id)>=0&&!diy.flowers.has(id)){
+    dropBrief('in:'+id);
+    toast('已忽略备注里的「指定 '+fname(id)+'」');
+  }else diy.flowers.has(id)?diy.flowers.delete(id):diy.flowers.add(id);
+  diy.adopted=null;renderPick();renderBrief();renderSum();
 });
-/* 感觉 */
-$('#vibeRow').addEventListener('click',e=>{
-  const el=e.target.closest('.chip');if(!el)return;
-  const v=el.dataset.v;
-  if(diy.vibes.has(v)){
-    diy.vibes.delete(v);
-    if(diy.lastVibe===v)diy.lastVibe=[...diy.vibes][0]||'';
-  }else{
-    diy.vibes.add(v);diy.lastVibe=v;
-  }
-  el.classList.toggle('on');
-});
-$$('#vibeRow .chip').forEach(c=>{if(diy.vibes.has(c.dataset.v))c.classList.add('on')});
-/* ---------- 搭配引擎：4 条真实策略，支数与金额全部实算 ---------- */
-const MONTH=new Date().getMonth()+1;
-function baseItems(){
-  return [...diy.flowers].map(id=>{
-    const f=FLOWERS.find(x=>x.id===id);
-    return {f:f,n:stemsFor(f)};
-  });
+renderWizard();
+
+/* ---------- 备注解析的 UI：可见、可点掉、可采纳 ---------- */
+function dropBrief(k){
+  const d=diy.brief.dropped,i=d.indexOf(k);
+  if(i>=0)d.splice(i,1);else d.push(k);
 }
-function mkScheme(tag,items,name,desc,mainId,leads){
-  const size=SIZES.find(s=>s.id===diy.size);
+function syncBrief(){
+  const raw=$('#prompt').value,b=parseBrief(raw);
+  if(b.text!==diy.brief.text){
+    diy.brief=b;diy.briefLLM=null;
+    if(!diy.type){const hit=NOTE_TYPE.find(([word])=>b.text.includes(word));if(hit)diy.type=hit[1];}
+    if(!diy.style&&b.vibes.length&&NOTE_STYLE[b.vibes[0]])diy.style=NOTE_STYLE[b.vibes[0]];
+    if(!diy.palette&&b.hues.length&&NOTE_PALETTE[b.hues[0]])diy.palette=NOTE_PALETTE[b.hues[0]];
+    if(!diy.scene&&b.scene&&NOTE_SCENE[b.scene])diy.scene=NOTE_SCENE[b.scene];
+    if(b.sizeHint)diy.size=b.sizeHint;
+    renderWizard();
+  }
+  return diy.brief;
+}
+function renderBrief(){
+  const b=diy.brief,v=briefView(),r=briefView(false),box=$('#brief'),tags=$('#briefTags');
+  const off=k=>b.dropped.indexOf(k)>=0;
+  const chips=[];
+  if(b.budget)chips.push({k:'budget',bk:'预算',t:'≤ '+fmt(b.budget),off:off('budget'),llm:v.budget!=null&&r.budget==null});
+  b.exclude.forEach(id=>chips.push({k:'ex:'+id,bk:'不要',t:fname(id),off:off('ex:'+id),llm:v.exclude.indexOf(id)>=0&&r.exclude.indexOf(id)<0}));
+  b.include.forEach(id=>chips.push({k:'in:'+id,bk:'指定',t:fname(id),off:off('in:'+id),llm:v.include.indexOf(id)>=0&&r.include.indexOf(id)<0}));
+  b.hues.forEach(h=>chips.push({k:'hu:'+h,bk:'色系',t:HUE_CN[h],off:off('hu:'+h),llm:v.hues.indexOf(h)>=0&&r.hues.indexOf(h)<0}));
+  b.vibes.forEach(x=>chips.push({k:'vb:'+x,bk:'感觉',t:x,off:off('vb:'+x),llm:v.vibes.indexOf(x)>=0&&r.vibes.indexOf(x)<0}));
+  if(b.scene)chips.push({k:'sc',bk:'场合',t:sceneT(b.scene)+(b.sceneInferred?'（由场合推的）':''),off:off('sc')});
+  if(b.sizeHint&&b.sizeHint!==diy.size)chips.push({k:'sz',bk:'建议',t:'规格换成「'+sname(b.sizeHint)+'」· 点采纳',sug:true});
+  b.offCatalog.forEach(o=>chips.push({k:'of:'+o.name,bk:'本周没有',t:o.name+' · 库里最接近的是 '+o.alt.map(fname).join(' / '),warn:true}));
+  box.hidden=!chips.length;
+  tags.innerHTML=chips.map(c=>'<button class="bchip'+(c.off?' off':'')+(c.sug?' sug':'')+(c.warn?' warn':'')+
+    '" data-k="'+c.k+'"><span class="bk">'+c.bk+'</span>'+c.t+(c.llm?'<span class="bk">· 模型</span>':'')+'</button>').join('');
+  const srcEl=$('#briefSrc');
+  srcEl.textContent=v.src==='llm'?('大模型 '+v.llm+' 参与 · 预算与价格仍按本地规则实算'):'本地规则解析 · 大模型未启用';
+  srcEl.className='brief-src'+(v.src==='llm'?' llm':'');
+}
+$('#briefTags').addEventListener('click',e=>{
+  const btn=e.target.closest('.bchip');if(!btn)return;
+  const k=btn.dataset.k,b=diy.brief;
+  if(k==='sz'){
+    diy.size=b.sizeHint;diy.adopted=null;
+    $$('#sizeRow .size').forEach(x=>x.classList.toggle('on',x.dataset.id===diy.size));
+    toast('已采纳建议规格 · '+sname(diy.size));
+  }else{
+    dropBrief(k);
+    toast(b.dropped.indexOf(k)>=0?'已忽略这条理解':'已恢复这条理解');
+  }
+  renderPick();renderBrief();renderSum();
+});
+let briefTimer;
+$('#prompt').addEventListener('input',()=>{
+  clearTimeout(briefTimer);
+  briefTimer=setTimeout(()=>{syncBrief();renderBrief();renderPick();renderSum();},260);
+});
+/* ---------- 搭配引擎：4 条真实策略，支数与金额全部实算，并受备注约束 ---------- */
+const MONTH=new Date().getMonth()+1;
+function designHues(){
+  const out=[...((designOption('palettes',diy.palette)||{}).hues||[])],v=briefView();
+  if(!diy.palette||!v.inferred)v.hues.forEach(h=>push(out,h));
+  return out;
+}
+function recommendedFlowerIds(){
+  const v=briefView(),hues=designHues();
+  const pool=FLOWERS.filter(f=>v.exclude.indexOf(f.id)<0);
+  const related={champagne:['white','pink','yellow'],'red-gold':['red','pink','yellow','champagne'],
+    'white-green':['white','green'],'pink-white':['pink','white'],'blue-purple':['blue','purple','white']};
+  const palette=designOption('palettes',diy.palette)?.value;
+  const score=f=>{
+    if((f.hues||[]).some(h=>hues.indexOf(h)>=0))return 3;
+    return (f.hues||[]).some(h=>(related[palette]||[]).indexOf(h)>=0)?1:0;
+  };
+  const mains=pool.filter(f=>f.role==='main').sort((a,b)=>score(b)-score(a)||b.price-a.price);
+  const fills=pool.filter(f=>f.role==='fill').sort((a,b)=>score(b)-score(a));
+  const leaves=pool.filter(f=>f.role==='foliage');
+  if(diy.type==='single')return mains.length?[mains[0].id]:pool.slice(0,1).map(f=>f.id);
+  const ids=[mains[0]&&mains[0].id,fills[0]&&fills[0].id].filter(Boolean);
+  if((diy.style==='woodland'||diy.palette==='white-green'||diy.type==='wreath'||diy.type==='basket')&&leaves.length)ids.push(leaves[0].id);
+  if(ids.length<3){const extra=mains.find(f=>ids.indexOf(f.id)<0);if(extra)ids.push(extra.id);}
+  return ids;
+}
+function effIds(){
+  const v=briefView(),ids=[...diy.flowers];
+  v.include.forEach(id=>{if(ids.indexOf(id)<0)ids.push(id)});
+  const kept=ids.filter(id=>v.exclude.indexOf(id)<0);
+  return kept.length?kept:recommendedFlowerIds();
+}
+function effPicks(){return effIds().map(id=>FLOWERS.find(f=>f.id===id)).filter(Boolean);}
+function effVibes(){const out=[...diy.vibes],v=briefView();if(!diy.style||!v.inferred)v.vibes.forEach(x=>push(out,x));return out;}
+const hueScore=(f,hues)=>hues.length&&f.hues&&f.hues.some(h=>hues.indexOf(h)>=0)?1:0;
+function mkScheme(tag,items,name,desc,mainId,leads,extra){
+  const size=SIZES.find(s=>s.value===diy.size);
   const rows=items.map(x=>({id:x.f.id,name:x.f.name,n:x.n,price:x.f.price,sub:x.n*x.f.price}));
   const flowerCost=rows.reduce((s,r)=>s+r.sub,0);
-  return {tag:tag,name:name,desc:desc,mainId:mainId,rows:rows,leads:leads||[],
-    pack:size.base,flowerCost:flowerCost,total:size.base+flowerCost};
+  return Object.assign({tag:tag,name:name,desc:desc,mainId:mainId,rows:rows,leads:leads||[],
+    pack:size.base,flowerCost:flowerCost,total:size.base+flowerCost},extra||{});
 }
-function buildSchemes(){
-  const picks=[...diy.flowers].map(id=>FLOWERS.find(f=>f.id===id));
-  if(!picks.length)return [];
-  const vibe=diy.lastVibe||([...diy.vibes][0])||'自然系';
-  const out=[];
-  /* 策略 1 · 单主花：主花支数加倍，其余依次递减 */
-  const main=picks.slice().sort((a,b)=>(b.role==='main')-(a.role==='main')||b.price-a.price)[0];
-  const s1=[{f:main,n:stemsFor(main)*2}];
-  picks.filter(f=>f!==main).forEach((f,i)=>s1.push({f:f,n:Math.max(STEM_MIN,stemsFor(f)-i)}));
-  out.push(mkScheme('单主花',s1,vibe+' · '+main.name+'主花','主花加倍支数，其余依次递减，主次一眼分明',main.id,[main.name]));
-  /* 策略 2 · 双主花并重 */
-  const mains=picks.filter(f=>f.role==='main');
-  const two=(mains.length>=2?mains:picks).slice(0,2);
-  const s2=two.map(f=>({f:f,n:stemsFor(f)+2}));
-  picks.filter(f=>two.indexOf(f)<0).forEach((f,i)=>s2.push({f:f,n:Math.max(STEM_MIN,stemsFor(f)-1-i)}));
-  out.push(mkScheme('双主花并重',s2,vibe+' · '+two.map(f=>f.name).join(' × '),'两支主花同台，份量均衡不偏科',two[0].id,two.map(f=>f.name)));
-  /* 策略 3 · 当季跳色：让当季花当主角，主花退回标准支数 */
-  const seasonal=FLOWERS.filter(f=>f.season.indexOf(MONTH)>=0&&!diy.flowers.has(f.id));
-  const accent=seasonal.length?seasonal.slice().sort((a,b)=>Math.abs(b.price-main.price)-Math.abs(a.price-main.price))[0]:null;
-  const s3=baseItems();
-  if(accent)s3.push({f:accent,n:stemsFor(main)+1});
-  out.push(mkScheme('当季跳色',s3,vibe+' · '+(accent?accent.name+'当季':main.name+'当季'),
-    accent?'当季花支数压过主花、抢眼当主角，主色退为底色':'当季暂无新花材，按标准支数配置',main.id,
-    [accent?accent.name:main.name]));
-  /* 策略 4 · 预算满配：预算内贪心加料 */
-  const size=SIZES.find(s=>s.id===diy.size);
-  const budget=Math.round(size.base*1.9);
-  const s4=baseItems();
-  let spent=s4.reduce((s,x)=>s+x.f.price*x.n,0);
-  FLOWERS.slice().sort((a,b)=>a.price-b.price).forEach(f=>{
-    if(diy.flowers.has(f.id))return;
-    const inc=f.price*STEM_MIN;
-    if(spent+inc>budget)return;
-    s4.push({f:f,n:STEM_MIN});spent+=inc;
-  });
-  for(let k=0;k<4;k++){
-    const cand=s4.slice().sort((a,b)=>a.f.price-b.f.price)[0];
-    if(!cand)break;
-    const inc=cand.f.price*2;
-    if(spent+inc>budget)break;
-    cand.n+=2;spent+=inc;
+/* 预算是真约束：先减非主角的支数，减到标准下限后整枝移除，最后才允许动主角，每步留痕可展示 */
+function trimToBudget(items,cap,protect){
+  const size=SIZES.find(s=>s.value===diy.size);
+  const cost=()=>size.base+items.reduce((s,x)=>s+x.f.price*x.n,0);
+  const log=[];let guard=0;
+  while(cost()>cap&&guard++<200){
+    const reducible=items.filter(x=>x.n>STEM_MIN).sort((a,b)=>{
+      const pa=protect.indexOf(a.f.id)>=0?1:0,pb=protect.indexOf(b.f.id)>=0?1:0;
+      return pa-pb||b.f.price*b.n-a.f.price*a.n;
+    })[0];
+    if(reducible){reducible.n--;
+      const w=log.filter(l=>l.type==='减'&&l.id===reducible.f.id)[0];
+      if(w)w.n++;else log.push({type:'减',id:reducible.f.id,n:1});
+      continue;}
+    const droppable=items.filter(x=>protect.indexOf(x.f.id)<0&&x.f.role!=='main').sort((a,b)=>b.f.price-a.f.price)[0]
+      ||items.filter(x=>protect.indexOf(x.f.id)<0).sort((a,b)=>b.f.price-a.f.price)[0];
+    if(droppable){items.splice(items.indexOf(droppable),1);
+      log.push({type:'删',id:droppable.f.id,n:droppable.n});continue;}
+    break;
   }
-  out.push(mkScheme('预算满配',s4,vibe+' · 满配'+s4.length+' 种',
-    '花材预算 ≤ ¥'+budget+'，在此上限内尽量多放花材与支数',s4[0].f.id,s4.slice(0,2).map(x=>x.f.name)));
-  /* 配图：按主花匹配实拍花束照片，4 张不重样 */
-  const used={};
+  return {over:Math.max(0,cost()-cap),log:log};
+}
+function buildScheme(){
+  const v=briefView(),size=SIZES.find(s=>s.value===diy.size),cap=v.budget;
+  const allPicks=effPicks();
+  const picks=diy.type==='single'?allPicks.slice(0,1):allPicks;
+  if(!picks.length)return [];
+  const vibes=effVibes();
+  const vLabel=[...new Set([designLabel('styles',diy.style),...vibes.slice(0,1),designLabel('palettes',diy.palette)]
+    .filter(x=>x&&x!=='待选择'))].join(' · ')||'自然系';
+  const hLabel=v.hues.length?' · 备注 '+v.hues.map(h=>HUE_CN[h]).join('/')+'调':'';
+  const typeName=designLabel('types',diy.type);
+  const trimNote=(log,over)=>{
+    let s='';
+    if(log&&log.length)s+='；已按预算 ¥'+cap+' 减配：'+log.map(l=>fname(l.id)+(l.type==='减'?' −'+l.n+' 支':' 整枝撤掉')).join('、');
+    if(over)s+='；仍超预算 ¥'+over+'（'+size.label+'基础价 ¥'+size.base+' 已占大头，想压进去请降一档规格）';
+    return s;
+  };
+  const finish=(tag,items,name,desc,mainId,leads)=>{
+    let over=0,log=[];
+    if(cap){const r=trimToBudget(items,cap,leads||[]);over=r.over;log=r.log;}
+    return mkScheme(tag,items,name,desc+trimNote(log,over),mainId,leads,{over:over,log:log,cap:cap});
+  };
+  const out=[];
+  /* 单束定制：选什么花就搭什么花——主花加重、配花递减，全部按价目表实算 */
+  const activeHues=designHues();
+  const byHue=(a,b)=>hueScore(b,activeHues)-hueScore(a,activeHues)||(b.role==='main')-(a.role==='main')||b.price-a.price;
+  const mains=picks.filter(f=>f.role==='main').sort(byHue);
+  const leads=(mains.length>=2?mains:picks.slice().sort(byHue)).slice(0,2);
+  const items=leads.map(f=>({f:f,n:diy.type==='single'?1:stemsFor(f)+(picks.length===1?stemsFor(f):2)}));
+  if(diy.type!=='single')picks.filter(f=>leads.indexOf(f)<0).forEach((f,i)=>items.push({f:f,n:Math.max(STEM_MIN,stemsFor(f)-1-i)}));
+  out.push(finish(typeName+'定制',items,vLabel+hLabel+' · '+leads.map(f=>f.name).join(' × '),
+    diy.type==='single'?'一支主角花，焦点一眼分明':'主花同台份量均衡，配花依次递减',
+    leads[0].id,leads.map(f=>f.id)));
+  /* 配图：按主花匹配实拍花束照片 */
   out.forEach(c=>{
     const list=FLOWER_PHOTOS[c.mainId]||[];
-    let pick=null;
-    for(const im of list){if(!used[im]){pick=im;break;}}
-    if(!pick)for(const im of REAL_POOL){if(!used[im]){pick=im;break;}}
-    if(!pick)pick=list[0]||REAL_POOL[0];
-    used[pick]=1;c.img=pick;
+    c.img=list[0]||REAL_POOL[0];
     c.mainName=(FLOWERS.find(f=>f.id===c.mainId)||{name:'花束'}).name;
   });
   return out;
 }
 
-/* ---------- 清单与价格（与引擎同源，数字真实） ---------- */
+/* ---------- 实时摘要、提示词预览与价格 ---------- */
+function renderDesignPreview(){
+  const entries=[
+    ['类型',designLabel('types',diy.type)],['风格',designLabel('styles',diy.style)],
+    ['色调',designLabel('palettes',diy.palette)],['场景',designLabel('scenes',diy.scene)],
+    ['尺寸',sname(diy.size)]
+  ];
+  $('#designSummary').innerHTML=entries.map(([k,v])=>'<span class="ds'+(v==='待选择'?' pending':'')+'">'+k+' · '+v+'</span>').join('');
+  if(!promptReady)return;
+  const pre=$('#promptPreviewText');
+  if(requiredKeys.some(k=>!diy[k])){
+    pre.textContent='还差必选维度，请先完成：'+requiredKeys.filter(k=>!diy[k]).map(k=>WIZARD_STEPS.find(s=>s.key===k).title).join('、');
+    return;
+  }
+  const scheme=buildScheme()[0];
+  pre.textContent=scheme
+    ?buildImagePrompt(scheme,0)
+    :'当前约束下没有可搭配花材，请调整备注后再生成。';
+}
 function renderSum(){
-  const size=SIZES.find(s=>s.id===diy.size);
-  let html='',total;
+  const size=SIZES.find(s=>s.value===diy.size),v=briefView();
+  let html='',total,over=0;
+  const autoFlowers=!diy.flowers.size&&!v.include.length;
   if(diy.adopted){
-    total=diy.adopted.total;
-    html='<span class="tag">'+size.name+' · '+fmt(size.base)+'</span>'+
+    total=diy.adopted.total;over=diy.adopted.over||0;
+    html='<span class="tag">'+size.label+' · '+fmt(size.base)+'</span>'+
       diy.adopted.rows.map(r=>'<span class="tag">'+r.name+' ×'+r.n+' · '+fmt(r.sub)+'</span>').join('');
   }else{
-    const fl=[...diy.flowers].map(id=>FLOWERS.find(f=>f.id===id));
-    total=size.base+fl.reduce((s,f)=>s+f.price*stemsFor(f),0);
-    html='<span class="tag">'+size.name+' · '+fmt(size.base)+'</span>'+
-      (fl.length?fl.map(f=>'<span class="tag">'+f.name+' ×'+stemsFor(f)+' · '+fmt(f.price*stemsFor(f))+'</span>').join('')
-                 :' 还没选花材，去左边挑几种');
+    const scheme=buildScheme()[0],rows=scheme?.rows||[];
+    total=scheme?.total??size.base;over=scheme?.over||0;
+    html='<span class="tag">'+size.label+' · '+fmt(size.base)+'</span>'+
+      (autoFlowers?'<span class="tag">花材未选 · 按维度智能推荐</span>':'')+
+      (rows.length?rows.map(r=>'<span class="tag">'+r.name+' ×'+r.n+' · '+fmt(r.sub)+'</span>').join('')
+                 :' 当前约束下没有可搭配花材，请调整备注');
+    if(v.budget)html+='<span class="tag cap">预算上限 · '+fmt(v.budget)+'</span>';
+    if(v.exclude.length)html+=v.exclude.map(id=>'<span class="tag no">不要 '+fname(id)+'</span>').join('');
   }
   $('#sumList').innerHTML=html;
   $('#sumPrice').textContent=total.toLocaleString('zh-CN');
+  const tip=$('#sumTip');
+  if(over)tip.innerHTML='按当前选择已超预算 <b>¥'+over+'</b> · 生成时引擎会自动减配，或点上方「预算上限」标签忽略这条理解';
+  else if(v.budget)tip.innerHTML='预算 ¥'+v.budget+' 内 · 最终价格以花艺师确认为准，绝无隐藏费用';
+  else tip.textContent='最终价格以花艺师确认为准，绝无隐藏费用';
+  renderDesignPreview();
 }
 renderSum();
 /* ---------- 每日演示配额：本地真实计数，用尽即锁 ---------- */
@@ -1260,7 +1762,7 @@ function qLeft(){return Math.max(0,QMAX-readQ().used);}
 let busy=false;
 function renderQ(){
   const left=qLeft(),el=$('#quotaText'),btn=$('#genBtn'),reset=$('#quotaReset');
-  el.textContent=left>0?('未登录 · 今日剩余 '+left+' / '+QMAX+' 次'):('今日额度已用完 · 明日 0:00 重置');
+  el.textContent=left>0?('未登录 · 今日剩余 '+left+' / '+QMAX+' 次 AI 生图'):('今日额度已用完 · 明日 0:00 重置');
   el.classList.toggle('out',left<=0);
   if(left<=0){
     btn.disabled=true;
@@ -1268,22 +1770,22 @@ function renderQ(){
     if(!busy)btn.textContent='今日额度已用完';
     if(reset){reset.classList.add('hot');reset.textContent='重置演示额度 · 点此继续';}
   }else{
-    btn.disabled=false;btn.title='';
+    btn.disabled=busy;btn.title='';
     if(busy)btn.textContent='AI 正在出图…';
-    else btn.textContent='AI 生成 4 套搭配图';
+    else btn.textContent=diy.wizardStep===4?'AI 生成花束图':'下一步';
     if(reset){reset.classList.remove('hot');reset.textContent='重置演示额度';}
   }
 }
-renderQ();
+renderQ();renderBrief();
 $('#quotaReset').addEventListener('click',e=>{
   e.preventDefault();writeQ({date:todayStr(),used:0});renderQ();
   toast('演示额度已重置 · 可再生成 '+QMAX+' 次');
 });
 
 /* ================= AI 生图：真实调用本地代理 → 图像模型 ================= */
-const AI_API='http://127.0.0.1:8787';
+const AI_API=location.protocol==='http:'||location.protocol==='https:'?location.origin:'http://127.0.0.1:8787';
 const FLOWER_EN={rose:'pink roses',carna:'carnations',hydra:'hydrangeas',lily:'lilies',
-  daisy:'small white daisies',sun:'sunflowers',wrose:'white roses'};
+  daisy:'small white daisies',sun:'sunflowers',wrose:'white roses',euc:'eucalyptus foliage'};
 const VIBE_EN={
   '奶油感':'creamy warm ivory and soft blush palette, gentle diffused light',
   '森系':'woodland green and earthy natural palette with eucalyptus foliage',
@@ -1292,105 +1794,283 @@ const VIBE_EN={
   '元气明亮':'bright cheerful saturated palette, sunny lively mood',
   '冷感小众':'cool muted small-batch style, dusty blue and grey-green tones'
 };
-const SIZE_EN={s:'a small petite hand-tied bouquet',m:'a standard hand-tied bouquet',
-  l:'a lush abundant bouquet',xl:'a grand statement bouquet'};
+const HUE_EN={pink:'soft pink and blush tones',white:'clean ivory-white tones',yellow:'warm sunny yellow tones',
+  blue:'dusty blue tones',purple:'muted lilac-purple tones',champagne:'champagne cream tones',
+  green:'fresh foliage-green tones',red:'deep red tones',orange:'warm orange tones'};
+/* 规格决定画幅：大束竖构图才装得下丰盛的花材 */
+const SIZE_IMG={s:'1024x1024',m:'1024x1024',l:'1024x1280',xl:'1024x1280'};
+/* 单束每轮轮换一种确定的拍法，nonce 让同参数重跑的提示词真的不同——
+   上游按 prompt 做缓存，不带变体时重跑会拿回同一张图 */
+const SHOT_VARS=[
+  {ang:'top-down flat lay',bg:'on cream linen paper',light:'soft diffused north-window daylight'},
+  {ang:'three-quarter side view',bg:'against a warm micro-cement wall',light:'gentle studio softbox light'},
+  {ang:'eye-level close-up',bg:'on a weathered oak table',light:'backlit rim light glowing through the petals'},
+  {ang:'slightly low-angle portrait shot',bg:'against a matte frosted acrylic board',light:'overcast open-shade daylight'}
+];
 const escHtml=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-const enName=n=>{const f=FLOWERS.find(x=>x.name===n);return f?(FLOWER_EN[f.id]||n):n;};
+const enList=ids=>ids.map(id=>FLOWER_EN[id]).filter(Boolean);
 function leadEn(c){
-  const L=c.leads.map(enName).filter(Boolean);
-  if(c.tag==='单主花')return 'The '+(L[0]||'main flower')+' is the clear focal point, its quantity visibly dominant.';
-  if(c.tag==='双主花并重')return 'The '+(L.join(' and ')||'two main flowers')+' share equal visual weight as co-leads.';
-  if(c.tag==='当季跳色')return 'The seasonal accent flowers take the visual lead while the base flowers recede into the background.';
-  if(c.tag==='预算满配')return 'A lush abundant arrangement filling every space with many different flower types.';
+  const L=enList(c.leads);
+  if(L.length===1)return 'The focal bloom is '+L[0]+', with its quantity visibly dominant.';
+  if(L.length>=2)return 'The focal blooms are '+L.join(' and ')+', sharing equal visual weight as co-leads.';
   return '';
 }
-/* 把一套真实方案翻译成生图提示词 */
-function buildImagePrompt(c){
-  const vibe=diy.lastVibe||'自然系';
-  const fl=c.rows.map(r=>enName(r.name)+' ('+r.n+' stems)').join(', ');
-  const note=$('#prompt').value.trim();
-  let p='Professional florist product photograph of '+SIZE_EN[diy.size]+' containing '+fl+'. '+
-    (VIBE_EN[vibe]||'natural balanced palette')+'. '+leadEn(c)+
-    ' Wrapped in matte kraft paper with a silk ribbon. Soft natural daylight, clean minimal warm background, '+
-    'shallow depth of field, high detail, photorealistic flower texture, no text.';
-  if(note)p+=' Additional request from the customer: '+note;
+function newNonce(){
+  return (Math.random().toString(36).slice(2,6)+Date.now().toString(36).slice(-4)).toUpperCase();
+}
+function buildPrompt(state){
+  const type=designOption('types',state.type),style=designOption('styles',state.style),
+    palette=designOption('palettes',state.palette),scene=designOption('scenes',state.scene),
+    size=designOption('sizes',state.size);
+  const selected=state.flowers.size?[...state.flowers]:recommendedFlowerIds();
+  const flowers=(state.type==='single'?selected.slice(0,1):selected).map(fname);
+  const parts=['请生成一张写实花艺成品图，只生成一束。'];
+  parts.push('花束类型：'+(type?.label||'待选择')+'，'+(type?.prompt||'')) ;
+  parts.push('设计风格：'+(style?.label||'待选择')+'，'+(style?.prompt||'')) ;
+  parts.push('整体色调：'+(palette?.label||'待选择')+'，'+(palette?.prompt||'')) ;
+  parts.push('使用场景：'+(scene?.label||'待选择')+'，'+(scene?.prompt||'')) ;
+  parts.push('成品尺寸：'+(size?.label||'待选择')+'，'+(size?.prompt||'')) ;
+  parts.push('花材：'+(flowers.length?flowers.join('、'):'未指定，由花艺师按上述维度自动搭配'));
+  const note=$('#prompt').value.trim();if(note)parts.push('补充要求：'+note);
+  return parts.join('\n');
+}
+/* 中文维度描述与英文摄影约束共同组成最终提示词，花材支数来自真实方案 */
+function buildImagePrompt(c,i){
+  const v=briefView(),vibes=effVibes(),idx=i||0;
+  const total=c.rows.reduce((s,r)=>s+r.n,0)||1;
+  const fl=c.rows.map(r=>FLOWER_EN[r.id]+' ('+r.n+' '+(r.n===1?'stem':'stems')+', about '+Math.round(r.n/total*100)+'% of the bouquet)').join(', ');
+  const sv=SHOT_VARS[idx%SHOT_VARS.length];
+  const type=designOption('types',diy.type)||{},style=designOption('styles',diy.style)||{},
+    palette=designOption('palettes',diy.palette)||{},scene=designOption('scenes',diy.scene)||{},
+    size=designOption('sizes',diy.size)||{};
+  const styleEn=[style.promptEn,...vibes.map(x=>VIBE_EN[x]).filter(Boolean)].filter(Boolean).join('; ')||'natural balanced palette';
+  const wrap={
+    hand:'Wrapped in matte kraft paper with a silk ribbon.',
+    envelope:'Presented in a refined paper envelope sleeve.',
+    vase:'No wrapping paper; the clear glass vase is visible.',
+    wedding:'Wrapped in ivory bridal wrap with a long silk ribbon trail.',
+    box:'Presented inside a premium open gift box.',
+    basket:'Arranged inside a woven basket with a visible handle.',
+    wreath:'Mounted on a circular natural branch form.',
+    single:'Wrapped in a small protective paper sleeve with a silk ribbon.'
+  }[diy.type]||'Wrapped in matte kraft paper with a silk ribbon.';
+  let p=buildPrompt(diy)+'\nProfessional florist product photograph of '+(type.promptEn||'a floral bouquet')+', '+(size.promptEn||'balanced floral scale')+'. '+
+    'Containing exactly these flowers and foliage: '+fl+'. These are the only species present; do not add any other species. '+styleEn+'. ';
+  p+=(palette.promptEn||'a balanced natural colour palette')+'. '+(scene.promptEn||'')+' ';
+  const extraHues=(!diy.palette||!v.inferred)?v.hues:[];
+  if(extraHues.length)p+='Additional colour notes: '+extraHues.map(h=>HUE_EN[h]).join(', ')+'. ';
+  if(v.exclude.length)p+='Absolutely no '+enList(v.exclude).join(', ')+'. ';
+  p+=leadEn(c)+' '+wrap+' '+sv.ang+', '+sv.bg+', '+sv.light+
+    ', shallow depth of field, high detail, photorealistic flower texture, no text, no watermark. '+
+    'Shot variant '+diy.genNonce+'-'+(idx+1)+'.';
   return p;
+}
+promptReady=true;
+renderDesignPreview();
+/* 带超时的 fetch：代理挂起时不会让遮罩永远转下去 */
+function fetchTimeout(url,opts,ms){
+  const c=new AbortController();
+  const t=setTimeout(()=>c.abort(),ms);
+  const done=r=>{clearTimeout(t);return r;};
+  const fail=e=>{clearTimeout(t);
+    if(e&&e.name==='AbortError')throw new Error('请求超时（'+Math.round(ms/1000)+' 秒，本地代理没有响应）');
+    throw e;};
+  return fetch(url,Object.assign({signal:c.signal},opts||{})).then(done,fail);
 }
 async function aiHealth(){
   try{
-    const r=await fetch(AI_API+'/api/health',{cache:'no-store'});
-    if(!r.ok)return {ok:false,reason:'代理返回 HTTP '+r.status};
+    const r=await fetchTimeout(AI_API+'/api/health',{},3000);
+    if(!r.ok)return {ok:false,chatReady:false,provider:'',sessionOnly:false,reason:'代理返回 HTTP '+r.status};
     const j=await r.json();
-    return {ok:!!j.ready,provider:j.provider||'',reason:j.hint||''};
+    return {ok:!!j.ready,provider:j.provider||'',chatReady:!!j.chatReady,sessionOnly:!!j.sessionOnly,reason:j.hint||''};
   }catch(e){
-    return {ok:false,reason:'未检测到本地 AI 生图服务（'+AI_API+'）'};
+    return {ok:false,chatReady:false,provider:'',sessionOnly:false,reason:'未检测到本地 AI 生图服务（'+AI_API+'）'};
   }
 }
-async function aiGenerate(prompt){
-  const r=await fetch(AI_API+'/api/generate',{method:'POST',
+/* 单张失败自动重试一次（上游偶发 502 是真实存在的） */
+async function aiGenerate(prompt,i){
+  const size=SIZE_IMG[diy.size]||'1024x1024';
+  let last;
+  for(let k=0;k<2;k++){
+    try{
+      const r=await fetchTimeout(AI_API+'/api/generate',{method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({prompt:prompt,size:size})},95000);
+      const j=await r.json().catch(()=>({ok:false,error:'代理返回了非 JSON 响应'}));
+      if(!r.ok||!j.ok)throw new Error(j.error||('代理返回 HTTP '+r.status));
+      return j;
+    }catch(e){
+      last=e;
+      if(k===0)await new Promise(r=>setTimeout(r,800));
+    }
+  }
+  throw last;
+}
+async function aiBrief(text){
+  const r=await fetchTimeout(AI_API+'/api/chat',{method:'POST',
     headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({prompt:prompt,size:'1024x1024'})});
+    body:JSON.stringify({text:text,
+      catalog:FLOWERS.map(f=>({id:f.id,name:f.name,en:f.en,hues:f.hues})),
+      vibes:Object.keys(VIBE_EN),scenes:SCENES.map(s=>({id:s.id,t:s.t}))})},25000);
   const j=await r.json().catch(()=>({ok:false,error:'代理返回了非 JSON 响应'}));
   if(!r.ok||!j.ok)throw new Error(j.error||('代理返回 HTTP '+r.status));
   return j;
 }
+/* 大模型只补全规则没解析到的项；花材 id 必须落在本地花材库内，越界的如实丢弃并说明。
+   预算/支数/价格永远由本地引擎实算，模型不参与定价。 */
+function applyLLMBrief(text,o,model){
+  const ids=FLOWERS.map(f=>f.id),vs=Object.keys(VIBE_EN),ss=SCENES.map(s=>s.id);
+  const inCat=a=>(a||[]).filter(x=>ids.indexOf(x)>=0);
+  const out={text:text,model:model||o.model||'未知模型',
+    budget:(typeof o.budget==='number'&&o.budget>=20&&o.budget<=20000)?o.budget:null,
+    include:inCat(o.include),exclude:inCat(o.exclude),
+    hues:(o.hues||[]).filter(h=>!!HUE_CN[h]),
+    vibes:(o.vibes||[]).filter(x=>vs.indexOf(x)>=0),
+    scene:ss.indexOf(o.scene)>=0?o.scene:null,
+    rejected:Array.from(new Set((o.include||[]).concat(o.exclude||[]).filter(x=>ids.indexOf(x)<0)))};
+  diy.briefLLM=out;
+  return out;
+}
 /* ---------- 生成：先算方案，再让模型逐张出图 ---------- */
-function renderSvc(state,text){
+let svc={ok:false,chatReady:false,provider:'',sessionOnly:false};
+function renderSvc(state,html){
   const el=$('#svcLine');if(!el)return;
   el.className='svc-line '+state;
-  el.querySelector('span').textContent=text;
+  el.querySelector('span').innerHTML=html;
+}
+function renderSessionKey(h){
+  const box=$('#sessionKey');if(!box)return;
+  box.hidden=!h.sessionOnly;
+  if(!h.sessionOnly)return;
+  const msg=$('#sessionKeyMsg');
+  if(h.ok){msg.className='key-msg ok';msg.textContent='已连接 · 本次运行可用；关闭工具或点「清除密钥」后失效。';}
+  else{msg.className='key-msg';msg.textContent='填写自己的 Key 后测试连接；关闭工具即清空。';}
 }
 async function refreshSvc(){
-  const h=await aiHealth();
-  if(h.ok)renderSvc('on','AI 生图服务：已连接 · '+h.provider);
-  else if(/未检测到/.test(h.reason))renderSvc('off','AI 生图服务：未启动 · 启动后即可真实出图');
-  else renderSvc('off','AI 生图服务：凭据不可用 · 需更新 ai-key.json');
+  const h=await aiHealth();svc=h;
+  renderSessionKey(h);
+  if(h.ok)renderSvc('on','AI 生图服务：已连接 · '+escHtml(h.provider)+(h.chatReady?' · 备注可交大模型解析':''));
+  else if(h.sessionOnly)renderSvc('off','AI 生图服务：请在下方填写本次运行 API Key');
+  else if(/未检测到/.test(h.reason))renderSvc('off','AI 生图服务：未启动 · 双击 <code>启动工具.bat</code> 即可真实出图');
+  else renderSvc('off','AI 生图服务：待配置 · <a href="'+AI_API+'/setup" target="_blank" rel="noopener">一次性配置（免费 Key）→</a>');
+  renderBrief();
   return h;
 }
+$('#sessionTest').addEventListener('click',async()=>{
+  const input=$('#sessionKeyInput'),btn=$('#sessionTest'),msg=$('#sessionKeyMsg');
+  const key=input.value.trim();
+  if(key.length<8){msg.className='key-msg bad';msg.textContent='Key 看起来太短，请完整粘贴（通常以 sk- 开头）。';return;}
+  btn.disabled=true;msg.className='key-msg';msg.textContent='正在真实调用模型测试连接，请稍候…';
+  try{
+    const r=await fetchTimeout(AI_API+'/api/session',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({provider:'siliconflow',apiKey:key,model:'Kwai-Kolors/Kolors',chat:{enabled:true}})},30000);
+    const j=await r.json().catch(()=>({ok:false,error:'代理返回了非 JSON 响应'}));
+    if(!r.ok||!j.ok)throw new Error(j.error||('代理返回 HTTP '+r.status));
+    input.value='';await refreshSvc();
+    msg.className='key-msg ok';msg.textContent='连接成功 · '+escHtml(j.model)+' · '+(j.ms/1000).toFixed(1)+' 秒；Key 仅驻留本次运行内存。';
+    toast('连接测试成功 · 已启用真实 AI 生图');
+  }catch(e){msg.className='key-msg bad';msg.textContent='连接失败：'+escHtml(e&&e.message||String(e));}
+  finally{btn.disabled=false;}
+});
+$('#sessionClear').addEventListener('click',async()=>{
+  $('#sessionKeyInput').value='';
+  try{await fetchTimeout(AI_API+'/api/session',{method:'DELETE'},5000);}catch(e){}
+  await refreshSvc();
+  const msg=$('#sessionKeyMsg');msg.className='key-msg';msg.textContent='密钥已清除，本次运行不再使用。';
+  toast('本次运行密钥已清除');
+});
 refreshSvc();
+setInterval(()=>{if(!busy)refreshSvc();},30000);
 let candData=[];
 $('#genBtn').addEventListener('click',async()=>{
-  if(!diy.flowers.size){toast('先挑至少一种花材吧');return;}
+  if(busy)return;
+  if(diy.wizardStep<4){advanceWizard();return;}
+  syncBrief();
+  const missing=requiredKeys.find(k=>!diy[k]);
+  if(missing){
+    diy.wizardStep=WIZARD_STEPS.findIndex(s=>s.key===missing);renderWizard();
+    toast('生成前还需要完成：'+WIZARD_STEPS[diy.wizardStep].title);return;
+  }
+  const v=briefView();
+  if(!effIds().length){toast('当前备注把花材都排除了，请调整备注后再生成');return;}
   if(qLeft()<=0){toast('今日额度已用完 · 明日 0:00 重置');return;}
-  busy=true;
-  const btn=$('#genBtn');btn.disabled=true;btn.textContent='计算中…';
+  busy=true;diy.genNonce=newNonce();diy.shot=readQ().used%4;
+  renderQ();
   $('#paneNote').style.display='none';
   $('#candResults').classList.remove('show');
   $('#aiStatus').className='ai-status';
   $('#candLoading').classList.add('show');
   $('#diyOut').scrollIntoView({behavior:'smooth',block:'start'});
-  await new Promise(r=>setTimeout(r,420));
-  candData=buildSchemes();
-  const o=readQ();o.used+=1;writeQ(o);
-  const health=await aiHealth();
-  $('#candLoading').classList.remove('show');
-  $('#candResults').classList.add('show');
-  renderCands(health.ok);
-  renderQ();
-  if(!health.ok){
-    const down=/未检测到/.test(health.reason);
+  try{
+    candData=buildScheme();
+    const health=await aiHealth();svc=health;
+    $('#candLoading').classList.remove('show');
+    $('#candResults').classList.add('show');
+    renderCands(health.ok);
+    if(!health.ok){
+      const down=/未检测到/.test(health.reason);
+      $('#aiStatus').className='ai-status show warn';
+      $('#aiStatus').innerHTML='<b>AI 生图服务'+(down?'未启动':'不可用')+'</b> · '+escHtml(health.reason)+
+        '<br>本轮已回落到素材库实拍示意图（角标为「素材示意图」），不会把回落图当成生成图。'+
+        '<b>没有真的调用 AI，所以这一次不扣额度。</b>'+
+        (down?'<br>双击项目根目录的 <code>启动工具.bat</code>，等页面自动打开后，在下方填写自己的 API Key 并测试连接。'
+            :(health.sessionOnly?'<br>在页面上方「本次运行 API Key」中填写自己的 Key 并点「测试连接」。测试会真实调用一次模型，可能消耗少量额度。'
+            :'<br>请检查本地 AI 代理的凭据配置后重试。'))+
+        '<br>方案本身（花材、支数、预算裁剪、合计）是本地引擎实算的，不受服务影响。';
+      toast('AI 生图服务'+(down?'未启动':'不可用')+' · 已回落素材示意图，未扣额度');
+      return;
+    }
+    const o=readQ();o.used+=1;writeQ(o);renderQ();
+    if(health.chatReady&&v.text)await tryLLMBrief(v.text);
+    await runAIGeneration(health);
+    await refreshSvc();
+  }catch(e){
     $('#aiStatus').className='ai-status show warn';
-    $('#aiStatus').innerHTML='<b>AI 生图服务'+(down?'未启动':'不可用')+'</b> · '+escHtml(health.reason)+
-      '<br>本轮已回落到素材库实拍示意图（角标为「素材示意图」），不会把回落图当成生成图。'+
-      (down?'双击项目根目录的 <code>启动AI生图.bat</code> 启动代理后再点一次，就能看到真实生图。'
-          :'请更新代理目录下的 <code>ai-key.json</code> 凭据后重试。');
-    toast('AI 生图服务'+(down?'未启动':'不可用')+' · 已回落到素材示意图');
+    $('#aiStatus').innerHTML='<b>这一轮没跑完</b> · '+escHtml(e&&e.message||String(e))+
+      '<br>方案与价格已算好（见上方方案卡），出图环节中断了，可以再点一次生成。';
+    toast('出图中断：'+(e&&e.message||'未知错误'));
+  }finally{
     busy=false;renderQ();
-    return;
   }
-  await runAIGeneration(health);
-  refreshSvc();
-  busy=false;renderQ();
 });
+/* 大模型只补全规则没解析到的项；失败就退回本地规则并如实说明，不假装是模型结果 */
+async function tryLLMBrief(text){
+  const st=$('#aiStatus');
+  try{
+    const j=await aiBrief(text);
+    const o=applyLLMBrief(text,j.brief||{},j.model);
+    candData=buildScheme();
+    renderCands(true);
+    const got=[o.budget?'预算':'',o.include.length?'指定':'',o.exclude.length?'排除':'',o.hues.length?'色系':'',
+      o.vibes.length?'感觉':'',o.scene?'场合':''].filter(Boolean);
+    st.className='ai-status show';
+    st.innerHTML='<b>大模型 '+escHtml(o.model)+' 补充了：'+(got.join(' / ')||'没有新增约束')+'</b>'+
+      (o.rejected.length?'<br>模型建议了库内没有的花材 <code>'+escHtml(o.rejected.join('、'))+'</code>，已忽略（本周花市只有 '+FLOWERS.length+' 种）。':'')+
+      '<br>预算、支数与价格仍由本地引擎实算，模型不参与定价。方案已按补充后的约束重算。';
+    renderBrief();
+    toast('大模型补充理解完成 · 方案已重算');
+  }catch(e){
+    diy.briefLLM=null;
+    st.className='ai-status show warn';
+    st.innerHTML='<b>大模型解析备注失败，已退回本地规则解析</b> · '+escHtml(e&&e.message||String(e))+
+      '<br>下面的方案用的是本地规则对备注的理解，不含任何模型推断。';
+    renderBrief();
+  }
+}
 async function runAIGeneration(health){
   const st=$('#aiStatus');
   st.className='ai-status show';
   renderSvc('busy','AI 生图服务：正在出图…');
-  let done=0,okN=0,fbN=0;
-  const tick=()=>{done++;st.innerHTML='AI 正在出图（'+escHtml(health.provider||'模型')+'）… 已完成 '+done+' / '+candData.length+' 张';};
+  let done=0,okN=0,fbN=0,errs=[];
+  const tick=()=>{done++;
+    st.innerHTML='AI 出图收尾（'+escHtml(health.provider||'模型')+'）… 已完成 '+done+' / '+candData.length+
+      ' 张 · 提示词变体 <code>'+escHtml(diy.genNonce)+'</code>';};
+  st.innerHTML='AI 正在出图（'+escHtml(health.provider||'模型')+'）… 请稍候 · 提示词变体 <code>'+
+    escHtml(diy.genNonce)+'</code>';
   const t0=Date.now();
-  await Promise.all(candData.map((c,i)=>
-    aiGenerate(buildImagePrompt(c)).then(j=>{
+  await Promise.all(candData.map((c,i)=>{
+    c.prompt=buildImagePrompt(c,diy.shot||0);
+    return aiGenerate(c.prompt,i).then(j=>{
       const pic=$('#candGrid').querySelector('[data-pic="'+i+'"]');
       const img=pic.querySelector('img');
       const fb=img.getAttribute('src');
@@ -1406,39 +2086,76 @@ async function runAIGeneration(health){
       const pic=$('#candGrid').querySelector('[data-pic="'+i+'"]');
       pic.querySelector('.pic-gen').classList.remove('show');
       pic.querySelector('.pic-tag').textContent='素材示意图';
-      fbN++;tick();
+      fbN++;errs.push('第 '+(i+1)+' 张：'+(err&&err.message||String(err)));
+      tick();
       console.warn('[AI 生图失败]',err&&err.message);
-    })
-  ));
+    });
+  }));
   const secs=((Date.now()-t0)/1000).toFixed(1);
+  const prompts='<details class="pdetail"><summary>看本轮 '+candData.length+' 条生图提示词</summary>'+
+    candData.map((c,i)=>'<div class="pd"><b>'+escHtml(c.tag)+'</b><code>'+escHtml(c.prompt||'')+'</code></div>').join('')+'</details>';
   if(fbN===0){
-    st.innerHTML='<b>AI 生成完成 '+okN+' 张</b> · 模型 '+escHtml(candData[0].aiModel||'—')+' · 用时 '+secs+' 秒。'+
-      '图片已缓存到本地 <code>assets/generated/</code>，角标带「AI 生成」标识（按《人工智能生成合成内容标识办法》要求的强制标识）。';
+    st.innerHTML='<b>AI 生成完成 '+okN+' 张</b> · 模型 '+escHtml(candData[0].aiModel||'—')+' · 用时 '+secs+' 秒 · 变体 <code>'+
+      escHtml(diy.genNonce)+'</code>。再点一次会换变体与拍法。'+prompts+
+      '<div class="status-note">图片已缓存到本地 <code>assets/generated/</code> · 角标保留「AI生成」标识。</div>';
     toast('AI 生成了 '+okN+' 张新图 · '+secs+' 秒');
   }else{
     st.className='ai-status show warn';
     st.innerHTML='<b>AI 生成 '+okN+' 张 / 回落 '+fbN+' 张</b> · 用时 '+secs+' 秒。'+
-      '失败的那几张已回落到素材库实拍示意图（角标为「素材示意图」），具体原因可在浏览器控制台查看。';
+      '失败的那几张已回落到素材库实拍示意图（角标为「素材示意图」）：<br>'+errs.map(e=>escHtml(e)).join('<br>')+prompts;
     toast('AI 生成 '+okN+' 张 · '+fbN+' 张回落');
   }
 }
+function triggerDownload(url,name,newTab){
+  const a=document.createElement('a');
+  a.href=url;a.download=name;
+  if(newTab){a.target='_blank';a.rel='noopener';}
+  document.body.appendChild(a);a.click();a.remove();
+}
+async function saveResultImage(c,btn){
+  if(btn.disabled)return;
+  const nonce=(diy.genNonce||'bouquet').replace(/[^A-Za-z0-9_-]/g,'');
+  btn.disabled=true;
+  try{
+    const r=await fetch(c.img,{cache:'no-store'});
+    if(!r.ok)throw new Error('图片读取失败（HTTP '+r.status+'）');
+    const blob=await r.blob();
+    if(!blob.size)throw new Error('图片内容为空');
+    const ext=blob.type==='image/jpeg'?'jpg':blob.type==='image/webp'?'webp':'png';
+    const url=URL.createObjectURL(blob);
+    triggerDownload(url,'拾花造境-'+nonce+'.'+ext,false);
+    setTimeout(()=>URL.revokeObjectURL(url),1500);
+    toast('图片已开始下载');
+  }catch(e){
+    const ext=/\.jpe?g(?:[?#]|$)/i.test(c.img)?'jpg':/\.webp(?:[?#]|$)/i.test(c.img)?'webp':'png';
+    triggerDownload(c.img,'拾花造境-'+nonce+'.'+ext,true);
+    toast('图片已打开，请手动保存');
+  }finally{
+    btn.disabled=false;
+  }
+}
 function renderCands(aiOn){
-  const size=SIZES.find(s=>s.id===diy.size);
-  const note=$('#prompt').value.trim().replace(/</g,'&lt;');
+  const size=SIZES.find(s=>s.value===diy.size),v=briefView();
+  const note=escHtml($('#prompt').value.trim());
   $('#candGrid').innerHTML=candData.map((c,i)=>
     '<div class="cand"><div class="pic" data-pic="'+i+'"><img src="'+c.img+'" alt="'+c.mainName+'系花束实拍示意图">'+
     '<span class="pic-tag">素材示意图</span>'+
     '<div class="pic-gen'+(aiOn?' show':'')+'"><i class="gen-ring"></i><span>AI 正在生成…</span></div></div>'+
-    '<div class="body"><span class="scheme-tag">'+c.tag+'</span>'+
+    '<div class="body"><span class="scheme-tag">'+c.tag+(c.cap?' · 预算内':'')+'</span>'+
     '<div class="r1"><span class="st">'+c.name+'</span><span class="pr">'+fmt(c.total)+'</span></div>'+
-    '<div class="fl">'+size.name+' · '+c.rows.length+' 种花材 · '+c.desc+'</div>'+
-    '<div class="bom"><table>'+
+    (c.over?'<div class="over">按预算减配后仍超 ¥'+c.over+'</div>':'')+
+    '<div class="fl">'+size.label+' · '+c.rows.length+' 种花材 · '+c.desc+'</div>'+
+    '<div class="bom open"><table>'+
     c.rows.map(r=>'<tr><td>'+r.name+' ×'+r.n+'</td><td>'+fmt(r.price)+'/支 × '+r.n+' = '+fmt(r.sub)+'</td></tr>').join('')+
     '<tr><td>包装配送</td><td>'+fmt(c.pack)+'（基础价已含）</td></tr>'+
     '<tr class="tot"><td>合计</td><td>'+fmt(c.total)+'</td></tr>'+
+    (c.log&&c.log.length?'<tr><td>预算调整</td><td>'+c.log.map(l=>fname(l.id)+(l.type==='减'?' −'+l.n+' 支':' 整枝撤掉')).join('、')+'</td></tr>':'')+
+    (v.exclude.length?'<tr><td>按备注排除</td><td>'+v.exclude.map(fname).join('、')+'</td></tr>':'')+
+    (v.hues.length?'<tr><td>备注色系</td><td>'+v.hues.map(h=>HUE_CN[h]).join(' / ')+'</td></tr>':'')+
     (note?'<tr><td>你的备注</td><td>'+note+'</td></tr>':'')+
     '</table></div>'+
-    '<div class="acts"><button class="btn btn-line" data-bom="'+i+'">看花材清单</button>'+
+    '<div class="acts"><button class="btn btn-line" data-bom="'+i+'">收起清单</button>'+
+    '<button class="btn btn-line" data-save="'+i+'">保存图片</button>'+
     '<button class="btn btn-clay" data-pick="'+i+'">就选它</button></div></div></div>').join('');
 }
 $('#candGrid').addEventListener('click',e=>{
@@ -1449,14 +2166,19 @@ $('#candGrid').addEventListener('click',e=>{
     b1.textContent=bom.classList.contains('open')?'收起清单':'看花材清单';
     return;
   }
+  const bSave=e.target.closest('[data-save]');
+  if(bSave){
+    saveResultImage(candData[+bSave.dataset.save],bSave);
+    return;
+  }
   const b2=e.target.closest('[data-pick]');
   if(b2){
     const c=candData[+b2.dataset.pick];
     diy.adopted=c;
     renderSum();
-    const size=SIZES.find(s=>s.id===diy.size);
+    const size=SIZES.find(s=>s.value===diy.size);
     addToCart({pid:'diy-'+Date.now(),name:'自定义搭配 · '+c.name,price:c.total,img:c.img,
-      note:size.name+' · '+c.tag+' · '+c.rows.map(r=>r.name+'×'+r.n).join('、')});
+      note:size.label+' · '+c.tag+' · '+c.rows.map(r=>r.name+'×'+r.n).join('、')});
   }
 });
 
@@ -1487,6 +2209,20 @@ $('#sceneRow').addEventListener('click',e=>{
   const el=e.target.closest('.scene');if(!el)return;
   sceneIdx=+el.dataset.i;
   renderSceneRow();renderSp();
+});
+/* 「按这个思路自己搭」：把当前场景的参考配方真的载入工坊 */
+$('#spDiy').addEventListener('click',()=>{
+  const s=SCENES[sceneIdx],r=s&&s.recipe;
+  if(!r)return;
+  diy.flowers=new Set(r.flowers);
+  diy.size=r.size;
+  diy.type='hand';diy.style=NOTE_STYLE[r.vibes?.[0]]||'korean';
+  diy.palette=r.flowers.includes('rose')?'pink-white':'white-green';
+  diy.scene=NOTE_SCENE[s.id]||'daily';diy.vibes=new Set(r.vibes||[]);
+  diy.wizardStep=4;diy.wizardFurthest=4;diy.adopted=null;diy.briefLLM=null;
+  $('#prompt').value='';syncBrief();
+  renderWizard();renderBrief();renderSum();
+  toast('已按「'+s.t+'」参考配方载入 '+r.flowers.length+' 种花材，改完再生成');
 });
 $('#spGrid').addEventListener('click',e=>{
   const card=e.target.closest('.sp-card');if(!card)return;
@@ -1526,7 +2262,7 @@ $('#pgrid').addEventListener('click',e=>{
 /* ================= 花材图鉴 ================= */
 $('#flwGrid').innerHTML=FLOWERS.map(f=>
   '<div class="flw" data-id="'+f.id+'">'+
-  '<div class="pic"><img src="'+f.img+'" alt="'+f.name+'"><span class="addtip">＋ 加入搭配</span></div>'+
+  '<div class="pic">'+(f.img?'<img src="'+f.img+'" alt="'+f.name+'">':'<span class="leaf-mark" style="margin:auto" aria-hidden="true">❧</span>')+'<span class="addtip">＋ 加入搭配</span></div>'+
   '<div class="nm">'+f.name+'</div><div class="en">'+f.en+'</div>'+
   '<div class="mean"><span>'+f.mean+'</span><b>'+fmt(f.price)+'/支 · 标准 '+f.stems+' 支</b></div></div>').join('');
 $('#flwGrid').addEventListener('click',e=>{
