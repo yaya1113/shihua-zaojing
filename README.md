@@ -72,7 +72,7 @@ Key 只保存在当前 Node 进程内存中，不写入文件、浏览器存储�
 - Node.js 内置模块实现的本地代理：`http`、`https`、`fs`、`crypto`
 - SiliconFlow 图像模型 `Kwai-Kolors/Kolors`
 - SiliconFlow 文本模型 `Qwen/Qwen2.5-7B-Instruct`（备注理解）
-- GitHub Actions + GitHub Pages 自动部署
+- GitHub Pages 静态部署（`main` 分支根目录）
 
 ## 核心实现
 
@@ -100,7 +100,6 @@ Key 只保存在当前 Node 进程内存中，不写入文件、浏览器存储�
 ├── ai-proxy.js                 # 本地 AI 代理（仅使用 Node 内置模块）
 ├── 启动AI生图.bat              # Windows 一键启动入口
 ├── assets/                     # 页面实际引用的图片
-├── .github/workflows/pages.yml # GitHub Pages 自动部署
 ├── README.md
 └── .gitignore
 ```
