@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拾花造境 · PRD</title><style>
+:root{
+  --bg:#fbf9f7; --panel:#ffffff; --ink:#2c2622; --muted:#7a6f66;
+  --line:#ece5df; --accent:#b8635a; --accent-soft:#f6e9e6; --green:#5c8a6b;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:15px;line-height:1.85;}
+.wrap{max-width:920px;margin:0 auto;padding:48px 28px 96px;}
+h1{font-size:30px;line-height:1.4;margin:0 0 8px;letter-spacing:.5px}
+h2{font-size:21px;margin:52px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--line);}
+h3{font-size:17px;margin:32px 0 12px;color:var(--accent)}
+p{margin:12px 0}
+hr{border:0;border-top:1px dashed var(--line);margin:36px 0}
+table{border-collapse:collapse;width:100%;margin:18px 0;font-size:14px;background:var(--panel);
+  border-radius:8px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+th{background:var(--accent-soft);color:#7a3b34;text-align:left;padding:10px 12px;font-weight:600;
+  border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}
+code{background:#f2ece7;padding:2px 6px;border-radius:4px;font-size:13px;
+  font-family:"SFMono-Regular",Consolas,Menlo,monospace}
+pre{background:#f7f2ee;border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow-x:auto}
+pre code{background:none;padding:0}
+ul,ol{padding-left:22px;margin:12px 0}
+li{margin:6px 0}
+blockquote{border-left:3px solid var(--accent);background:var(--accent-soft);
+  margin:16px 0;padding:10px 16px;border-radius:0 6px 6px 0;color:#6b3f39}
+blockquote p{margin:8px 0}
+blockquote table{margin:10px 0;background:#fff}
+blockquote th{background:var(--accent-soft)}
+blockquote strong{color:#7a3b34}
+strong{color:#1f1a16}
+.meta{color:var(--muted);font-size:13px;margin-bottom:28px}
+.toc{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin:28px 0 8px}
+.toc a{color:var(--accent);text-decoration:none;font-size:14px;display:inline-block;margin:4px 18px 4px 0}
+.toc a:hover{text-decoration:underline}
+.foot{margin-top:56px;color:var(--muted);font-size:13px;text-align:center}
+</style></head>
+<body><div class="wrap"><h1>拾花造境 · 产品需求文档（PRD）</h1><div class="meta">产品需求文档 · V1.0 · 2026-09-07 · 待评审</div>
+<table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody>
+<tr><td>产品名称</td><td>拾花造境 —— AI 花束定制花店</td></tr>
+<tr><td>产品形态</td><td>移动优先的响应式 Web（后续可复用能力至小程序 / App）</td></tr>
+<tr><td>文档版本</td><td>V1.0</td></tr>
+<tr><td>撰写日期</td><td>2026-09-07</td></tr>
+<tr><td>文档状态</td><td>待评审</td></tr>
+<tr><td>目标读者</td><td>产品、设计、研发、运营、花艺履约团队</td></tr>
+</tbody></table>
+<hr>
+<h2>1. 项目背景与问题定义</h2>
+<h3>1.1 市场背景</h3>
+<p>鲜花消费正从"节日礼赠"向"日常悦己 + 空间布置"双向迁移，同城即时零售的履约基础设施已经成熟，"线上下单、2 小时送达"成为用户的基础预期。与此同时，生成式 AI 的图像能力让"先看见、再下单"成为可能，为长期依赖经验与想象力的花艺定制行业提供了重构机会。</p>
+<h3>1.2 用户痛点</h3>
+<table><thead><tr><th>痛点</th><th>具体表现</th><th>后果</th></tr></thead><tbody>
+<tr><td>口头定制货不对版</td><td>用户只能用模糊语言描述（"清新一点""别太红""有质感"），花艺师理解存在偏差</td><td>成品与预期落差大；鲜花不可二次销售，退换成本极高</td></tr>
+<tr><td>到店采购费时</td><td>专程到店 + 现场挑选 + 等待制作，单程耗时 1–2 小时</td><td>临时性、即时性需求无法被满足</td></tr>
+<tr><td>缺乏搭配经验</td><td>想要独特花束，但不懂配色、花材、比例与预算控制</td><td>放弃定制，退回选择雷同的成品款</td></tr>
+<tr><td>成品款同质化</td><td>节日爆款高度雷同，难以承载个性化情感表达</td><td>礼赠的"用心感"被稀释</td></tr>
+<tr><td>履约过程不透明</td><td>不知道花什么时候做好、什么时候到、到手状态如何</td><td>收花体验不可控，投诉率上升</td></tr>
+</tbody></table>
+<h3>1.3 产品机会</h3>
+<p>把"想象 → 语言 → 花艺师理解 → 实物"这条高损耗链路，压缩为"想象 → AI 效果图 → 材料清单 → 实物"，用<strong>可视化前置</strong>解决货不对版，用<strong>在线定制</strong>解决到店费时，用<strong>结构化引导</strong>解决搭配无经验。</p>
+<hr>
+<h2>2. 目标用户与使用场景</h2>
+<h3>2.1 用户分层</h3>
+<table><thead><tr><th>画像</th><th>特征</th><th>核心诉求</th><th>对应能力</th></tr></thead><tbody>
+<tr><td>A. 效率型购花人</td><td>时间紧、决策快，多为临时起意或应急送礼</td><td>快、稳、别出错</td><td>成品花束商城 + 2 小时达</td></tr>
+<tr><td>B. 表达型定制者（核心）</td><td>重视情感表达与独特性，愿意为"专属设计"支付溢价</td><td>看见效果、参与设计、独一无二</td><td>AI 定制工坊</td></tr>
+<tr><td>C. 家居布置常客（P2）</td><td>周期性购买，注重色系与空间搭配</td><td>省心、稳定、持续供给</td><td>周花/月花订阅</td></tr>
+</tbody></table>
+<h3>2.2 使用场景</h3>
+<ol>
+<li><strong>礼赠场景</strong>：生日、纪念日、表白、道歉、探病、乔迁、毕业。</li>
+<li><strong>家居布置</strong>：客厅花、餐桌花、玄关花，需要匹配空间色系与花瓶。</li>
+<li><strong>节日高峰</strong>：情人节、母亲节、520、七夕、教师节、春节年宵花。</li>
+<li><strong>商务场景（P2）</strong>：前台花、会议花、开业花篮的批量定制与周期配送。</li>
+</ol>
+<hr>
+<h2>3. 产品定位与价值主张</h2>
+<p><strong>定位</strong>：同城 AI 花束定制与即时配送平台。</p>
+<p><strong>价值主张</strong>：<strong>看得见的定制</strong> —— 下单前就能看见花束的样子，花艺师按图施工，用户按图验收。</p>
+<p><strong>核心差异化闭环</strong>：</p>
+<pre><code>AI 效果图  ←→  结构化材料清单（BOM）  ←→  花艺师按单制作  ←→  成品实拍回传  ←→  按图验收</code></pre>
+<p>与传统花店的本质区别：AI 输出的不是一张"仅供观赏的灵感图"，而是一份<strong>可直接施工、可核对、可计价</strong>的生产单据。</p>
+<hr>
+<h2>4. 功能需求总览</h2>
+<table><thead><tr><th>模块</th><th>优先级</th><th>说明</th></tr></thead><tbody>
+<tr><td>M1 成品花束商城</td><td>P0</td><td>商品浏览、加购、快速下单</td></tr>
+<tr><td>M2 AI 花束定制工坊</td><td>P0（核心）</td><td>描述想法 → 生成效果图 → 微调 → 下单</td></tr>
+<tr><td>M3 同城履约与配送</td><td>P0</td><td>LBS 范围校验、时段选择、配送追踪</td></tr>
+<tr><td>M4 订单与售后</td><td>P0</td><td>订单状态机、改单取消、售后赔付</td></tr>
+<tr><td>M5 内容与社区</td><td>P1</td><td>花语指南、作品广场、分享投票</td></tr>
+<tr><td>M6 商家后台</td><td>P0</td><td>商品/花材/订单/派单/AI 配置/数据看板</td></tr>
+</tbody></table>
+<hr>
+<h2>5. M1 成品花束商城（P0）</h2>
+<h3>5.1 首页</h3>
+<ul>
+<li><strong>场景化入口</strong>：送恋人 / 送长辈 / 生日 / 乔迁 / 探病 / 道歉 / 家居自购，图标 + 文案直达筛选结果。</li>
+<li><strong>AI 定制入口</strong>（强曝光）：首页首屏悬浮按钮 + 中部大卡片，文案"描述你心中的花，AI 帮你先做出来"。</li>
+<li><strong>节日专题</strong>：按运营日历自动切换主题皮肤与推荐位。</li>
+<li><strong>热销榜 / 新品 / 用户实拍</strong>：社会认同模块。</li>
+<li><strong>配送地址条</strong>：顶部常驻，一键切换，实时显示当前地址是否可送及最快送达时间。</li>
+</ul>
+<h3>5.2 商品列表与筛选</h3>
+<ul>
+<li>筛选维度：场景、主花材（玫瑰 / 郁金香 / 向日葵 / 洋桔梗…）、色系、价格区间、配送时效、是否可当日达。</li>
+<li>排序：推荐 / 销量 / 价格 / 上新。</li>
+<li>列表卡片展示：主图、名称、价格、尺寸标签、最快送达时间、销量。</li>
+</ul>
+<h3>5.3 商品详情</h3>
+<p>必含信息：多图/短视频、花材明细与支数、尺寸（高 × 宽）、包装材质、花语、适用场景、保养说明、可送日期与当日截单时间、用户评价与实拍。</p>
+<p>加购项：贺卡（可在线编辑文案 + 字体选择）、花瓶、玩偶、气球、巧克力、保鲜剂。</p>
+<h3>5.4 购物车与结算</h3>
+<ul>
+<li>规格选择：尺寸 S/M/L（对应支数与价格）。</li>
+<li>结算页要素：收货人信息（支持"送给TA"直接填写对方联系方式）、配送时段、贺卡留言、优惠券、支付方式、发票、备注。</li>
+<li>库存与价格：按日/按时段库存管控；节日高峰动态定价需在页面明示"节日价格"。</li>
+</ul>
+<hr>
+<h2>6. M2 AI 花束定制工坊（P0 · 核心）</h2>
+<h3>6.1 主流程</h3>
+<pre><code>选择起点 → 描述想法 → AI 生成单张成品图 → 确认方案 → 参数微调
+      → 生成材料清单与报价 → 加入购物车/直接下单 → 支付
+      → 花艺师接单 → 按单制作 → 成品实拍 → 配送 → 按图验收</code></pre>
+<h3>6.2 输入引导（降低表达门槛）</h3>
+<p>结构化标签（可视化点选，无需专业知识）：</p>
+<ul>
+<li><strong>用途/场景</strong>：表白、生日、道歉、探病、乔迁、家居</li>
+<li><strong>风格</strong>：清新自然、复古油画、极简单色、森系野生、奢华饱满、日式侘寂</li>
+<li><strong>色系</strong>：主色 + 辅色（取色板，限在库可实现色）</li>
+<li><strong>预算区间</strong>：¥99–199 / ¥199–399 / ¥399–699 / 不限</li>
+<li><strong>忌讳</strong>：花粉过敏、浓郁香味、特定花材、宗教/文化禁忌</li>
+<li><strong>自由描述</strong>：≤200 字文本框，提供示例引导，如"她喜欢栀子花的味道，想要一束像夏天傍晚天空的颜色"</li>
+<li><strong>参考图上传（P1）</strong>：用户上传家居照片/色卡/喜欢的图，AI 提取风格与配色</li>
+</ul>
+<h3>6.3 生成环节</h3>
+<blockquote>
+<p>本节描述<strong>正式产品的目标能力</strong>。V0.1 高保真原型（<code>拾花造境-落地页.html</code>）的实际实现口径见本节末尾的对照表，两者不可混用。</p>
+</blockquote>
+<ul>
+<li>单次只输出 <strong>1 张</strong>定制花束成品图，聚焦展示，不做多方案横滑。</li>
+<li>生成耗时目标 ≤20s，过程展示"AI 正在出图…"状态与骨架屏，避免白屏流失；未完成前不提前显示"已完成"。</li>
+<li>结果卡展示：方案名称、主花材、合计价、可展开花材清单与 BOM。</li>
+<li>操作：单张放大、保存图片、重新生成（更换提示词变体与拍法）、"再相近一点"（基于选中图做相似度衍生）。</li>
+<li>生成配额：未登录用户每日 3 次，登录用户每日 10 次，超出引导下单或分享得次数（防刷与成本控制）。</li>
+</ul>
+<blockquote>
+<p><strong>原型实现说明（V0.1 落地页现状）</strong></p>
+<p>本文档描述的是<strong>正式产品的目标能力</strong>。当前已交付的高保真落地页（<code>拾花造境-落地页.html</code>）是<strong>可运行的原型演示</strong>：搭花工坊先由前端规则引擎算出<strong>一束定制花束</strong>的搭配单与报价，<strong>再通过本地代理 <code>ai-proxy.js</code>（<code>127.0.0.1:8787</code>）把这份真实搭配单翻译成提示词，调用文生图模型生成一张成品图</strong>，不再用素材库照片冒充生成结果。</p>
+<table><thead><tr><th>项</th><th>正式产品（目标）</th><th>V0.1 落地页原型（现状）</th></tr></thead><tbody>
+<tr><td>效果图来源</td><td>AI 生图模型，按用户描述实时生成 1 张成品图</td><td><strong>已接入真实模型</strong>。经本地代理调用文生图模型（当前配置 <code>siliconflow / Kwai-Kolors/Kolors</code>），每轮只生成 1 张；结果落盘缓存到 <code>assets/generated/</code>，页面直接引用本地路径，签名链接过期也不失效</td></tr>
+<tr><td>输入方式</td><td>用途 / 风格 / 色系 / 预算区间 + 自由描述</td><td>三步点选：STEP1 规格（4 档）→ STEP2 花材多选（7 种）→ STEP3 感觉多选（6 种）+ 选填备注</td></tr>
+<tr><td>方案生成逻辑</td><td>大模型理解自由描述，输出一束花材组合</td><td><strong>前端规则引擎</strong>生成一束方案：单花材时主花支数加倍；多花材时主花同台、配花依次递减；备注中的预算、排除、色系与规格建议会真实参与计算；同输入方案数据完全可复现</td></tr>
+<tr><td>提示词构造</td><td>大模型直接理解自然语言</td><td>规则引擎把<strong>这一束的真实花材与支数</strong>翻译成结构化英文提示词（花材名 + 支数 + 感觉色板 + 规格体量 + 主次关系），用户备注原文附在末尾；每轮加入 nonce 并轮换拍法，避免相同提示词命中缓存而返回同一张图</td></tr>
+<tr><td>BOM 产出</td><td>模型输出结构化数据后由规则引擎校验</td><td>规则引擎直接算出：每种花材的<strong>支数 × 单价 = 小计</strong>、包装配送基础价、<strong>合计</strong>，全部为实数</td></tr>
+<tr><td>定价口径</td><td>服务端按实时花价 + 毛利率计算</td><td>按页面价目表固定单价实算：<strong>合计 = 规格基础价（含包装配送）+ Σ 支数 × 单价</strong></td></tr>
+<tr><td>配图与主体对应</td><td>生成图与描述严格一致</td><td>出图由该方案自己的搭配单驱动，<strong>图与清单同源</strong>；图上带"AI 生成"角标，与"素材示意图"明确区分</td></tr>
+<tr><td>生成耗时</td><td>≤20s（P90 ≤25s）</td><td>Kolors 实测单张 <strong>5.8–7.1 秒</strong>（上游通畅时）；加载阶段只显示"正在出图 / 请稍候"，收到结果后才显示"已完成 1 / 1 张"，不做虚假进度</td></tr>
+<tr><td>生成配额</td><td>未登录每日 3 次 / 登录每日 10 次</td><td>未登录每日 3 次（每次 1 张 = 3 张图），<code>localStorage</code> 按日期<strong>真实计数</strong>，用尽后按钮锁定并提示"今日额度已用完 · 明日 0:00 重置"；登录态未接入</td></tr>
+<tr><td>凭据与成本控制</td><td>服务端持有模型密钥，按量计费</td><td>密钥<strong>只存在于本地代理的 <code>ai-key.json</code></strong>，不进前端源码；首次通过 <code>/setup</code> 向导配置一次长期 Key，之后日常双击启动即可；凭据不可用时页面回落素材示意图并提示打开向导，不静默失败</td></tr>
+<tr><td>服务不可用降级</td><td>队列重试 + 提示</td><td>代理未启动／凭据不可用／上游失败 → 该张回落素材库示意图并保留"素材示意图"角标，页面底部汇总"AI 生成 N 张 / 回落 M 张"并说明原因；服务不可用时不扣生成额度</td></tr>
+<tr><td>内容安全审核</td><td>机审 + 人工复审，不合规不展示</td><td>页面统一保留绿色「AI 生成」角标，回落素材使用「素材示意图」角标，两类来源不混用；上游内容合规由所选模型服务负责</td></tr>
+</tbody></table>
+<p><strong>对外表述原则</strong>：页面在工坊区、hero 区与页脚明示"已接入真实图像模型出图、每轮一束一图、配图带 AI 生成角标、生图经本地代理调用"；同时明示<strong>代理未启动时回落到素材库示意图</strong>，不把回落图说成生成图。生成图与素材示意图使用不同角标（绿底"AI 生成" / 米底"素材示意图"），不混用。</p>
+<p><strong>接入方式与遗留问题</strong>：</p>
+<p>- 当前正式演示配置为 <code>siliconflow / Kwai-Kolors/Kolors</code>，用户在代理内置 <code>/setup</code> 向导中注册并粘贴一次免费 Key 后即可长期使用；日常只保留"双击启动 AI 生图"一个动作。</p>
+<p>- 代理同时支持 <code>dashscope</code>（阿里云百炼 API Key）；<code>miora</code> 为短期凭据演示通道，约 15 分钟过期，不作为日常正式方案。</p>
+<p>- 本地代理仅监听 <code>127.0.0.1</code>，不对外暴露；生产部署时<strong>严禁</strong>把模型密钥放进前端或小程序包内。</p>
+<p><strong>保存图片</strong>：结果卡提供「保存图片」按钮，下载当前这一张生成图；通过本地代理打开时以 Blob 方式下载并保留原始文件，直接双击 HTML 时若浏览器限制本地文件下载，则打开原图供手动保存。</p>
+<p><strong>素材纪律</strong>：页面出现的图片分两类且必须标注清楚——①<strong>AI 生成图</strong>（<code>assets/generated/</code>，带"AI生成"标识与绿色"AI 生成"角标）；②<strong>实拍素材图</strong>（<code>assets/</code> 下花束实拍，带"素材示意图"角标）。花材图鉴中"尤加利""洋桔梗"两项因照片与品名不符，已按实物改为<strong>向日葵</strong>与<strong>白玫瑰</strong>。04 验收区左图已替换为<strong>真实生成的 AI 效果图</strong>（与右图实拍同属一份搭配单配方，但非同一束花），图注中已明确说明二者关系。</p>
+</blockquote>
+<h3>6.4 从"图"到"可生产"（关键设计）</h3>
+<p><strong>AI 输出的不是单一图片，而是一组结构化数据</strong>：</p>
+<table><thead><tr><th>字段</th><th>说明</th></tr></thead><tbody>
+<tr><td>主花材 / 支数</td><td>如：香槟玫瑰 11 支</td></tr>
+<tr><td>配花 / 配叶</td><td>如：康乃馨 2 支、小雏菊 4 支</td></tr>
+<tr><td>色号/色系</td><td>主色 #E8C4B8，辅色 #F5EFE6</td></tr>
+<tr><td>包装材质与层数</td><td>如：雾面纸 3 层 + 缎带</td></tr>
+<tr><td>尺寸</td><td>高 45cm × 宽 35cm</td></tr>
+<tr><td>预估成本与售价</td><td>自动计价</td></tr>
+<tr><td>可制作性状态</td><td>可制作 / 缺材需替换 / 不可制作</td></tr>
+</tbody></table>
+<p><strong>花材库强约束</strong>：AI 仅能使用后台维护的"当季在库花材"知识库，模型输出后由规则引擎校验，命中不可用花材时自动替换为同色系同价位等价花材，并在界面显著提示"因季节原因，XX 已替换为 YY"。</p>
+<h3>6.5 参数微调</h3>
+<p>支持在已选方案上做局部调整并局部重新生成：色系深浅、花材增减、尺寸升级、包装风格、预算上限。每次微调重新计价并实时更新 BOM。</p>
+<h3>6.6 定价与计费</h3>
+<pre><code>定制花束售价 = 花材成本 × (1 + 花艺毛利率) + 设计服务费 + 定制服务费 + 包装费</code></pre>
+<ul>
+<li>基础价由 BOM 自动计算，AI 不得给出低于成本价的承诺。</li>
+<li>定制服务费在结算页单列，保证价格透明。</li>
+<li>预算区间超出时，给出"缩减方案"建议（减少支数 / 替换进口花材）。</li>
+</ul>
+<h3>6.7 保存、分享与再消费</h3>
+<ul>
+<li>方案自动存入「我的花境」，支持命名、备注、复用再下单。</li>
+<li>结果卡支持「保存图片」，下载当前生成图；刷新页面后可重新生成不同拍法。</li>
+<li>生成分享海报（含效果图 + 一句 AI 生成的花语），支持微信/朋友圈分享。</li>
+<li><strong>作品广场（P1）</strong>：公开展示优质 AI 方案与用户实拍，支持点赞、收藏、"我也要这款"一键复用下单。</li>
+</ul>
+<h3>6.8 兜底与转人工</h3>
+<ul>
+<li>生成失败 / 连续 N 次不满意 → 提供"让花艺师帮我改"入口，转为人工需求单（收取设计服务费，可抵扣货款）。</li>
+<li>所有 AI 生成内容需过内容安全审核（涉政、色情、暴力、真人肖像、品牌 LOGO 侵权），不合规结果不展示并提示重新描述。</li>
+</ul>
+<h3>6.9 防止"货不对版"的四道防线（核心机制）</h3>
+<ol>
+<li><strong>前端一致</strong>：效果图与 BOM 强绑定，用户下单看到的就是 BOM 本身。</li>
+<li><strong>生产一致</strong>：花艺师接单时接收效果图 + BOM，按单制作；缺材必须走替换确认流程（同色系/同价位/同质感三选一，用户在 10 分钟内确认，超时按默认方案执行并在订单中留痕）。</li>
+<li><strong>交付一致</strong>：制作完成后拍摄成品实拍（正面 + 45° 两张），系统并排推送"效果图 vs 实拍图"给用户。</li>
+<li><strong>验收一致</strong>：明确验收标准 —— 主色系、主花材、尺寸三要素一致率 ≥90% 视为合格；不达标支持<strong>免费重做</strong>或<strong>全额退款</strong>（二者择一，鲜花不回收）。</li>
+</ol>
+<hr>
+<h2>7. M3 同城履约与配送（P0）</h2>
+<h3>7.1 配送能力</h3>
+<ul>
+<li><strong>LBS 定位 + 地址簿</strong>：自动定位 / 手动选择 / 历史地址；支持"送给 TA"填写收花人地址。</li>
+<li><strong>配送范围校验</strong>：基于门店坐标的多边形/半径围栏，超区提示"暂不可达"，引导至快递全国送（P1）或预约自提。</li>
+<li><strong>时效产品</strong>：</li>
+<li>2 小时达（加急费 ¥15）</li>
+<li>当日定时达（30 分钟粒度时段，如 14:00–14:30）</li>
+<li>预约达（次日及以后任意日期）</li>
+<li><strong>运费规则</strong>：满 ¥129 免运费，否则 ¥12；超出基础范围每 3km 加 ¥5；节日高峰期明示动态配送费。</li>
+<li><strong>自提</strong>：门店自取享 ¥10 优惠，出示核销码。</li>
+</ul>
+<h3>7.2 履约可视化</h3>
+<p>订单状态流：<code>待支付 → 已支付/待接单 → 花艺师制作中 → 待配送 → 配送中 → 已送达 → 已完成</code></p>
+<ul>
+<li>制作中阶段展示"成品实拍"（AI 定制单必含）。</li>
+<li>配送中展示配送员信息与预计到达时间（P1 接入地图轨迹）。</li>
+<li>送达后推送"已送达"通知 + 送达照片（P1）。</li>
+</ul>
+<h3>7.3 异常履约处理</h3>
+<table><thead><tr><th>异常</th><th>处理策略</th></tr></thead><tbody>
+<tr><td>收花人拒收</td><td>联系下单人确认，改送或退回门店，二次配送收取运费</td></tr>
+<tr><td>无人收件</td><td>电话联系 → 放门口/前台代收（用户授权后）→ 带回门店次日再送</td></tr>
+<tr><td>花材缺货</td><td>走替换确认流程；用户不接受则全额退款</td></tr>
+<tr><td>配送超时</td><td>超时 30 分钟以上自动发放补偿券，超时 1 小时按订单金额 20% 赔付</td></tr>
+<tr><td>不可抗力（极端天气）</td><td>提前公告、延迟配送或协商退款</td></tr>
+</tbody></table>
+<hr>
+<h2>8. M4 订单与售后（P0）</h2>
+<h3>8.1 订单状态机</h3>
+<table><thead><tr><th>状态</th><th>用户可操作</th><th>系统动作</th></tr></thead><tbody>
+<tr><td>待支付</td><td>支付 / 取消</td><td>15 分钟未支付自动关单，库存释放</td></tr>
+<tr><td>已支付</td><td>申请取消</td><td>派单至门店/花艺师</td></tr>
+<tr><td>制作中</td><td>仅咨询</td><td>锁定库存，不可取消</td></tr>
+<tr><td>待配送</td><td>修改配送时间（距配送 ≥2h）</td><td>分配配送员</td></tr>
+<tr><td>配送中</td><td>联系配送员</td><td>位置上报</td></tr>
+<tr><td>已送达</td><td>确认收货 / 发起售后</td><td>触发评价邀请</td></tr>
+<tr><td>已完成</td><td>评价 / 再次购买</td><td>—</td></tr>
+<tr><td>已取消/已退款</td><td>—</td><td>库存回滚</td></tr>
+</tbody></table>
+<h3>8.2 售后规则</h3>
+<ul>
+<li>鲜花属生鲜易耗品，<strong>非质量问题不支持无理由退换</strong>，需在商详与结算页显著提示。</li>
+<li><strong>质量问题</strong>（断枝、萎蔫、错花材、与效果图严重不符）：收花后 <strong>24 小时内</strong>上传照片，客服 2 小时响应，方案为补送 / 部分退款 / 全额退款 / 重做。</li>
+<li><strong>超时未送达</strong>：按履约赔付规则自动补偿。</li>
+<li>退款路径：原路退回，1–3 个工作日到账。</li>
+</ul>
+<hr>
+<h2>9. M5 内容与社区（P1）</h2>
+<ul>
+<li><strong>花语与送花指南</strong>：不同关系/场景的送花建议，提升决策效率。</li>
+<li><strong>保养知识</strong>：醒花、换水、修剪教程，提升花期体验、降低售后率。</li>
+<li><strong>作品广场</strong>：AI 方案 + 用户实拍 UGC，支持点赞收藏与一键复购。</li>
+<li><strong>评价体系</strong>：带图评价、花材新鲜度评分、相似度评分（AI 定制单专属）。</li>
+</ul>
+<hr>
+<h2>10. M6 商家后台（P0）</h2>
+<table><thead><tr><th>模块</th><th>关键能力</th></tr></thead><tbody>
+<tr><td>商品管理</td><td>成品花束上下架、规格、价格、图片、库存</td></tr>
+<tr><td>花材库</td><td>花材主数据（名称/色系/季节/单价/供应商）、季节性上下架 —— <strong>AI 生成的约束源</strong></td></tr>
+<tr><td>AI 配置</td><td>提示词模板、风格库、色系库、生成配额、成本监控、内容安全词表</td></tr>
+<tr><td>订单履约</td><td>接单/拒单、派单给花艺师、制作进度、实拍上传、替换确认</td></tr>
+<tr><td>配送管理</td><td>配送范围围栏、时段模板、运费规则、骑手对接</td></tr>
+<tr><td>售后与客服</td><td>工单、赔付审批、退款</td></tr>
+<tr><td>数据看板</td><td>GMV、订单量、AI 转化率、履约时效、售后率、AI 单次调用成本</td></tr>
+</tbody></table>
+<hr>
+<h2>11. 非功能需求</h2>
+<table><thead><tr><th>类别</th><th>要求</th></tr></thead><tbody>
+<tr><td>性能</td><td>移动端 4G 下首屏 ≤2.5s；AI 生成 P90 ≤25s；列表页图片懒加载 + WebP</td></tr>
+<tr><td>兼容</td><td>移动优先，兼容 iOS Safari、微信内置浏览器、主流安卓浏览器；响应式适配桌面</td></tr>
+<tr><td>可用性</td><td>服务可用性 ≥99.5%；AI 服务降级时自动隐藏定制入口，不影响成品商城</td></tr>
+<tr><td>安全</td><td>支付走合规通道；用户手机号脱敏展示；地址信息加密存储</td></tr>
+<tr><td>合规</td><td>遵守《个人信息保护法》，明示收集用途；AI 生成内容审核留痕；价格透明，禁用"最"类极限词</td></tr>
+<tr><td>内容安全</td><td>AI 生成图需过机审（涉政/色情/暴力/侵权/真人肖像），失败不展示</td></tr>
+<tr><td>成本</td><td>单用户日均 AI 调用上限；单次生成成本 ≤¥0.5，异常用量自动告警熔断</td></tr>
+</tbody></table>
+<hr>
+<h2>12. 数据指标体系</h2>
+<p><strong>北极星指标</strong>：周完成订单数。</p>
+<table><thead><tr><th>层级</th><th>指标</th></tr></thead><tbody>
+<tr><td>获客</td><td>UV、新客占比、渠道转化率、分享带来新客数</td></tr>
+<tr><td>转化</td><td>商详→加购率、加购→下单率、<strong>AI 入口点击率</strong>、<strong>AI 方案→下单转化率</strong>（核心）</td></tr>
+<tr><td>体验</td><td>AI 生成成功率、平均生成时长、重新生成次数、方案保存率、分享率</td></tr>
+<tr><td>履约</td><td>准时送达率、<strong>货不对版投诉率</strong>（核心）、制作→配送时长、售后率</td></tr>
+<tr><td>商业</td><td>客单价、AI 定制单溢价率、复购率、毛利率、单次 AI 调用成本</td></tr>
+<tr><td>目标值（V1.0 上线 3 个月）</td><td>AI 方案→下单转化率 ≥18%；货不对版投诉率 ≤3%；准时送达率 ≥95%；AI 定制单客单价 ≥ 成品单 1.4 倍</td></tr>
+</tbody></table>
+<hr>
+<h2>13. 风险与对策</h2>
+<table><thead><tr><th>风险</th><th>影响</th><th>对策</th></tr></thead><tbody>
+<tr><td>AI 效果图无法被真实花艺还原</td><td>核心卖点失效，投诉激增</td><td>花材库强约束 + BOM 绑定 + 花艺师可制作性确认 + 实拍回传 + 相似度赔付</td></tr>
+<tr><td>生成耗时过长导致流失</td><td>转化率低</td><td>骨架屏与真实加载文案、单张请求失败自动重试一次、本地缓存结果、超时后明确提示</td></tr>
+<tr><td>用户描述模糊，结果不达预期</td><td>反复生成，成本上升</td><td>结构化标签引导 + 示例文案 + "再相近一点"相似度衍生</td></tr>
+<tr><td>节日高峰期产能不足</td><td>履约超时、口碑受损</td><td>截单机制、限量接单、提前预售、动态加价调节需求</td></tr>
+<tr><td>花材季节性波动导致缺材</td><td>无法按图施工</td><td>季节花材库周更新 + 替换确认流程 + 等价替换规则</td></tr>
+<tr><td>AI 内容安全与版权风险</td><td>合规风险</td><td>机审拦截 + 风格库白名单 + 生成日志留存 + 用户协议约定知识产权归属</td></tr>
+<tr><td>鲜花售后纠纷高发</td><td>成本与口碑</td><td>24h 凭证制、明确验收三要素标准、赔付上限、评价晒图机制</td></tr>
+</tbody></table>
+<hr>
+<h2>14. 版本规划</h2>
+<table><thead><tr><th>版本</th><th>范围</th><th>目标</th></tr></thead><tbody>
+<tr><td>V0.1 MVP（4–6 周）</td><td>成品商城 + AI 定制 1.0（标签 + 描述 → 单束单图 → BOM → 下单）+ 同城配送基础 + 商家后台基础</td><td>跑通"AI 定制 → 按图交付"完整闭环，验证转化率</td></tr>
+<tr><td>V1.1</td><td>方案微调、作品广场、分享投票、配送轨迹、送达拍照</td><td>提升留存与传播</td></tr>
+<tr><td>V1.2</td><td>人工花艺师协作改稿、周花订阅、会员卡</td><td>提升复购与 LTV</td></tr>
+<tr><td>V2.0</td><td>小程序 / App、企业客户、全国快递花材</td><td>拓展渠道与客群</td></tr>
+</tbody></table>
+<hr>
+<h2>15. 待确认问题（Open Questions）</h2>
+<ol>
+<li>首期覆盖范围：单城单店，还是同城多店协同派单？</li>
+<li>配送能力：自建骑手、第三方即时配送（达达/顺丰同城），还是混合模式？</li>
+<li>AI 能力：自研微调模型、第三方文生图 API，还是"模型生成 + 花艺规则引擎"混合方案？</li>
+<li>知识产权：AI 生成效果图的版权归属与商用范围如何在用户协议中约定？</li>
+<li>是否需要保证金/定金机制，以降低定制单弃单损耗？</li>
+<li>节日高峰的产能上限与预约接单策略如何制定？</li>
+</ol>
+<hr>
+<h2>附录 A · 核心数据字段定义</h2>
+<p><strong>AI 定制方案（DesignScheme）</strong></p>
+<table><thead><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead><tbody>
+<tr><td>scheme_id</td><td>string</td><td>方案唯一 ID</td></tr>
+<tr><td>user_id</td><td>string</td><td>创建用户</td></tr>
+<tr><td>prompt_text</td><td>string</td><td>用户原始描述</td></tr>
+<tr><td>tags</td><td>json</td><td>场景/风格/色系/预算/忌讳标签</td></tr>
+<tr><td>image_url</td><td>string</td><td>当前定制花束的成品图地址（单张）</td></tr>
+<tr><td>bom</td><td>json</td><td>材料清单（花材/支数/色号/包装/尺寸）</td></tr>
+<tr><td>estimate_price</td><td>decimal</td><td>预估售价</td></tr>
+<tr><td>makable_status</td><td>enum</td><td>MAKABLE / NEED_SUBSTITUTE / UNMAKABLE</td></tr>
+<tr><td>version</td><td>int</td><td>微调版本号</td></tr>
+</tbody></table>
+<p><strong>订单（Order）</strong>：order_id、user_id、type（READY_MADE / AI_CUSTOM）、scheme_id（定制单必填）、amount、pay_status、order_status、delivery_type、delivery_window、receiver_info、card_message、remark、created_at、delivered_at。</p>
+<h2>附录 B · AI 定制服务降级策略</h2>
+<table><thead><tr><th>场景</th><th>降级动作</th></tr></thead><tbody>
+<tr><td>AI 服务超时</td><td>提示"当前设计排队中"，转异步生成，完成后站内信/短信通知</td></tr>
+<tr><td>AI 服务不可用</td><td>隐藏首页定制入口，商详保留"联系花艺师定制"入口</td></tr>
+<tr><td>花材库缺失关键花材</td><td>结果页标记"需替换"，提供等价花材建议</td></tr>
+<tr><td>生成内容审核不通过</td><td>提示"换个说法试试"，不展示原图，记录日志</td></tr>
+</tbody></table><div class="foot">拾花造境 · 产品需求文档 V1.0</div></div></body></html>
