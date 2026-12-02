@@ -6,6 +6,32 @@ ai-key.json.tmp
 .workbuddy/
 .github-export/
 
+# 公开作品集不包含的课程材料与本地脚本
+作业/
+交付/
+build_docx.py
+build_html.py
+make_light.py
+screenshot.js
+screenshot_sections.js
+拾花造境-PRD.html
+生图服务说明.md
+项目范围及WBS-拾花造境.xlsx
+
+# 页面未引用的本地素材
+assets/A_premium__softly_lit_flat_lay_*.png
+assets/Fresh_and_natural_style_flower_*.png
+assets/Minimalist_monochrome_single_c_*.png
+assets/Vintage_oil_painting_style_flo_*.png
+assets/Wild_meadow_style_flower_bouqu_*.png
+assets/ai-fresh.jpg
+assets/ai-meadow.jpg
+assets/ai-minimal.jpg
+assets/ai-vintage.jpg
+assets/baihua.jpg
+assets/biye.jpg
+assets/festival3.jpg
+
 # 运行时生成的图片（页面素材与交付包另行管理）
 assets/generated/
 

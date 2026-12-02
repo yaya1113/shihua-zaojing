@@ -2,7 +2,7 @@
 /**
  * 拾花造境 · 本地 AI 生图代理
  * ------------------------------------------------------------------
- * 作用：让静态落地页（拾花造境-落地页.html）在浏览器里真正调用文生图模型，
+ * 作用：让静态落地页（index.html）在浏览器里真正调用文生图模型，
  *       而不是在本地拼一张假图。
  *
  * 为什么需要它：
@@ -45,7 +45,7 @@ const HOST = process.env.HOST || '127.0.0.1';
 const PORT = parseInt(process.env.PORT || '8787', 10);
 const ROOT = __dirname;
 const KEY_FILE = path.join(ROOT, 'ai-key.json');
-const PAGE_FILE = path.join(ROOT, '拾花造境-落地页.html');
+const PAGE_FILE = path.join(ROOT, 'index.html');
 const SESSION_ONLY = process.env.SHIHUA_SESSION_ONLY === '1' || process.argv.includes('--session-only');
 let sessionKey = null;
 
@@ -541,7 +541,7 @@ const MIME = {
 
 function serveStatic(req, res, urlPath) {
   let rel = decodeURIComponent(urlPath.split('?')[0]);
-  if (rel === '/' || rel === '') rel = '/拾花造境-落地页.html';
+  if (rel === '/' || rel === '') rel = '/index.html';
   const abs = path.join(ROOT, path.normalize(rel).replace(/^(\.\.[/\\])+/, ''));
   if (!abs.startsWith(ROOT)) {
     res.writeHead(403).end('Forbidden');
